@@ -82,12 +82,13 @@ function DatePicker({
         }
         render={
           <Button
-            variant="outline"
+            // A flat field, like Input.
+            variant="ghost"
             data-slot="date-picker"
             data-empty={from ? undefined : ""}
             aria-invalid={ariaInvalid}
             className={cn(
-              "w-full min-w-0 justify-start rounded-(--tb-radius-field) border-tb-edge-strong px-3.5 font-normal data-empty:text-tb-ink-muted aria-invalid:border-tb-danger aria-invalid:ring-1 aria-invalid:ring-tb-danger",
+              "w-full min-w-0 justify-start rounded-(--tb-radius-field) border-tb-edge-strong bg-tb-surface px-3.5 font-normal hover:border-tb-edge-strong hover:bg-tb-surface active:border-tb-edge-strong active:bg-tb-surface aria-expanded:border-tb-edge-strong aria-expanded:bg-tb-surface data-empty:text-tb-ink-muted aria-invalid:border-tb-danger aria-invalid:hover:border-tb-danger aria-invalid:ring-1 aria-invalid:ring-tb-danger",
               className,
             )}
           />

@@ -50,6 +50,12 @@
   --tb-silver-lip: rgb(255 255 255 / 0.7);
   --tb-silver-glow: rgb(255 255 255 / 0.9);
 
+  /* Clear, for outline buttons. What is behind them shows through. */
+  --tb-clear-top: rgb(255 255 255 / 0.55);
+  --tb-clear-mid: rgb(238 240 244 / 0.35);
+  --tb-clear-low: rgb(214 218 226 / 0.4);
+  --tb-clear-end: rgb(255 255 255 / 0.5);
+
   /* And in red, for deleting and for messages that failed */
   --tb-red-ink: #420a08;
   --tb-red-edge: #98261f;
@@ -98,6 +104,7 @@
   --color-tb-edge: var(--tb-edge);
   --color-tb-edge-strong: var(--tb-edge-strong);
   --color-tb-ring: var(--tb-ring);
+  --color-tb-track: var(--tb-track);
   --color-tb-danger: var(--tb-danger);
   --color-tb-link: var(--tb-link);
   --color-tb-soft: var(--tb-soft);

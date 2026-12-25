@@ -203,7 +203,7 @@ function CalendarDayButton({
         modifiers.selected &&
           "forced-colors:bg-[Highlight] forced-colors:bg-none forced-colors:text-[HighlightText] forced-colors:shadow-none forced-colors:forced-color-adjust-none forced-colors:before:hidden",
         !picked && "text-inherit",
-        inMiddle && "hover:bg-tb-soft-hover",
+        inMiddle && "hover:border-transparent hover:bg-tb-soft-hover active:border-transparent active:bg-tb-soft-hover",
         // Today is a small dot under the number, in the color of the number.
         modifiers.today &&
           "after:absolute after:bottom-[14%] after:left-1/2 after:size-1 after:-translate-x-1/2 after:rounded-full after:border-2 after:border-current",

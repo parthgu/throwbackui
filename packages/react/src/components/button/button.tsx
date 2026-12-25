@@ -11,8 +11,8 @@ const buttonVariants = cva(
       variant: {
         default: "tb-gel",
         secondary: "tb-gel tb-gel-silver aria-expanded:brightness-95",
-        outline: "border border-tb-edge-strong bg-tb-surface text-tb-ink hover:bg-tb-sunken aria-expanded:bg-tb-sunken",
-        ghost: "border border-transparent text-tb-ink hover:bg-tb-sunken aria-expanded:bg-tb-sunken",
+        outline: "tb-gel tb-gel-clear hover:bg-tb-surface aria-expanded:brightness-95",
+        ghost: "border border-transparent text-tb-ink hover:border-tb-edge hover:bg-tb-track active:border-tb-edge active:bg-tb-line aria-expanded:border-tb-edge aria-expanded:bg-tb-track",
         destructive: "tb-gel tb-gel-red",
         link: "border border-transparent text-tb-link underline-offset-4 hover:underline",
       },

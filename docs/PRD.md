@@ -51,7 +51,7 @@ The rule: buttons are glossy, tiles are glass, large surfaces stay flat, and one
 | Page | One flat canvas color. A faint dot grid is optional and sits only behind glass |
 | Type | The same tight tracking everywhere, two weights, and a font that can be swapped |
 | Glass | A pale see-through gradient with a light gray edge. The default for tiles, tracks and replies in a chat |
-| Gel | A solid gradient with a thin dark edge, a crisp white highlight along the top and light along the bottom. Blue is only for the one main action, silver is for every other button, and red is for deleting and for messages that failed |
+| Gel | A solid gradient with a thin dark edge, a crisp white highlight along the top and light along the bottom. Blue is only for the one main action, silver is for every other button, red is for deleting and for messages that failed, and outline buttons are a clear version. Ghost and link buttons stay flat |
 | Segmented control | Glass track with a raised white thumb |
 | Chat bubble | Blue gel for the sender, glass for the reply. Tone is a prop, and one tighter corner shows who is speaking |
 | Mobile menu | A full screen grid filled with Tiles of mixed sizes |

@@ -50,7 +50,7 @@
     var(--tb-gel-end)
   );
   box-shadow:
-    var(--tb-shadow-low),
+    var(--tb-elevation, var(--tb-shadow-low)),
     inset 0 -1px 1px var(--tb-gel-lip),
     inset 0 -8px 8px -5px var(--tb-gel-shade);
   text-shadow: 0 1px 1px var(--tb-gel-glow);
@@ -80,7 +80,7 @@
   }
 }
 
-/* The two other tones. Use them together with tb-gel. */
+/* The other tones. Use them together with tb-gel. */
 @utility tb-gel-silver {
   --tb-gel-ink: var(--tb-silver-ink);
   --tb-gel-edge: var(--tb-silver-edge);
@@ -88,6 +88,19 @@
   --tb-gel-mid: var(--tb-silver-mid);
   --tb-gel-low: var(--tb-silver-low);
   --tb-gel-end: var(--tb-silver-end);
+  --tb-gel-shade: var(--tb-silver-shade);
+  --tb-gel-lip: var(--tb-silver-lip);
+  --tb-gel-glow: var(--tb-silver-glow);
+}
+
+@utility tb-gel-clear {
+  --tb-elevation: 0 0 0 transparent;
+  --tb-gel-ink: var(--tb-silver-ink);
+  --tb-gel-edge: var(--tb-silver-edge);
+  --tb-gel-top: var(--tb-clear-top);
+  --tb-gel-mid: var(--tb-clear-mid);
+  --tb-gel-low: var(--tb-clear-low);
+  --tb-gel-end: var(--tb-clear-end);
   --tb-gel-shade: var(--tb-silver-shade);
   --tb-gel-lip: var(--tb-silver-lip);
   --tb-gel-glow: var(--tb-silver-glow);
