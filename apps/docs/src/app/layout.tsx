@@ -5,9 +5,16 @@ import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
+const title = "Throwback UI";
+const description = "Open source React components with a soft glass look.";
+
 export const metadata: Metadata = {
-  title: "Throwback UI",
-  description: "Open source React components with a soft glass look.",
+  metadataBase: new URL("https://throwbackui.com"),
+  title,
+  description,
+  alternates: { canonical: "/" },
+  openGraph: { type: "website", siteName: title, title, description, url: "/" },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {
