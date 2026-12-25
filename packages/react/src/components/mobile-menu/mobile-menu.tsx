@@ -1,0 +1,116 @@
+"use client";
+
+import * as React from "react";
+import { Dialog } from "@base-ui/react/dialog";
+import { cn } from "cn";
+import { Tile, type TileProps } from "@/registry/throwbackui/ui/tile";
+
+const CloseContext = React.createContext<() => void>(() => {});
+
+function MobileMenu({ actionsRef, ...props }: Dialog.Root.Props) {
+  const ownRef = React.useRef<Dialog.Root.Actions | null>(null);
+  const actions = actionsRef ?? ownRef;
+  const close = React.useCallback(() => actions.current?.close(), [actions]);
+
+  return (
+    <CloseContext value={close}>
+      <Dialog.Root actionsRef={actions} {...props} />
+    </CloseContext>
+  );
+}
+
+function MobileMenuTrigger(props: Dialog.Trigger.Props) {
+  return <Dialog.Trigger data-slot="mobile-menu-trigger" {...props} />;
+}
+
+function MobileMenuContent({
+  className,
+  children,
+  ...props
+}: Omit<Dialog.Popup.Props, "className"> & { className?: string }) {
+  return (
+    <Dialog.Portal>
+      {/* The shadow covers a hairline that Firefox can leave when the page is scrolled by part of a pixel. */}
+      <Dialog.Popup
+        data-slot="mobile-menu-content"
+        className={cn(
+          "group/mobile-menu tb-dots fixed inset-0 z-50 overflow-y-auto overscroll-contain bg-tb-canvas text-tb-ink shadow-[0_0_0_4px_var(--tb-canvas)] outline-none transition-opacity duration-150 data-ending-style:opacity-0 data-starting-style:opacity-0 motion-reduce:transition-none",
+          className,
+        )}
+        {...props}
+      >
+        <div className="mx-auto flex min-h-full max-w-md flex-col gap-1.5 px-5 pb-[max(1.75rem,env(safe-area-inset-bottom))]">
+          {children}
+        </div>
+      </Dialog.Popup>
+    </Dialog.Portal>
+  );
+}
+
+/** Holds the title and the close button. Same height as a 64 px site header. */
+function MobileMenuHeader({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="mobile-menu-header"
+      className={cn("mb-1.5 flex h-16 shrink-0 items-center justify-between gap-4", className)}
+      {...props}
+    />
+  );
+}
+
+/** Names the menu for screen readers, so every menu needs one. */
+function MobileMenuTitle({
+  className,
+  ...props
+}: Omit<Dialog.Title.Props, "className"> & { className?: string }) {
+  return (
+    <Dialog.Title
+      data-slot="mobile-menu-title"
+      className={cn("text-lg font-medium tracking-(--tb-tracking)", className)}
+      {...props}
+    />
+  );
+}
+
+function MobileMenuClose(props: Dialog.Close.Props) {
+  return <Dialog.Close data-slot="mobile-menu-close" {...props} />;
+}
+
+/** A row of tiles. Rows rise in one after another when the menu opens. */
+function MobileMenuRow({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="mobile-menu-row"
+      className={cn(
+        "grid auto-cols-fr grid-flow-col gap-1.5 transition-[opacity,translate] duration-350 ease-[cubic-bezier(0.2,0.9,0.3,1)] nth-2:delay-40 nth-3:delay-80 nth-4:delay-120 nth-5:delay-160 nth-6:delay-200 nth-7:delay-240 group-data-starting-style/mobile-menu:translate-y-4 group-data-starting-style/mobile-menu:opacity-0 group-data-ending-style/mobile-menu:transition-none motion-reduce:transition-none",
+        className,
+      )}
+      {...props}
+    />
+  );
+}
+
+/** A Tile that closes the menu when it is pressed. */
+function MobileMenuTile({ onClick, ...props }: TileProps) {
+  const close = React.use(CloseContext);
+  return (
+    <Tile
+      onClick={(event) => {
+        onClick?.(event);
+        if (!event.defaultPrevented) close();
+      }}
+      {...props}
+    />
+  );
+}
+
+export {
+  MobileMenu,
+  MobileMenuTrigger,
+  MobileMenuContent,
+  MobileMenuHeader,
+  MobileMenuTitle,
+  MobileMenuClose,
+  MobileMenuRow,
+  MobileMenuTile,
+};

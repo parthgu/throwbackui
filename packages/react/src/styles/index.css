@@ -1,0 +1,5 @@
+@import "./tokens.css";
+@import "./materials.css";
+
+/* Lets Tailwind find the classes used inside the package. */
+@source "../*.js";

@@ -1,0 +1,87 @@
+/* Every color, corner and shadow in the library. Change these to change the look. */
+:root {
+  /* Flat surfaces and text */
+  --tb-canvas: #f4f5f7;
+  --tb-surface: #ffffff;
+  --tb-sunken: #eceef1;
+  --tb-line: #e1e4e8;
+  --tb-ink: #15171c;
+  --tb-ink-muted: #585e69;
+
+  /* Edges. The strong one is 3:1 or more, for inputs. */
+  --tb-edge: #c9cdd4;
+  --tb-dot: #d3d6dc;
+  --tb-edge-strong: #7b828e;
+  --tb-ring: #0a4fc0;
+
+  /* Errors */
+  --tb-danger: #b42318;
+  --tb-danger-soft: #fbe9e7;
+  --tb-danger-soft-hover: #f7dad6;
+
+  /* Glass */
+  --tb-glass-top: rgb(255 255 255 / 0.78);
+  --tb-glass-mid: rgb(230 233 238 / 0.5);
+  --tb-glass-end: rgb(253 253 254 / 0.62);
+  --tb-glass-hover: rgb(255 255 255 / 0.7);
+  --tb-glass-press: rgb(208 213 221 / 0.55);
+  --tb-gloss: rgb(255 255 255 / 0.95);
+  --tb-shade: rgb(24 32 48 / 0.13);
+  --tb-lip: rgb(255 255 255 / 0.75);
+
+  /* Gel, for the one main action and anything switched on */
+  --tb-gel-ink: #0a1d42;
+  --tb-gel-link: #0a4fc0;
+  --tb-gel-edge: #4f8ce6;
+  --tb-gel-top: #dcebff;
+  --tb-gel-mid: #a3cbff;
+  --tb-gel-low: #7fb6ff;
+  --tb-gel-end: #a5d2ff;
+  --tb-gel-soft: #e3eeff;
+  --tb-gel-soft-hover: #d3e4ff;
+  --tb-gel-gloss: rgb(255 255 255 / 0.8);
+  --tb-gel-lip: rgb(255 255 255 / 0.4);
+  --tb-gel-shade: rgb(14 74 184 / 0.28);
+  --tb-gel-glow: rgb(20 88 204 / 0.2);
+
+  /* The raised white thumb */
+  --tb-thumb-top: #ffffff;
+  --tb-thumb-end: #f1f2f5;
+  --tb-thumb-edge: #b9bec7;
+  --tb-track: rgb(24 32 48 / 0.055);
+
+  /* Two elevations, no more */
+  --tb-shadow-low: 0 1px 2px rgb(24 32 48 / 0.06), 0 4px 10px rgb(24 32 48 / 0.08);
+  --tb-shadow-high: 0 2px 4px rgb(24 32 48 / 0.04), 0 10px 24px rgb(24 32 48 / 0.1);
+
+  /* Corners */
+  --tb-radius-control: 999px;
+  --tb-radius-field: 12px;
+  --tb-radius-tile: 24px;
+  --tb-radius-tile-lg: 32px;
+  --tb-radius-bubble: 20px;
+  --tb-radius-bubble-tight: 6px;
+
+  /* Type */
+  --tb-tracking: -0.025em;
+}
+
+@theme inline {
+  --color-tb-canvas: var(--tb-canvas);
+  --color-tb-surface: var(--tb-surface);
+  --color-tb-sunken: var(--tb-sunken);
+  --color-tb-line: var(--tb-line);
+  --color-tb-ink: var(--tb-ink);
+  --color-tb-ink-muted: var(--tb-ink-muted);
+  --color-tb-edge: var(--tb-edge);
+  --color-tb-edge-strong: var(--tb-edge-strong);
+  --color-tb-ring: var(--tb-ring);
+  --color-tb-danger: var(--tb-danger);
+  --color-tb-danger-soft: var(--tb-danger-soft);
+  --color-tb-danger-soft-hover: var(--tb-danger-soft-hover);
+  --color-tb-gel-ink: var(--tb-gel-ink);
+  --color-tb-gel-link: var(--tb-gel-link);
+  --color-tb-gel-edge: var(--tb-gel-edge);
+  --color-tb-gel-soft: var(--tb-gel-soft);
+  --color-tb-gel-soft-hover: var(--tb-gel-soft-hover);
+}

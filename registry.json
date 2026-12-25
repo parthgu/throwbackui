@@ -1,0 +1,320 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "throwbackui",
+  "homepage": "https://throwbackui.com",
+  "items": [
+    {
+      "name": "theme",
+      "type": "registry:theme",
+      "title": "Throwback UI theme",
+      "description": "The colors, corners and shadows, plus the glass and gel materials. Every component needs it.",
+      "cssVars": {
+        "theme": {
+          "color-tb-canvas": "var(--tb-canvas)",
+          "color-tb-surface": "var(--tb-surface)",
+          "color-tb-sunken": "var(--tb-sunken)",
+          "color-tb-line": "var(--tb-line)",
+          "color-tb-ink": "var(--tb-ink)",
+          "color-tb-ink-muted": "var(--tb-ink-muted)",
+          "color-tb-edge": "var(--tb-edge)",
+          "color-tb-edge-strong": "var(--tb-edge-strong)",
+          "color-tb-ring": "var(--tb-ring)",
+          "color-tb-danger": "var(--tb-danger)",
+          "color-tb-danger-soft": "var(--tb-danger-soft)",
+          "color-tb-danger-soft-hover": "var(--tb-danger-soft-hover)",
+          "color-tb-gel-ink": "var(--tb-gel-ink)",
+          "color-tb-gel-link": "var(--tb-gel-link)",
+          "color-tb-gel-edge": "var(--tb-gel-edge)",
+          "color-tb-gel-soft": "var(--tb-gel-soft)",
+          "color-tb-gel-soft-hover": "var(--tb-gel-soft-hover)"
+        }
+      },
+      "css": {
+        ":root": {
+          "--tb-canvas": "#f4f5f7",
+          "--tb-surface": "#ffffff",
+          "--tb-sunken": "#eceef1",
+          "--tb-line": "#e1e4e8",
+          "--tb-ink": "#15171c",
+          "--tb-ink-muted": "#585e69",
+          "--tb-edge": "#c9cdd4",
+          "--tb-dot": "#d3d6dc",
+          "--tb-edge-strong": "#7b828e",
+          "--tb-ring": "#0a4fc0",
+          "--tb-danger": "#b42318",
+          "--tb-danger-soft": "#fbe9e7",
+          "--tb-danger-soft-hover": "#f7dad6",
+          "--tb-glass-top": "rgb(255 255 255 / 0.78)",
+          "--tb-glass-mid": "rgb(230 233 238 / 0.5)",
+          "--tb-glass-end": "rgb(253 253 254 / 0.62)",
+          "--tb-glass-hover": "rgb(255 255 255 / 0.7)",
+          "--tb-glass-press": "rgb(208 213 221 / 0.55)",
+          "--tb-gloss": "rgb(255 255 255 / 0.95)",
+          "--tb-shade": "rgb(24 32 48 / 0.13)",
+          "--tb-lip": "rgb(255 255 255 / 0.75)",
+          "--tb-gel-ink": "#0a1d42",
+          "--tb-gel-link": "#0a4fc0",
+          "--tb-gel-edge": "#4f8ce6",
+          "--tb-gel-top": "#dcebff",
+          "--tb-gel-mid": "#a3cbff",
+          "--tb-gel-low": "#7fb6ff",
+          "--tb-gel-end": "#a5d2ff",
+          "--tb-gel-soft": "#e3eeff",
+          "--tb-gel-soft-hover": "#d3e4ff",
+          "--tb-gel-gloss": "rgb(255 255 255 / 0.8)",
+          "--tb-gel-lip": "rgb(255 255 255 / 0.4)",
+          "--tb-gel-shade": "rgb(14 74 184 / 0.28)",
+          "--tb-gel-glow": "rgb(20 88 204 / 0.2)",
+          "--tb-thumb-top": "#ffffff",
+          "--tb-thumb-end": "#f1f2f5",
+          "--tb-thumb-edge": "#b9bec7",
+          "--tb-track": "rgb(24 32 48 / 0.055)",
+          "--tb-shadow-low": "0 1px 2px rgb(24 32 48 / 0.06), 0 4px 10px rgb(24 32 48 / 0.08)",
+          "--tb-shadow-high": "0 2px 4px rgb(24 32 48 / 0.04), 0 10px 24px rgb(24 32 48 / 0.1)",
+          "--tb-radius-control": "999px",
+          "--tb-radius-field": "12px",
+          "--tb-radius-tile": "24px",
+          "--tb-radius-tile-lg": "32px",
+          "--tb-radius-bubble": "20px",
+          "--tb-radius-bubble-tight": "6px",
+          "--tb-tracking": "-0.025em"
+        },
+        "@utility tb-glass": {
+          "border": "1px solid var(--tb-edge)",
+          "background-color": "transparent",
+          "background-image": "linear-gradient( var(--tb-glass-top), var(--tb-glass-mid) 42%, var(--tb-glass-end) )",
+          "box-shadow": "var(--tb-elevation, var(--tb-shadow-low)), inset 0 -1px 0 var(--tb-lip), inset 0 -9px 8px -7px var(--tb-shade)",
+          "&::before": {
+            "content": "\"\"",
+            "position": "absolute",
+            "z-index": "-1",
+            "inset": "0",
+            "border-radius": "inherit",
+            "background-image": "linear-gradient(var(--tb-gloss), transparent min(46%, 18px))",
+            "pointer-events": "none"
+          },
+          "&:is(button, a):hover": {
+            "background-color": "var(--tb-glass-hover)"
+          },
+          "&:is(button, a):active": {
+            "background-color": "var(--tb-glass-press)"
+          }
+        },
+        "@utility tb-gel": {
+          "border": "1px solid var(--tb-gel-edge)",
+          "background-image": "linear-gradient( var(--tb-gel-top), var(--tb-gel-mid) min(48%, 26px), var(--tb-gel-low) max(78%, 100% - 14px), var(--tb-gel-end) )",
+          "box-shadow": "0 1px 2px var(--tb-gel-glow), 0 5px 12px var(--tb-gel-glow), inset 0 1px 0 var(--tb-gel-gloss), inset 0 -1px 0 var(--tb-gel-lip), inset 0 -8px 8px -6px var(--tb-gel-shade)",
+          "&::before": {
+            "content": "\"\"",
+            "position": "absolute",
+            "z-index": "-1",
+            "inset": "0",
+            "border-radius": "inherit",
+            "background-image": "linear-gradient(var(--tb-gel-gloss), transparent min(50%, 20px))",
+            "pointer-events": "none"
+          },
+          "&:is(button, a):hover": {
+            "filter": "saturate(1.15) brightness(0.985)"
+          },
+          "&:is(button, a):active": {
+            "filter": "saturate(1.2) brightness(0.94)"
+          }
+        },
+        "@utility tb-track": {
+          "border": "1px solid var(--tb-edge)",
+          "background-color": "var(--tb-track)",
+          "background-image": "linear-gradient(transparent, var(--tb-glass-end))",
+          "box-shadow": "inset 0 2px 4px var(--tb-shade), 0 1px 0 var(--tb-lip)"
+        },
+        "@utility tb-raised": {
+          "border": "1px solid var(--tb-thumb-edge)",
+          "background-image": "linear-gradient(var(--tb-thumb-top) 40%, var(--tb-thumb-end))",
+          "box-shadow": "var(--tb-shadow-low), inset 0 -4px 4px -3px var(--tb-shade)"
+        },
+        "@utility tb-dots": {
+          "background-image": "radial-gradient(var(--tb-dot) 1px, transparent 1.4px)",
+          "background-size": "28px 28px"
+        }
+      }
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "Starts an action. The default variant is the one glossy blue button for the main action on a screen.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "class-variance-authority@^0.7.1",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "parthgu/throwbackui/theme"
+      ],
+      "files": [
+        {
+          "path": "packages/react/src/components/button/button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "A flat, white text field with a clear edge.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "parthgu/throwbackui/theme"
+      ],
+      "files": [
+        {
+          "path": "packages/react/src/components/input/input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "segmented-control",
+      "type": "registry:ui",
+      "title": "Segmented Control",
+      "description": "Picks one of a few options with a sliding white thumb.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "parthgu/throwbackui/theme"
+      ],
+      "files": [
+        {
+          "path": "packages/react/src/components/segmented-control/segmented-control.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tile",
+      "type": "registry:ui",
+      "title": "Tile",
+      "description": "A large glass link or button in three sizes: pill, default and tall.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "class-variance-authority@^0.7.1",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "parthgu/throwbackui/theme"
+      ],
+      "files": [
+        {
+          "path": "packages/react/src/components/tile/tile.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "mobile-menu",
+      "type": "registry:ui",
+      "title": "Mobile Menu",
+      "description": "A full screen phone menu made of tiles.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "parthgu/throwbackui/theme",
+        "parthgu/throwbackui/tile"
+      ],
+      "files": [
+        {
+          "path": "packages/react/src/components/mobile-menu/mobile-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "bubble",
+      "type": "registry:ui",
+      "title": "Bubble",
+      "description": "A chat message. Blue for the sender, glass for the reply.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "class-variance-authority@^0.7.1",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "parthgu/throwbackui/theme"
+      ],
+      "files": [
+        {
+          "path": "packages/react/src/components/bubble/bubble.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "calendar",
+      "type": "registry:ui",
+      "title": "Calendar",
+      "description": "A month of days for picking one date, several or a range.",
+      "dependencies": [
+        "cn@^0.5.2",
+        "react-day-picker@^10.0.3"
+      ],
+      "registryDependencies": [
+        "parthgu/throwbackui/theme",
+        "parthgu/throwbackui/button"
+      ],
+      "files": [
+        {
+          "path": "packages/react/src/components/calendar/calendar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "A flat panel that opens next to a button.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "parthgu/throwbackui/theme"
+      ],
+      "files": [
+        {
+          "path": "packages/react/src/components/popover/popover.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "date-picker",
+      "type": "registry:ui",
+      "title": "Date Picker",
+      "description": "A button that opens a calendar, for one date or a range.",
+      "dependencies": [
+        "cn@^0.5.2",
+        "react-day-picker@^10.0.3"
+      ],
+      "registryDependencies": [
+        "parthgu/throwbackui/theme",
+        "parthgu/throwbackui/button",
+        "parthgu/throwbackui/calendar",
+        "parthgu/throwbackui/popover"
+      ],
+      "files": [
+        {
+          "path": "packages/react/src/components/date-picker/date-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}

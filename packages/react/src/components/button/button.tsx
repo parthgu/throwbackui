@@ -1,0 +1,89 @@
+// Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
+// https://github.com/shadcn-ui/ui/blob/main/LICENSE.md
+import { Button as ButtonPrimitive } from "@base-ui/react/button";
+import { cva, type VariantProps } from "class-variance-authority";
+import { cn } from "cn";
+
+const buttonVariants = cva(
+  "relative isolate inline-flex shrink-0 cursor-pointer items-center justify-center rounded-(--tb-radius-control) font-medium tracking-(--tb-tracking) whitespace-nowrap text-tb-ink no-underline select-none transition-[scale,background-color,filter,opacity] duration-120 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-tb-ring active:scale-[0.98] data-disabled:cursor-default data-disabled:active:scale-100 data-disabled:not-data-loading:pointer-events-none data-disabled:not-data-loading:opacity-50 data-loading:cursor-progress motion-reduce:transition-none motion-reduce:active:scale-100 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  {
+    variants: {
+      variant: {
+        default: "tb-gel text-tb-gel-ink",
+        secondary: "tb-glass aria-expanded:bg-tb-sunken",
+        outline: "tb-glass [--tb-elevation:0_0_0_transparent] aria-expanded:bg-tb-sunken",
+        ghost: "border border-transparent hover:bg-tb-sunken aria-expanded:bg-tb-sunken",
+        destructive: "border border-transparent bg-tb-danger-soft text-tb-danger hover:bg-tb-danger-soft-hover",
+        link: "border border-transparent text-tb-gel-link underline-offset-4 hover:underline",
+      },
+      size: {
+        default: "h-10 gap-2 px-4.5 text-base",
+        xs: "h-7 gap-1 px-2.5 text-xs [&_svg:not([class*='size-'])]:size-3",
+        sm: "h-8 gap-1.5 px-3.5 text-sm [&_svg:not([class*='size-'])]:size-3.5",
+        lg: "h-12 gap-2.5 px-6 text-lg [&_svg:not([class*='size-'])]:size-5",
+        icon: "size-10",
+        "icon-xs": "size-7 [&_svg:not([class*='size-'])]:size-3",
+        "icon-sm": "size-8 [&_svg:not([class*='size-'])]:size-3.5",
+        "icon-lg": "size-12 [&_svg:not([class*='size-'])]:size-5",
+      },
+    },
+    defaultVariants: {
+      variant: "default",
+      size: "default",
+    },
+  },
+);
+
+function Button({
+  className,
+  variant = "default",
+  size = "default",
+  loading = false,
+  disabled,
+  focusableWhenDisabled,
+  children,
+  ...props
+}: ButtonPrimitive.Props &
+  VariantProps<typeof buttonVariants> & {
+    /** Shows a spinner in place of any icon and ignores clicks. Focus stays on the button. */
+    loading?: boolean;
+  }) {
+  return (
+    <ButtonPrimitive
+      data-slot="button"
+      data-loading={loading ? "" : undefined}
+      aria-busy={loading || undefined}
+      disabled={disabled || loading}
+      focusableWhenDisabled={focusableWhenDisabled ?? loading}
+      className={cn(
+        buttonVariants({ variant, size }),
+        loading && "[&>svg:not([data-slot=button-spinner])]:hidden",
+        className,
+      )}
+      {...props}
+    >
+      {loading ? <ButtonSpinner /> : null}
+      {children}
+    </ButtonPrimitive>
+  );
+}
+
+function ButtonSpinner() {
+  return (
+    <svg
+      data-slot="button-spinner"
+      aria-hidden="true"
+      viewBox="0 0 16 16"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      className="animate-spin motion-reduce:animate-[spin_3s_linear_infinite]"
+    >
+      <circle cx="8" cy="8" r="6" opacity="0.25" />
+      <path d="M14 8a6 6 0 0 0-6-6" />
+    </svg>
+  );
+}
+
+export { Button, buttonVariants };

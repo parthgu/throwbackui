@@ -160,3 +160,11 @@ vite.config.ts.timestamp-*
 .local/
 
 .DS_Store
+
+# Built from source by `pnpm registry:build`
+apps/docs/public/r/
+
+# Next.js and Playwright
+next-env.d.ts
+test-results/
+playwright-report/
