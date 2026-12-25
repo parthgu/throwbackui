@@ -259,12 +259,14 @@ export default function Page() {
           <Section
             id="install"
             title="Install"
-            description="The same component from npm or shadcn. Neither is published yet, so these are the commands to expect."
+            description="Add one component at a time with shadcn. The code lands in your project, so you can change it. An npm package comes with v0.1."
           >
-            <div className="grid gap-5 lg:grid-cols-2">
-              <Command name="npm">npm install @throwbackui/react</Command>
-              <Command name="shadcn">npx shadcn@latest add parthgu/throwbackui/button</Command>
-            </div>
+            <Command name="shadcn">npx shadcn@latest add parthgu/throwbackui/button</Command>
+            <p className="max-w-xl leading-relaxed text-tb-ink-muted">
+              You need React 19, Tailwind CSS 4 and a project where{" "}
+              <code className="font-mono text-sm tracking-normal">shadcn init</code> has run. It adds a
+              Button of its own, so say yes when shadcn asks to replace it.
+            </p>
           </Section>
         </div>
       </main>
