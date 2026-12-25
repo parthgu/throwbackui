@@ -1,0 +1,56 @@
+{
+  "name": "@throwbackui/react",
+  "version": "0.0.0",
+  "description": "React components with a soft glass look. Built on Base UI and Tailwind CSS.",
+  "license": "MIT",
+  "author": "Parth Gupta",
+  "type": "module",
+  "sideEffects": ["*.css"],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/parthgu/throwbackui.git",
+    "directory": "packages/react"
+  },
+  "homepage": "https://throwbackui.com",
+  "bugs": "https://github.com/parthgu/throwbackui/issues",
+  "exports": {
+    "./styles.css": "./dist/styles/index.css",
+    "./package.json": "./package.json",
+    "./*": {
+      "types": "./dist/*.d.ts",
+      "default": "./dist/*.js"
+    }
+  },
+  "files": ["dist", "THIRD_PARTY_LICENSES.md"],
+  "scripts": {
+    "build": "tsdown",
+    "dev": "tsdown --watch",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "class-variance-authority": "^0.7.1",
+    "cn": "^0.5.2",
+    "react-day-picker": "^10.0.3"
+  },
+  "peerDependencies": {
+    "@base-ui/react": "^1.10.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tailwindcss": "^4.0.0"
+  },
+  "devDependencies": {
+    "@base-ui/react": "^1.10.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.15",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "jsdom": "^31.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5",
+    "tsdown": "^0.23.12",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}

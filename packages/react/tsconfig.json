@@ -1,0 +1,22 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "jsx": "react-jsx",
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "declaration": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "types": [],
+    "paths": {
+      "@/registry/throwbackui/ui/button": ["./src/components/button/button.tsx"],
+      "@/registry/throwbackui/ui/calendar": ["./src/components/calendar/calendar.tsx"],
+      "@/registry/throwbackui/ui/popover": ["./src/components/popover/popover.tsx"],
+      "@/registry/throwbackui/ui/tile": ["./src/components/tile/tile.tsx"]
+    }
+  },
+  "include": ["src"]
+}

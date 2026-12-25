@@ -1,0 +1,22 @@
+@import "tailwindcss";
+@import "@throwbackui/react/styles.css";
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background: var(--tb-canvas);
+    color: var(--tb-ink);
+    letter-spacing: var(--tb-tracking);
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+}

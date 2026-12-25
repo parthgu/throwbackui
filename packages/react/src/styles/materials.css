@@ -1,0 +1,130 @@
+/*
+  The materials. Put them on an element that is also `relative isolate`: the
+  highlight is a ::before that sits above the background and below the content.
+  Light and shade have a fixed size, so a tall bubble or tile keeps the same
+  edge as a small button.
+*/
+@utility tb-glass {
+  border: 1px solid var(--tb-edge);
+  background-color: transparent;
+  background-image: linear-gradient(
+    var(--tb-glass-top),
+    var(--tb-glass-mid) 42%,
+    var(--tb-glass-end)
+  );
+  box-shadow:
+    var(--tb-elevation, var(--tb-shadow-low)),
+    inset 0 -1px 0 var(--tb-lip),
+    inset 0 -9px 8px -7px var(--tb-shade);
+
+  &::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    border-radius: inherit;
+    background-image: linear-gradient(var(--tb-gloss), transparent min(46%, 18px));
+    pointer-events: none;
+  }
+
+  &:is(button, a):hover {
+    background-color: var(--tb-glass-hover);
+  }
+
+  &:is(button, a):active {
+    background-color: var(--tb-glass-press);
+  }
+}
+
+/*
+  A thin dark edge, a crisp highlight along the top, a deeper band low down and
+  light under it. The highlight is sized in em, so it follows the text size.
+*/
+@utility tb-gel {
+  border: 1px solid var(--tb-gel-edge);
+  color: var(--tb-gel-ink);
+  background-image: linear-gradient(
+    var(--tb-gel-top),
+    var(--tb-gel-mid) min(50%, 26px),
+    var(--tb-gel-low) max(78%, 100% - 11px),
+    var(--tb-gel-end)
+  );
+  box-shadow:
+    var(--tb-elevation, var(--tb-shadow-low)),
+    inset 0 -1px 1px var(--tb-gel-lip),
+    inset 0 -8px 8px -5px var(--tb-gel-shade);
+  text-shadow: 0 1px 1px var(--tb-gel-glow);
+
+  &::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0.14em 0.62em auto;
+    height: 0.78em;
+    border-radius: 999px;
+    background-image: linear-gradient(var(--tb-gel-gloss), rgb(255 255 255 / 0.1));
+    pointer-events: none;
+  }
+
+  &:is(button, a):hover {
+    filter: brightness(1.03) saturate(1.08);
+  }
+
+  &:is(button, a):active {
+    filter: brightness(0.97) saturate(1.35);
+  }
+
+  /* Dimming alone would turn the white highlight gray. */
+  &:is(button, a):active::before {
+    opacity: 0.55;
+  }
+}
+
+/* The other tones. Use them together with tb-gel. */
+@utility tb-gel-silver {
+  --tb-gel-ink: var(--tb-silver-ink);
+  --tb-gel-edge: var(--tb-silver-edge);
+  --tb-gel-top: var(--tb-silver-top);
+  --tb-gel-mid: var(--tb-silver-mid);
+  --tb-gel-low: var(--tb-silver-low);
+  --tb-gel-end: var(--tb-silver-end);
+  --tb-gel-shade: var(--tb-silver-shade);
+  --tb-gel-lip: var(--tb-silver-lip);
+  --tb-gel-glow: var(--tb-silver-glow);
+}
+
+@utility tb-gel-red {
+  --tb-gel-ink: var(--tb-red-ink);
+  --tb-gel-edge: var(--tb-red-edge);
+  --tb-gel-top: var(--tb-red-top);
+  --tb-gel-mid: var(--tb-red-mid);
+  --tb-gel-low: var(--tb-red-low);
+  --tb-gel-end: var(--tb-red-end);
+  --tb-gel-shade: var(--tb-red-shade);
+  --tb-gel-lip: var(--tb-red-lip);
+  --tb-gel-glow: var(--tb-red-glow);
+}
+
+/* The groove a thumb slides in */
+@utility tb-track {
+  border: 1px solid var(--tb-edge);
+  background-color: var(--tb-track);
+  background-image: linear-gradient(transparent, var(--tb-glass-end));
+  box-shadow:
+    inset 0 2px 4px var(--tb-shade),
+    0 1px 0 var(--tb-lip);
+}
+
+@utility tb-raised {
+  border: 1px solid var(--tb-thumb-edge);
+  background-image: linear-gradient(var(--tb-thumb-top) 40%, var(--tb-thumb-end));
+  box-shadow:
+    var(--tb-shadow-low),
+    inset 0 -4px 4px -3px var(--tb-shade);
+}
+
+/* A faint dot grid. Only behind glass, so the glass has something to show. */
+@utility tb-dots {
+  background-image: radial-gradient(var(--tb-dot) 1px, transparent 1.4px);
+  background-size: 28px 28px;
+}
