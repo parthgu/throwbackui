@@ -1,7 +1,5 @@
 "use client";
 
-// Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
-// https://github.com/shadcn-ui/ui/blob/main/LICENSE.md
 import * as React from "react";
 import { cn } from "cn";
 import {
@@ -16,8 +14,11 @@ import {
 } from "react-day-picker";
 import { Button, buttonVariants } from "@/registry/throwbackui/ui/button";
 
+// Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
+// https://github.com/shadcn-ui/ui/blob/main/LICENSE.md
+
 type CalendarProps = React.ComponentProps<typeof DayPicker> & {
-  /** The look of the previous and next buttons. */
+  /** The look of the previous and next buttons. shadcn defaults to `ghost`, this to glossy silver. */
   buttonVariant?: React.ComponentProps<typeof Button>["variant"];
 };
 
@@ -197,7 +198,7 @@ function CalendarDayButton({
       data-range-end={modifiers.range_end}
       data-range-middle={modifiers.range_middle}
       className={cn(
-        "size-full p-0 text-base font-normal focus-visible:z-10 focus-visible:outline-offset-1",
+        "size-full flex-col gap-1 p-0 text-base leading-none font-normal focus-visible:z-10 focus-visible:outline-offset-1 [&>span]:text-xs [&>span]:opacity-80",
         picked && "font-medium",
         // Forced colors drop backgrounds, so picked days use the system's own highlight.
         modifiers.selected &&

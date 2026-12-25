@@ -1,8 +1,9 @@
-// Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
-// https://github.com/shadcn-ui/ui/blob/main/LICENSE.md
 import { Button as ButtonPrimitive } from "@base-ui/react/button";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "cn";
+
+// Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
+// https://github.com/shadcn-ui/ui/blob/main/LICENSE.md
 
 const buttonVariants = cva(
   "relative isolate inline-flex shrink-0 cursor-pointer items-center justify-center rounded-(--tb-radius-control) font-medium tracking-(--tb-tracking) whitespace-nowrap no-underline select-none transition-[scale,background-color,filter,opacity] duration-120 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-tb-ring active:scale-[0.98] data-disabled:cursor-default data-disabled:active:scale-100 data-disabled:not-data-loading:pointer-events-none data-disabled:not-data-loading:opacity-50 data-loading:cursor-progress motion-reduce:transition-none motion-reduce:active:scale-100 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",

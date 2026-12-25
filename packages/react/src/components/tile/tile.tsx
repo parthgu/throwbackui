@@ -1,11 +1,11 @@
-import type * as React from "react";
+import * as React from "react";
 import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "cn";
 
 const tileVariants = cva(
-  "relative isolate flex w-full min-w-0 cursor-pointer font-medium tracking-(--tb-tracking) no-underline select-none [--tb-elevation:var(--tb-shadow-high)] transition-[scale,background-color,filter] duration-120 focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tb-ring active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none motion-reduce:active:scale-100 [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-5",
+  "relative isolate flex w-full min-w-0 cursor-pointer font-medium tracking-(--tb-tracking) no-underline select-none [--tb-elevation:var(--tb-shadow-high)] transition-[scale,background-color,filter] duration-120 focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tb-ring active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 [&[inert]]:opacity-50 motion-reduce:transition-none motion-reduce:active:scale-100 [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-5",
   {
     variants: {
       variant: {
@@ -28,15 +28,26 @@ const tileVariants = cva(
 
 type TileProps = useRender.ComponentProps<"button"> & VariantProps<typeof tileVariants>;
 
-/** A button by default. For a link, pass `render={<a href="..." />}`. */
-function Tile({ className, variant = "default", size = "default", render, ...props }: TileProps) {
+/**
+ * A button by default. For a link, pass `render={<a href="..." />}`. HTML has no disabled
+ * link, so `disabled` makes one inert: it can't be pressed, focused or read out.
+ */
+function Tile({
+  className,
+  variant = "default",
+  size = "default",
+  render,
+  disabled,
+  ...props
+}: TileProps) {
+  const isButton = !render || (React.isValidElement(render) && render.type === "button");
+
   return useRender({
     defaultTagName: "button",
     props: mergeProps<"button">(
       {
         className: cn(tileVariants({ variant, size }), className),
-        // A link has no type, so this is only for the default button.
-        ...(render ? {} : { type: "button" }),
+        ...(isButton ? { type: "button", disabled } : { inert: disabled }),
       },
       props,
     ),

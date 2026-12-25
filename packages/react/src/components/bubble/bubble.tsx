@@ -1,10 +1,11 @@
-// Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
-// https://github.com/shadcn-ui/ui/blob/main/LICENSE.md
 import type * as React from "react";
 import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "cn";
+
+// Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
+// https://github.com/shadcn-ui/ui/blob/main/LICENSE.md
 
 function BubbleGroup({ className, ...props }: React.ComponentProps<"div">) {
   return (

@@ -2,77 +2,113 @@
 
 import * as React from "react";
 import { cn } from "cn";
-import type { DateRange, PropsBase } from "react-day-picker";
+import {
+  defaultLocale,
+  useDayPicker,
+  type DateRange,
+  type PropsBase,
+  type PropsRange,
+  type RootProps,
+} from "react-day-picker";
 import { Button } from "@/registry/throwbackui/ui/button";
 import { Calendar, type CalendarProps } from "@/registry/throwbackui/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/registry/throwbackui/ui/popover";
 
-type DatePickerProps = Omit<PropsBase, "mode" | "required" | "className" | "id" | "role"> & {
-  id?: string;
-  className?: string;
-  /** Shown until a date is picked. */
-  placeholder?: string;
-  /** Names the calendar for screen readers while it is open. */
-  calendarLabel?: string;
-  /** Turns the picked dates into text. The default follows `locale`. */
-  formatValue?: (from: Date, to?: Date) => string;
-  "aria-describedby"?: string;
-  "aria-invalid"?: boolean;
-} & (
+type ButtonProps = Pick<
+  React.ComponentProps<"button">,
+  "ref" | "id" | "className" | "style" | "onFocus" | "onBlur" | "aria-describedby" | "aria-invalid"
+>;
+
+type DatePickerProps = Omit<PropsBase, "mode" | "required" | "role" | keyof ButtonProps> &
+  ButtonProps & {
+    /** Shown until a date is picked. */
+    placeholder?: string;
+    /** Names the open calendar for screen readers. */
+    calendarLabel?: string;
+    /** Turns the picked dates into text. The default follows `locale`, `timeZone` and `numerals`. */
+    formatValue?: (from: Date, to?: Date) => string;
+  } & (
     | {
         mode?: "single";
         selected?: Date;
-        onSelect?: (date: Date | undefined) => void;
+        onSelect?: (date: Date) => void;
       }
-    | {
+    | ({
         mode: "range";
         selected?: DateRange;
-        onSelect?: (range: DateRange | undefined) => void;
-      }
+        /** Called once both ends are picked. */
+        onSelect?: (range: { from: Date; to: Date }) => void;
+      } & Pick<PropsRange, "min" | "max" | "excludeDisabled">)
   );
 
 /**
  * A button that opens a Calendar, for one date or a range.
  *
- * It takes the same props as Calendar. `disabled` on its own turns the whole
- * picker off, and `disabled={{ before: new Date() }}` turns off days.
+ * Pass `selected` and `onSelect` to control it, or neither to let it keep the date.
+ * Picking the chosen day again keeps it. To clear the date, set `selected` to undefined.
+ *
  * Name it with a `<label>` for its `id`, or with `aria-label` or `aria-labelledby`.
+ * `disabled` on its own turns the whole picker off, and `disabled={{ before: new Date() }}`
+ * turns off days. `ref`, `className`, `style`, focus events and `data-*` go to the button,
+ * and everything else goes to Calendar.
  */
-function DatePicker({
-  id,
-  className,
-  placeholder,
-  calendarLabel,
-  formatValue,
-  disabled,
-  mode = "single",
-  selected,
-  onSelect,
-  "aria-label": ariaLabel,
-  "aria-labelledby": ariaLabelledby,
-  "aria-describedby": ariaDescribedby,
-  "aria-invalid": ariaInvalid,
-  ...calendarProps
-}: DatePickerProps) {
+function DatePicker(props: DatePickerProps) {
+  const {
+    ref,
+    id,
+    className,
+    style,
+    onFocus,
+    onBlur,
+    "aria-label": ariaLabel,
+    "aria-labelledby": ariaLabelledby,
+    "aria-describedby": ariaDescribedby,
+    "aria-invalid": ariaInvalid,
+    placeholder,
+    calendarLabel,
+    formatValue,
+    disabled,
+    mode = "single",
+    selected: selectedProp,
+    onSelect,
+    ...rest
+  } = props;
+  const [dataProps, calendarProps] = splitDataProps(rest);
   const valueId = React.useId();
   const [open, setOpen] = React.useState(false);
+  const [ownValue, setOwnValue] = React.useState<Date | DateRange>();
+  // The first end of a new range. It is dropped if the picker closes before the second.
+  const [draft, setDraft] = React.useState<DateRange>();
+
   const isRange = mode === "range";
+  // With `selected={undefined}` the picker is controlled and still empty.
+  const selected = "selected" in props ? selectedProp : ownValue;
   const { from, to } = toRange(selected);
   const text = from
-    ? (formatValue ?? defaultFormat(calendarProps.locale?.code))(from, to)
+    ? (formatValue ?? defaultFormat(calendarProps))(from, to)
     : (placeholder ?? (isRange ? "Pick dates" : "Pick a date"));
 
-  const select = (value: Date | DateRange | undefined) => {
+  const changeOpen = (next: boolean) => {
+    setOpen(next);
+    setDraft(undefined);
+  };
+
+  const select = (value: Date | DateRange) => {
+    if (!(value instanceof Date) && !(value.from && value.to)) return setDraft(value);
+    setOwnValue(value);
     // The props say which of the two `mode` calls for, but TypeScript can't follow that here.
-    (onSelect as ((value: Date | DateRange | undefined) => void) | undefined)?.(value);
-    // A range needs a second click, so stay open until it has both ends.
-    if (!isRange || toRange(value).to) setOpen(false);
+    (onSelect as ((value: Date | DateRange) => void) | undefined)?.(value);
+    changeOpen(false);
   };
 
   return (
-    <Popover open={open} onOpenChange={setOpen}>
+    <Popover open={open} onOpenChange={changeOpen}>
       <PopoverTrigger
+        ref={ref}
         id={id}
+        style={style}
+        onFocus={onFocus}
+        onBlur={onBlur}
         disabled={disabled === true}
         // A label would replace the date as the button's name, so add the date back.
         aria-label={ariaLabel}
@@ -85,6 +121,7 @@ function DatePicker({
             // A flat field, like Input.
             variant="ghost"
             data-slot="date-picker"
+            {...dataProps}
             data-empty={from ? undefined : ""}
             aria-invalid={ariaInvalid}
             className={cn(
@@ -95,7 +132,8 @@ function DatePicker({
         }
       >
         <CalendarIcon />
-        <span id={valueId} className="truncate">
+        {/* A few languages word a range differently in Node and Safari. Both are right. */}
+        <span id={valueId} className="truncate" suppressHydrationWarning>
           {text}
         </span>
       </PopoverTrigger>
@@ -111,11 +149,20 @@ function DatePicker({
         className="w-auto"
       >
         <div data-date-picker={valueId}>
-          <PickerCalendar
+          <Calendar
+            // NVDA keeps the arrow keys for itself without this role.
+            role="application"
             {...calendarProps}
-            {...({ mode, selected, onSelect: select, resetOnSelect: isRange } as CalendarProps)}
+            {...({
+              mode,
+              selected: draft ?? selected,
+              onSelect: select,
+              required: true,
+              resetOnSelect: isRange,
+            } as CalendarProps)}
             disabled={disabled}
-            shownFirst={from}
+            defaultMonth={from ?? calendarProps.defaultMonth}
+            components={{ Root: PickerCalendarRoot, ...calendarProps.components }}
           />
         </div>
       </PopoverContent>
@@ -123,46 +170,45 @@ function DatePicker({
   );
 }
 
-/**
- * Keeps track of the month so its name can be read out. NVDA also needs the
- * application role here, or it keeps the arrow keys for itself.
- */
-function PickerCalendar({
-  shownFirst,
-  month: monthProp,
-  onMonthChange,
-  ...props
-}: CalendarProps & { shownFirst?: Date }) {
-  const [ownMonth, setOwnMonth] = React.useState(
-    () => props.defaultMonth ?? shownFirst ?? props.today ?? new Date(),
-  );
-  const month = monthProp ?? ownMonth;
-  const name = month.toLocaleDateString(props.locale?.code ?? "en-US", {
-    month: "long",
-    year: "numeric",
-  });
+/** Names the calendar after the month on screen, in the words of its own caption. */
+function PickerCalendarRoot({ rootRef, ...props }: RootProps) {
+  const { months, formatters, dayPickerProps } = useDayPicker();
+  const { timeZone, numerals } = dayPickerProps;
+  const locale = { ...defaultLocale, ...dayPickerProps.locale };
+  const label = months
+    .map((month) => formatters.formatCaption(month.date, { locale, timeZone, numerals }))
+    .join(", ");
+  return <div data-slot="calendar" ref={rootRef} {...props} aria-label={label} />;
+}
 
-  return (
-    <Calendar
-      role="application"
-      aria-label={`Calendar, ${name}`}
-      {...props}
-      month={month}
-      onMonthChange={(next) => {
-        setOwnMonth(next);
-        onMonthChange?.(next);
-      }}
-    />
-  );
+function splitDataProps<Props extends object>(props: Props) {
+  const isData = ([name]: [string, unknown]) => name.startsWith("data-");
+  const entries = Object.entries(props);
+  return [
+    Object.fromEntries(entries.filter(isData)),
+    Object.fromEntries(entries.filter((entry) => !isData(entry))) as Props,
+  ] as const;
 }
 
 function toRange(value: Date | DateRange | undefined): Partial<DateRange> {
   return value instanceof Date ? { from: value } : (value ?? {});
 }
 
-function defaultFormat(locale = "en-US") {
-  const format = new Intl.DateTimeFormat(locale, { dateStyle: "medium" });
-  return (from: Date, to?: Date) => (to ? format.formatRange(from, to) : format.format(from));
+/** The same days, digits and year as the grid, whatever the locale usually uses. */
+function defaultFormat({
+  locale,
+  timeZone,
+  numerals = "latn",
+}: Pick<PropsBase, "locale" | "timeZone" | "numerals">) {
+  const format = new Intl.DateTimeFormat(locale?.code ?? "en-US", {
+    dateStyle: "medium",
+    calendar: "gregory",
+    numberingSystem: numerals,
+    timeZone,
+  });
+  // Node and browsers put different spaces around the dash.
+  return (from: Date, to?: Date) =>
+    (to ? format.formatRange(from, to) : format.format(from)).replace(/\s+/g, " ");
 }
 
 function CalendarIcon() {

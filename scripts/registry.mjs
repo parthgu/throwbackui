@@ -78,6 +78,10 @@ function registry(address) {
       ...components.map(({ name, title, description }) => {
         const path = `packages/react/src/components/${name}/${name}.tsx`;
         const source = read(path);
+        // The shadcn CLI drops comments above the first import, and this one has to survive.
+        if (/^\/\/ Adapted from[^]*^import /m.test(source)) {
+          throw new Error(`Move the licence note in ${path} below the imports.`);
+        }
         // Both kinds of dependency come from the imports, so they can't be forgotten.
         const packages = Object.entries(dependencies).filter(([pkg]) =>
           new RegExp(`from "${pkg}["/]`).test(source),

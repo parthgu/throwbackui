@@ -1,10 +1,11 @@
 "use client";
 
-// Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
-// https://github.com/shadcn-ui/ui/blob/main/LICENSE.md
 import type * as React from "react";
 import { Popover as PopoverPrimitive } from "@base-ui/react/popover";
 import { cn } from "cn";
+
+// Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
+// https://github.com/shadcn-ui/ui/blob/main/LICENSE.md
 
 function Popover(props: PopoverPrimitive.Root.Props) {
   return <PopoverPrimitive.Root {...props} />;
@@ -19,7 +20,7 @@ function PopoverContent({
   align = "center",
   alignOffset = 0,
   side = "bottom",
-  sideOffset = 6,
+  sideOffset = 4,
   ...props
 }: Omit<PopoverPrimitive.Popup.Props, "className"> &
   Pick<PopoverPrimitive.Positioner.Props, "align" | "alignOffset" | "side" | "sideOffset"> & {

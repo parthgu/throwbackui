@@ -16,32 +16,23 @@ const answers = [
   },
 ] as const;
 
-type Turn = { question: string; answer: string; done: boolean };
-
 export function Chat() {
-  const [turns, setTurns] = useState<Turn[]>([]);
+  const [asked, setAsked] = useState<{ question: string; answer: string; shown: number }>();
   const timer = useRef<ReturnType<typeof setInterval>>(undefined);
-  const streaming = turns.some((turn) => !turn.done);
+  const words = asked?.answer.split(" ") ?? [];
+  const streaming = asked !== undefined && asked.shown < words.length;
 
   useEffect(() => () => clearInterval(timer.current), []);
 
   function ask({ question, answer }: (typeof answers)[number]) {
-    const words = answer.split(" ");
     let shown = 1;
-    setTurns((all) => [...all, { question, answer: words[0] ?? "", done: false }]);
+    setAsked({ question, answer, shown });
     timer.current = setInterval(() => {
       shown += 1;
-      const done = shown >= words.length;
-      if (done) clearInterval(timer.current);
-      setTurns((all) =>
-        all.map((turn) =>
-          turn.question === question ? { ...turn, answer: words.slice(0, shown).join(" "), done } : turn,
-        ),
-      );
+      setAsked({ question, answer, shown });
+      if (shown >= answer.split(" ").length) clearInterval(timer.current);
     }, 70);
   }
-
-  const left = answers.filter(({ question }) => !turns.some((turn) => turn.question === question));
 
   return (
     <div className="flex h-full flex-col justify-between gap-6">
@@ -57,28 +48,30 @@ export function Chat() {
             <BubbleContent>It is blue and glossy, so keep it to one per screen.</BubbleContent>
           </Bubble>
         </BubbleGroup>
-        {turns.map((turn) => (
-          <div key={turn.question} className="flex flex-col gap-3">
+        {asked ? (
+          <>
             <Bubble align="end">
-              <BubbleContent>{turn.question}</BubbleContent>
+              <BubbleContent>{asked.question}</BubbleContent>
             </Bubble>
             <Bubble variant="secondary">
-              <BubbleContent>{turn.answer}</BubbleContent>
+              <BubbleContent>{words.slice(0, asked.shown).join(" ")}</BubbleContent>
             </Bubble>
-          </div>
-        ))}
+          </>
+        ) : null}
       </div>
       <div className="flex min-h-8 flex-wrap gap-2">
-        {left.map((item) => (
-          <Button key={item.question} variant="outline" size="sm" disabled={streaming} focusableWhenDisabled onClick={() => ask(item)}>
+        {answers.map((item) => (
+          <Button
+            key={item.question}
+            variant="outline"
+            size="sm"
+            disabled={streaming}
+            focusableWhenDisabled
+            onClick={() => ask(item)}
+          >
             {item.question}
           </Button>
         ))}
-        {left.length === 0 && !streaming ? (
-          <Button variant="outline" size="sm" onClick={() => setTurns([])}>
-            Start over
-          </Button>
-        ) : null}
       </div>
     </div>
   );

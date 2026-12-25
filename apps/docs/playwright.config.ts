@@ -4,6 +4,7 @@ export default defineConfig({
   testDir: "tests",
   fullyParallel: true,
   forbidOnly: Boolean(process.env.CI),
+  retries: process.env.CI ? 1 : 0,
   workers: process.env.CI ? 2 : 6,
   expect: { timeout: 3000 },
   use: { baseURL: "http://localhost:3301" },

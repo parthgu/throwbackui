@@ -2,6 +2,9 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import { edgeContrast, textContrast } from "./contrast";
 
+// The page is about today, so every run gets the same one.
+const today = new Date(2026, 11, 16, 12);
+
 const phone = { width: 390, height: 844 };
 // Safari only tabs to links with Option held, unless a system setting is on.
 const tabKey = (browser: string) => (browser === "webkit" ? "Alt+Tab" : "Tab");
@@ -9,7 +12,10 @@ const focusIsInMenu = (page: Page) =>
   page.evaluate(() => Boolean(document.activeElement?.closest("[role=dialog]")));
 
 test.beforeEach(async ({ page }) => {
+  await page.clock.setFixedTime(today);
   await page.goto("/");
+  // The calendars only render in the browser.
+  await expect(page.locator("#calendar [data-slot=calendar]")).toHaveCount(2);
 });
 
 test("has no automated accessibility problems", async ({ page }) => {
@@ -19,6 +25,11 @@ test("has no automated accessibility problems", async ({ page }) => {
   await page.getByRole("button", { name: "Open menu" }).click();
   await expect(page.locator("[data-slot=mobile-menu-row]").last()).toHaveCSS("opacity", "1");
   expect((await new AxeBuilder({ page }).include("[role=dialog]").analyze()).violations).toEqual([]);
+});
+
+test("only a disabled tile is dimmed, not one in an inert preview", async ({ page }) => {
+  await expect(page.locator("[inert] [data-slot=tile]").first()).toHaveCSS("opacity", "1");
+  await expect(page.locator("#tile").getByRole("button", { name: "Disabled" })).toHaveCSS("opacity", "0.5");
 });
 
 test("does not scroll sideways", async ({ page }) => {
@@ -41,10 +52,13 @@ test("menu works by keyboard", async ({ page, browserName }) => {
   await expect.poll(() => focusIsInMenu(page)).toBe(true);
 
   // Once around, and a little further
+  const reached = new Set<string>();
   for (let i = 0; i < 13; i++) {
     await page.keyboard.press(tabKey(browserName));
     await expect.poll(() => focusIsInMenu(page)).toBe(true);
+    reached.add(await page.evaluate(() => document.activeElement!.textContent));
   }
+  expect(reached.size).toBeGreaterThanOrEqual(10);
 
   await page.keyboard.press("Escape");
   await expect(menu).toBeHidden();
@@ -129,17 +143,17 @@ test("date picker picks one date by keyboard", async ({ page }) => {
   await trigger.focus();
   await page.keyboard.press("Enter");
   const dialog = page.getByRole("dialog", { name: "Choose a date" });
-  const month = new Date().toLocaleDateString("en-US", { month: "long", year: "numeric" });
-  await expect(dialog.getByRole("application", { name: `Calendar, ${month}` })).toBeVisible();
+  await expect(dialog.getByRole("application", { name: "December 2026" })).toBeVisible();
 
   // It opens on today, and the arrow keys work straight away.
-  const today = new Date();
   await expect(page.locator(":focus")).toHaveAttribute("data-day", today.toLocaleDateString("en-US"));
   await page.keyboard.press("ArrowDown");
   const next = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 7);
   await expect(page.locator(":focus")).toHaveAttribute("data-day", next.toLocaleDateString("en-US"));
-  const shown = next.toLocaleDateString("en-US", { month: "long", year: "numeric" });
-  await expect(dialog.getByRole("application", { name: `Calendar, ${shown}` })).toBeVisible();
+  await page.keyboard.press("PageDown");
+  await expect(dialog.getByRole("application", { name: "January 2027" })).toBeVisible();
+  await page.keyboard.press("PageUp");
+  await expect(page.locator(":focus")).toHaveAttribute("data-day", next.toLocaleDateString("en-US"));
   // Colors only count once the fade is over.
   await expect(dialog).toHaveCSS("opacity", "1");
   expect((await new AxeBuilder({ page }).include("[role=dialog]").analyze()).violations).toEqual([]);
@@ -162,6 +176,11 @@ test("date picker waits for both ends of a range, and starts over after that", a
   await days.nth(16).click();
   await expect(dialog).toBeHidden();
   await expect(trigger).toHaveText(/\d.+–.+\d/);
+  const picked = await trigger.textContent();
+  expect(
+    await trigger.locator("span").evaluate((el) => el.scrollWidth - el.clientWidth),
+    "cut off",
+  ).toBe(0);
 
   await trigger.click();
   await expect(dialog.locator("button[data-range-middle=true]")).toHaveCount(5);
@@ -171,11 +190,15 @@ test("date picker waits for both ends of a range, and starts over after that", a
   await page.keyboard.press("Escape");
   await expect(dialog).toBeHidden();
   await expect(trigger).toBeFocused();
+  await expect(trigger).toHaveText(picked!);
 });
 
 test("a bubble keeps its shape while text streams in", async ({ page }) => {
   const log = page.getByRole("log");
-  await page.getByRole("button", { name: "Does the glass need blur?" }).click();
+  const question = page.getByRole("button", { name: "Does the glass need blur?" });
+  await question.focus();
+  await page.keyboard.press("Enter");
+  await expect(log).toHaveAttribute("aria-busy", "true");
   const reply = log.locator("[data-slot=bubble-content]").last();
   const heights: number[] = [];
   while ((await log.getAttribute("aria-busy")) === "true") {
@@ -183,17 +206,33 @@ test("a bubble keeps its shape while text streams in", async ({ page }) => {
     if (box) heights.push(box.height);
   }
   await expect(reply).toContainText("every current browser.");
+  await expect(question).toBeFocused();
   // Never shorter than one line, and it only ever grows.
+  expect(new Set(heights).size).toBeGreaterThan(1);
   expect(Math.min(...heights)).toBeGreaterThanOrEqual(40);
   expect(heights).toEqual(heights.toSorted((a, b) => a - b));
 });
 
-test("focus ring is visible on every kind of control", async ({ page, browserName }) => {
-  await page.locator("#button").getByRole("button", { name: "Default" }).first().focus();
-  await page.keyboard.press(tabKey(browserName));
-  const focused = page.locator(":focus-visible");
-  await expect(focused).toHaveCSS("outline-style", "solid");
-  await expect(focused).toHaveCSS("outline-width", "2px");
+test("focus ring is visible on every kind of control", async ({ page }) => {
+  await page.keyboard.press("Tab");
+  const controls = {
+    "gel button": page.locator("#button").getByRole("button", { name: "Default" }).first(),
+    "ghost button": page.locator("#button").getByRole("button", { name: "Ghost" }),
+    input: page.locator("#input").getByRole("textbox", { name: "Project name" }),
+    segment: page.locator("#segmented-control").getByRole("radio", { name: "Week" }),
+    tile: page.locator("#tile [data-slot=tile]").first(),
+    day: page.locator("#calendar [data-selected-single=true]"),
+    "date picker": page.locator("#date-picker [data-slot=date-picker]").first(),
+  };
+  for (const [name, control] of Object.entries(controls)) {
+    await control.focus();
+    await expect(control, name).toBeFocused();
+    const ring = await control.evaluate((el) => {
+      const { outlineStyle, outlineWidth, outlineColor } = getComputedStyle(el);
+      return [outlineStyle, outlineWidth, outlineColor].join(" ");
+    });
+    expect(ring, name).toBe("solid 2px rgb(10, 79, 192)");
+  }
 });
 
 test("reduced motion turns movement off", async ({ page }) => {

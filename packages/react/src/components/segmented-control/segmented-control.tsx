@@ -14,14 +14,13 @@ function SegmentedControl<Value>({
   children,
   ...props
 }: Omit<RadioGroup.Props<Value>, "className"> & { className?: string }) {
-  const rootRef = React.useRef<HTMLDivElement>(null);
   const thumbRef = React.useRef<HTMLSpanElement>(null);
 
   // The thumb follows whichever item Base UI marks as checked, so it works the same
   // whether the value is controlled or not, and when labels change width.
   React.useLayoutEffect(() => {
-    const root = rootRef.current;
     const thumb = thumbRef.current;
+    const root = thumb?.parentElement;
     if (!root || !thumb) return;
 
     const place = () => {
@@ -48,7 +47,6 @@ function SegmentedControl<Value>({
 
   return (
     <RadioGroup
-      ref={rootRef}
       data-slot="segmented-control"
       className={cn(
         "group/segmented tb-track relative isolate inline-flex h-10 max-w-full items-stretch rounded-(--tb-radius-control) p-[3px] font-medium tracking-(--tb-tracking) data-disabled:opacity-50",
@@ -75,7 +73,7 @@ function SegmentedControlItem<Value>({
     <Radio.Root
       data-slot="segmented-control-item"
       className={cn(
-        "flex min-w-0 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-(--tb-radius-control) border border-transparent px-4 text-sm whitespace-nowrap text-tb-ink-muted select-none transition-colors duration-120 hover:text-tb-ink focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-tb-ring data-checked:text-tb-ink data-disabled:cursor-default data-disabled:opacity-50 motion-reduce:transition-none forced-colors:data-checked:text-[HighlightText] forced-colors:data-checked:forced-color-adjust-none [&_svg:not([class*='size-'])]:size-4",
+        "flex min-w-0 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-(--tb-radius-control) border border-transparent px-4 text-sm whitespace-nowrap text-tb-ink-muted select-none transition-[color] duration-120 hover:text-tb-ink focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-tb-ring data-checked:text-tb-ink data-disabled:cursor-default not-group-data-disabled/segmented:data-disabled:opacity-50 motion-reduce:transition-none forced-colors:data-checked:text-[HighlightText] forced-colors:data-checked:forced-color-adjust-none [&_svg:not([class*='size-'])]:size-4",
         // Before the thumb has been measured, the chosen item draws its own.
         "not-group-data-thumb/segmented:data-checked:tb-raised",
         className,

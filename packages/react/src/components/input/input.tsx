@@ -1,8 +1,9 @@
-// Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
-// https://github.com/shadcn-ui/ui/blob/main/LICENSE.md
 import type * as React from "react";
 import { Input as InputPrimitive } from "@base-ui/react/input";
 import { cn } from "cn";
+
+// Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
+// https://github.com/shadcn-ui/ui/blob/main/LICENSE.md
 
 function Input({ className, type, ...props }: React.ComponentProps<"input">) {
   return (
