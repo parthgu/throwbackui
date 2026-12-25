@@ -1,4 +1,4 @@
-import type { Locator } from "@playwright/test";
+import type { Locator, Page } from "@playwright/test";
 
 /**
  * Contrast measured from rendered pixels, because gradients and see-through layers
@@ -33,6 +33,100 @@ export async function textContrast(target: Locator) {
   const shot = await page.screenshot({ clip: box, animations: "disabled" });
   await hide.evaluate((el) => (el as Element).remove());
   return measure(target, shot, { kind: "text", color, opacity });
+}
+
+/**
+ * Every piece of text on the page that is below 4.5:1, against the pixels behind it. Leaves out
+ * anything turned off, which has no minimum, and anything cut off or hidden.
+ */
+export async function lowTextContrast(page: Page) {
+  const targets = await page.evaluate(async () => {
+    await Promise.all(document.getAnimations().map((animation) => animation.finished));
+    const canvas = document.createElement("canvas");
+    canvas.width = canvas.height = 1;
+    const context = canvas.getContext("2d", { willReadFrequently: true })!;
+    const targets: { name: string; box: [number, number, number, number]; color: number[] }[] = [];
+
+    for (const el of document.querySelectorAll<HTMLElement>("main *, [data-base-ui-portal] *")) {
+      const field = el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement;
+      const texts = [...el.childNodes].filter((node) => node.nodeType === 3 && node.textContent?.trim());
+      if (field ? !(el.value || el.placeholder) : !texts.length) continue;
+      if (field && ["checkbox", "radio", "range", "hidden", "file"].includes(el.type)) continue;
+      if (el.closest(":disabled, [aria-disabled=true], [data-disabled]")) continue;
+      if (!el.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
+
+      const range = document.createRange();
+      if (texts.length) {
+        range.setStartBefore(texts[0]!);
+        range.setEndAfter(texts.at(-1)!);
+      }
+      const { x, y, width, height } = (field ? el : range).getBoundingClientRect();
+      const inset = field ? 6 : 0;
+      if (width < 3 || height < 3) continue;
+      // Scrolled or clipped out of view
+      const top = document.elementFromPoint(x + width / 2, y + height / 2);
+      if (!top || !(el.contains(top) || top.contains(el))) continue;
+
+      let opacity = 1;
+      for (let at: Element | null = el; at; at = at.parentElement) {
+        opacity *= Number(getComputedStyle(at).opacity);
+      }
+      context.clearRect(0, 0, 1, 1);
+      context.fillStyle = getComputedStyle(el, field && !el.value ? "::placeholder" : undefined).color;
+      context.fillRect(0, 0, 1, 1);
+      const [r = 0, g = 0, b = 0, a = 0] = context.getImageData(0, 0, 1, 1).data;
+      const words = (field ? el.value || el.placeholder : range.toString()).trim().slice(0, 40);
+      targets.push({
+        name: `${el.tagName.toLowerCase()} "${words}"`,
+        box: [x + inset, y + inset, width - inset * 2, height - inset * 2],
+        color: [r, g, b, (a / 255) * opacity],
+      });
+    }
+    return targets;
+  });
+
+  const hide = await page.addStyleTag({
+    content: "*, *::placeholder { color: transparent !important; transition: none !important }",
+  });
+  const shot = await page.screenshot({ animations: "disabled", scale: "css" });
+  await hide.evaluate((el) => (el as Element).remove());
+
+  return page.evaluate(
+    async ({ png, targets }) => {
+      const image = new Image();
+      image.src = `data:image/png;base64,${png}`;
+      await image.decode();
+      const canvas = document.createElement("canvas");
+      canvas.width = image.width;
+      canvas.height = image.height;
+      const context = canvas.getContext("2d", { willReadFrequently: true })!;
+      context.drawImage(image, 0, 0);
+      const luminance = (color: number[]) => {
+        const [r = 0, g = 0, b = 0] = color.map((v) => {
+          const c = v / 255;
+          return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+        });
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      };
+
+      const low: string[] = [];
+      for (const { name, box, color } of targets) {
+        const { data } = context.getImageData(...box);
+        const [r = 0, g = 0, b = 0, alpha = 0] = color;
+        let worst = 21;
+        for (let i = 0; i < data.length; i += 4) {
+          if (data[i + 3] === 0) continue; // Outside the picture
+          const back = [data[i]!, data[i + 1]!, data[i + 2]!];
+          const front = [r, g, b].map((v, at) => v * alpha + back[at]! * (1 - alpha));
+          const [one, two] = [luminance(front), luminance(back)];
+          worst = Math.min(worst, (Math.max(one, two) + 0.05) / (Math.min(one, two) + 0.05));
+        }
+        if (worst < 4.5) low.push(`${name}: ${worst.toFixed(2)}`);
+      }
+      return low;
+    },
+    { png: shot.toString("base64"), targets },
+  );
 }
 
 /** The left border, as drawn, against what is just inside and just outside it. */

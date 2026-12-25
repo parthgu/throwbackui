@@ -1,21 +1,14 @@
+import { existsSync, readdirSync } from "node:fs";
 import { defineConfig } from "tsdown";
 
-const components = [
-  "bubble",
-  "button",
-  "calendar",
-  "date-picker",
-  "input",
-  "mobile-menu",
-  "popover",
-  "segmented-control",
-  "tile",
-];
+const source = (name: string) => `src/components/${name}/${name}.tsx`;
 
 export default defineConfig({
   // One import path per component: @throwbackui/react/button
   entry: Object.fromEntries(
-    components.map((name) => [name, `src/components/${name}/${name}.tsx`]),
+    readdirSync("src/components")
+      .filter((name) => existsSync(source(name)))
+      .map((name) => [name, source(name)]),
   ),
   format: ["esm"],
   platform: "neutral",

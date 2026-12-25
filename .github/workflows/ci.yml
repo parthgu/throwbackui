@@ -27,6 +27,7 @@ jobs:
       - run: pnpm registry:check
       # Build first: the page type checks against the built package.
       - run: pnpm build
+      - run: pnpm size
       - run: pnpm typecheck
       - run: pnpm test
       - run: pnpm --filter @throwbackui/docs exec playwright install --with-deps

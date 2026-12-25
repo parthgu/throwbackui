@@ -9,6 +9,7 @@ const buttonVariants = cva(
   "relative isolate inline-flex shrink-0 cursor-pointer items-center justify-center rounded-(--tb-radius-control) font-medium tracking-(--tb-tracking) whitespace-nowrap no-underline select-none transition-[scale,background-color,filter,opacity] duration-120 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-tb-ring active:scale-[0.98] data-disabled:cursor-default data-disabled:active:scale-100 data-disabled:not-data-loading:pointer-events-none data-disabled:not-data-loading:opacity-50 data-loading:cursor-progress motion-reduce:transition-none motion-reduce:active:scale-100 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
+      /** Blue is for the main action, red is for deleting. Outline, ghost and link are flat. */
       variant: {
         default: "tb-gel",
         secondary: "tb-gel tb-gel-silver aria-expanded:brightness-95",
@@ -17,6 +18,7 @@ const buttonVariants = cva(
         destructive: "tb-gel tb-gel-red",
         link: "border border-transparent text-tb-link underline-offset-4 hover:underline",
       },
+      /** The height. The icon sizes are square. */
       size: {
         default: "h-10 gap-2 px-4.5 text-[1.0625rem]",
         xs: "h-7 gap-1 px-3 text-[0.8125rem] [&_svg:not([class*='size-'])]:size-3",

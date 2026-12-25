@@ -168,3 +168,11 @@ apps/docs/public/r/
 next-env.d.ts
 test-results/
 playwright-report/
+
+# Written by `pnpm docs:generate`
+apps/docs/content/docs/components/
+apps/docs/src/generated/
+apps/docs/public/docs/
+apps/docs/public/docs.md
+apps/docs/public/llms.txt
+apps/docs/public/llms-full.txt

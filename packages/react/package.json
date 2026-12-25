@@ -5,7 +5,9 @@
   "license": "MIT",
   "author": "Parth Gupta",
   "type": "module",
-  "sideEffects": ["*.css"],
+  "sideEffects": [
+    "*.css"
+  ],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/parthgu/throwbackui.git",
@@ -21,7 +23,10 @@
       "default": "./dist/*.js"
     }
   },
-  "files": ["dist", "THIRD_PARTY_LICENSES.md"],
+  "files": [
+    "dist",
+    "THIRD_PARTY_LICENSES.md"
+  ],
   "scripts": {
     "build": "tsdown",
     "dev": "tsdown --watch",
@@ -46,6 +51,7 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "jsdom": "^31.3.0",
+    "lucide-react": "^1.96.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "tailwindcss": "^4.3.5",

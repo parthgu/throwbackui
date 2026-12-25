@@ -1,8 +1,25 @@
 @import "tailwindcss";
 @import "@throwbackui/react/styles.css";
 
+/* The examples live next to each component. */
+@source "../../../../packages/react/src/components/*/examples";
+
 @theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Code samples. All of these are at least 4.5:1 on white. */
+:root {
+  --code-text: var(--tb-ink);
+  --code-quiet: #5d6470;
+  --code-string: #0a4fc0;
+  --code-keyword: #8a2b1f;
+}
+
+/* Shows the import path and command for the chosen way to install. */
+html[data-install="shadcn"] [data-install-only="npm"],
+html[data-install="npm"] [data-install-only="shadcn"] {
+  display: none;
 }
 
 @layer base {
