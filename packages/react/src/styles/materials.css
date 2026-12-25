@@ -93,19 +93,6 @@
   --tb-gel-glow: var(--tb-silver-glow);
 }
 
-@utility tb-gel-clear {
-  --tb-elevation: 0 0 0 transparent;
-  --tb-gel-ink: var(--tb-silver-ink);
-  --tb-gel-edge: var(--tb-silver-edge);
-  --tb-gel-top: var(--tb-clear-top);
-  --tb-gel-mid: var(--tb-clear-mid);
-  --tb-gel-low: var(--tb-clear-low);
-  --tb-gel-end: var(--tb-clear-end);
-  --tb-gel-shade: var(--tb-silver-shade);
-  --tb-gel-lip: var(--tb-silver-lip);
-  --tb-gel-glow: var(--tb-silver-glow);
-}
-
 @utility tb-gel-red {
   --tb-gel-ink: var(--tb-red-ink);
   --tb-gel-edge: var(--tb-red-edge);

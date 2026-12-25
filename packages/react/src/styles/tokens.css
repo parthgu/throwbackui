@@ -39,22 +39,16 @@
   --tb-gel-gloss: rgb(255 255 255 / 0.95);
   --tb-gel-glow: rgb(255 255 255 / 0.55);
 
-  /* The same gel in silver, for every other button */
+  /* The same gel in silver, for every other button. Outline buttons use only its edge. */
   --tb-silver-ink: #15171c;
   --tb-silver-edge: #666b75;
-  --tb-silver-top: #f2f3f5;
-  --tb-silver-mid: #ebecef;
-  --tb-silver-low: #dcdee3;
-  --tb-silver-end: #eaecef;
+  --tb-silver-top: #eef0f2;
+  --tb-silver-mid: #e5e7eb;
+  --tb-silver-low: #d3d6dd;
+  --tb-silver-end: #e6e8ec;
   --tb-silver-shade: rgb(40 48 64 / 0.07);
   --tb-silver-lip: rgb(255 255 255 / 0.7);
   --tb-silver-glow: rgb(255 255 255 / 0.9);
-
-  /* Clear, for outline buttons. What is behind them shows through. */
-  --tb-clear-top: rgb(255 255 255 / 0.55);
-  --tb-clear-mid: rgb(238 240 244 / 0.35);
-  --tb-clear-low: rgb(214 218 226 / 0.4);
-  --tb-clear-end: rgb(255 255 255 / 0.5);
 
   /* And in red, for deleting and for messages that failed */
   --tb-red-ink: #420a08;

@@ -12,7 +12,7 @@ const buttonVariants = cva(
       variant: {
         default: "tb-gel",
         secondary: "tb-gel tb-gel-silver aria-expanded:brightness-95",
-        outline: "tb-gel tb-gel-clear hover:bg-tb-surface aria-expanded:brightness-95",
+        outline: "border border-(--tb-silver-edge) text-tb-ink hover:bg-tb-track active:bg-tb-line aria-expanded:bg-tb-track",
         ghost: "border border-transparent text-tb-ink hover:border-tb-edge hover:bg-tb-track active:border-tb-edge active:bg-tb-line aria-expanded:border-tb-edge aria-expanded:bg-tb-track",
         destructive: "tb-gel tb-gel-red",
         link: "border border-transparent text-tb-link underline-offset-4 hover:underline",
