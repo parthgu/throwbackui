@@ -12,6 +12,10 @@ The plan:
 
 [docs/PRD.md](docs/PRD.md) has the components, the design rules and the milestones.
 
+## Credits
+
+The look is inspired by [heyclicky](https://www.heyclicky.com). Throwback UI is a separate project, is not affiliated with heyclicky, and uses none of its code or artwork.
+
 ## License
 
 [MIT](LICENSE)
