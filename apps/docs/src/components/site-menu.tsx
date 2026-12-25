@@ -26,7 +26,7 @@ function MenuRows({ Row, Item }: { Row: RowComponent; Item: ComponentType<TilePr
     <>
       <Row>
         <Item size="tall" render={link("#calendar")}>
-          <TileMedia className="bg-tb-gel-soft">
+          <TileMedia className="bg-tb-soft">
             <MonthArt />
           </TileMedia>
           <span>
@@ -73,7 +73,7 @@ function MonthArt() {
     <span aria-hidden="true" className="grid grid-cols-6 gap-1.5 py-3">
       {Array.from({ length: 18 }, (_, day) =>
         day === 9 ? (
-          <span key={day} className="tb-gel relative isolate -m-[3px] size-4.5 rounded-full" />
+          <span key={day} className="tb-gel relative isolate -m-[3px] size-4.5 text-[0.4rem] rounded-full" />
         ) : (
           <span key={day} className="size-3 rounded-full bg-tb-surface" />
         ),

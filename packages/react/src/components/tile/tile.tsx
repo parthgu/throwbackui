@@ -5,12 +5,12 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "cn";
 
 const tileVariants = cva(
-  "relative isolate flex w-full min-w-0 cursor-pointer font-medium tracking-(--tb-tracking) text-tb-ink no-underline select-none [--tb-elevation:var(--tb-shadow-high)] transition-[scale,background-color,filter] duration-120 focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tb-ring active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none motion-reduce:active:scale-100 [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-5",
+  "relative isolate flex w-full min-w-0 cursor-pointer font-medium tracking-(--tb-tracking) no-underline select-none [--tb-elevation:var(--tb-shadow-high)] transition-[scale,background-color,filter] duration-120 focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tb-ring active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none motion-reduce:active:scale-100 [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-5",
   {
     variants: {
       variant: {
-        default: "tb-glass",
-        primary: "tb-gel text-tb-gel-ink",
+        default: "tb-glass text-tb-ink",
+        primary: "tb-gel",
       },
       size: {
         pill: "min-h-13 items-center gap-2.5 rounded-(--tb-radius-tile) px-4 text-base",

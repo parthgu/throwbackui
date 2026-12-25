@@ -21,17 +21,16 @@ const bubbleVariants = cva(
   {
     variants: {
       variant: {
-        default:
-          "*:data-[slot=bubble-content]:tb-gel *:data-[slot=bubble-content]:text-tb-gel-ink",
+        default: "*:data-[slot=bubble-content]:tb-gel",
         secondary: "*:data-[slot=bubble-content]:tb-glass",
         muted: "*:data-[slot=bubble-content]:bg-tb-sunken",
-        tinted: "*:data-[slot=bubble-content]:bg-tb-gel-soft",
+        tinted: "*:data-[slot=bubble-content]:bg-tb-soft",
         outline:
           "*:data-[slot=bubble-content]:border-tb-edge *:data-[slot=bubble-content]:bg-tb-surface",
         ghost:
           "*:data-[slot=bubble-content]:rounded-none *:data-[slot=bubble-content]:border-0 *:data-[slot=bubble-content]:p-0",
         destructive:
-          "*:data-[slot=bubble-content]:bg-tb-danger-soft *:data-[slot=bubble-content]:text-tb-danger",
+          "*:data-[slot=bubble-content]:tb-gel *:data-[slot=bubble-content]:tb-gel-red",
       },
     },
     defaultVariants: {

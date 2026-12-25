@@ -104,12 +104,12 @@ function Calendar({
           String.raw`[&.rdp-range\_end:not(.rdp-range\_start,:first-child)]:bg-linear-to-l [&.rdp-range\_end:not(.rdp-range\_start,:first-child)]:rtl:bg-linear-to-r`,
           defaults.day,
         ),
-        range_start: cn("z-1 from-transparent from-50% to-tb-gel-soft to-50%", defaults.range_start),
+        range_start: cn("z-1 from-transparent from-50% to-tb-soft to-50%", defaults.range_start),
         range_middle: cn(
-          "bg-tb-gel-soft first:rounded-s-full last:rounded-e-full",
+          "bg-tb-soft first:rounded-s-full last:rounded-e-full",
           defaults.range_middle,
         ),
-        range_end: cn("z-1 from-transparent from-50% to-tb-gel-soft to-50%", defaults.range_end),
+        range_end: cn("z-1 from-transparent from-50% to-tb-soft to-50%", defaults.range_end),
         today: defaults.today,
         outside: cn("text-tb-ink-muted", defaults.outside),
         disabled: cn("opacity-40", defaults.disabled),
@@ -197,13 +197,13 @@ function CalendarDayButton({
       data-range-end={modifiers.range_end}
       data-range-middle={modifiers.range_middle}
       className={cn(
-        "size-full p-0 font-normal focus-visible:z-10 focus-visible:outline-offset-1",
+        "size-full p-0 text-base font-normal focus-visible:z-10 focus-visible:outline-offset-1",
         picked && "font-medium",
         // Forced colors drop backgrounds, so picked days use the system's own highlight.
         modifiers.selected &&
           "forced-colors:bg-[Highlight] forced-colors:bg-none forced-colors:text-[HighlightText] forced-colors:shadow-none forced-colors:forced-color-adjust-none forced-colors:before:hidden",
         !picked && "text-inherit",
-        inMiddle && "hover:bg-tb-gel-soft-hover",
+        inMiddle && "hover:bg-tb-soft-hover",
         // Today is a small dot under the number, in the color of the number.
         modifiers.today &&
           "after:absolute after:bottom-[14%] after:left-1/2 after:size-1 after:-translate-x-1/2 after:rounded-full after:border-2 after:border-current",

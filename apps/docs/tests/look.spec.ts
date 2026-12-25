@@ -218,7 +218,7 @@ test("text is at least 4.5:1 and input edges at least 3:1", async ({ page }, inf
   const bubble = page.locator("#bubble");
   const text = {
     "gel button": button.getByRole("button", { name: "Default" }).first(),
-    "glass button": button.getByRole("button", { name: "Secondary" }),
+    "silver button": button.getByRole("button", { name: "Secondary" }),
     "destructive button": button.getByRole("button", { name: "Destructive" }),
     "link button": button.getByRole("button", { name: "Link" }),
     "gel bubble": bubble.getByText("Default, on the end side"),

@@ -5,26 +5,26 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "cn";
 
 const buttonVariants = cva(
-  "relative isolate inline-flex shrink-0 cursor-pointer items-center justify-center rounded-(--tb-radius-control) font-medium tracking-(--tb-tracking) whitespace-nowrap text-tb-ink no-underline select-none transition-[scale,background-color,filter,opacity] duration-120 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-tb-ring active:scale-[0.98] data-disabled:cursor-default data-disabled:active:scale-100 data-disabled:not-data-loading:pointer-events-none data-disabled:not-data-loading:opacity-50 data-loading:cursor-progress motion-reduce:transition-none motion-reduce:active:scale-100 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "relative isolate inline-flex shrink-0 cursor-pointer items-center justify-center rounded-(--tb-radius-control) font-medium tracking-(--tb-tracking) whitespace-nowrap no-underline select-none transition-[scale,background-color,filter,opacity] duration-120 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-tb-ring active:scale-[0.98] data-disabled:cursor-default data-disabled:active:scale-100 data-disabled:not-data-loading:pointer-events-none data-disabled:not-data-loading:opacity-50 data-loading:cursor-progress motion-reduce:transition-none motion-reduce:active:scale-100 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
-        default: "tb-gel text-tb-gel-ink",
-        secondary: "tb-glass aria-expanded:bg-tb-sunken",
-        outline: "tb-glass [--tb-elevation:0_0_0_transparent] aria-expanded:bg-tb-sunken",
-        ghost: "border border-transparent hover:bg-tb-sunken aria-expanded:bg-tb-sunken",
-        destructive: "border border-transparent bg-tb-danger-soft text-tb-danger hover:bg-tb-danger-soft-hover",
-        link: "border border-transparent text-tb-gel-link underline-offset-4 hover:underline",
+        default: "tb-gel",
+        secondary: "tb-gel tb-gel-silver aria-expanded:brightness-95",
+        outline: "border border-tb-edge-strong bg-tb-surface text-tb-ink hover:bg-tb-sunken aria-expanded:bg-tb-sunken",
+        ghost: "border border-transparent text-tb-ink hover:bg-tb-sunken aria-expanded:bg-tb-sunken",
+        destructive: "tb-gel tb-gel-red",
+        link: "border border-transparent text-tb-link underline-offset-4 hover:underline",
       },
       size: {
-        default: "h-10 gap-2 px-4.5 text-base",
-        xs: "h-7 gap-1 px-2.5 text-xs [&_svg:not([class*='size-'])]:size-3",
-        sm: "h-8 gap-1.5 px-3.5 text-sm [&_svg:not([class*='size-'])]:size-3.5",
-        lg: "h-12 gap-2.5 px-6 text-lg [&_svg:not([class*='size-'])]:size-5",
-        icon: "size-10",
-        "icon-xs": "size-7 [&_svg:not([class*='size-'])]:size-3",
-        "icon-sm": "size-8 [&_svg:not([class*='size-'])]:size-3.5",
-        "icon-lg": "size-12 [&_svg:not([class*='size-'])]:size-5",
+        default: "h-10 gap-2 px-4.5 text-[1.0625rem]",
+        xs: "h-7 gap-1 px-3 text-[0.8125rem] [&_svg:not([class*='size-'])]:size-3",
+        sm: "h-8 gap-1.5 px-3.5 text-[0.9375rem] [&_svg:not([class*='size-'])]:size-3.5",
+        lg: "h-12 gap-2.5 px-6 text-xl [&_svg:not([class*='size-'])]:size-5",
+        icon: "size-10 text-[1.0625rem]",
+        "icon-xs": "size-7 text-[0.8125rem] [&_svg:not([class*='size-'])]:size-3",
+        "icon-sm": "size-8 text-[0.9375rem] [&_svg:not([class*='size-'])]:size-3.5",
+        "icon-lg": "size-12 text-xl [&_svg:not([class*='size-'])]:size-5",
       },
     },
     defaultVariants: {

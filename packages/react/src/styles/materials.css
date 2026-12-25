@@ -1,8 +1,8 @@
 /*
   The materials. Put them on an element that is also `relative isolate`: the
   highlight is a ::before that sits above the background and below the content.
-  Light and shade are measured in pixels, so a tall bubble or tile keeps the
-  same edge as a small button.
+  Light and shade have a fixed size, so a tall bubble or tile keeps the same
+  edge as a small button.
 */
 @utility tb-glass {
   border: 1px solid var(--tb-edge);
@@ -36,38 +36,73 @@
   }
 }
 
+/*
+  A thin dark edge, a crisp highlight along the top, a deeper band low down and
+  light under it. The highlight is sized in em, so it follows the text size.
+*/
 @utility tb-gel {
   border: 1px solid var(--tb-gel-edge);
+  color: var(--tb-gel-ink);
   background-image: linear-gradient(
     var(--tb-gel-top),
-    var(--tb-gel-mid) min(48%, 26px),
-    var(--tb-gel-low) max(78%, 100% - 14px),
+    var(--tb-gel-mid) min(50%, 26px),
+    var(--tb-gel-low) max(78%, 100% - 11px),
     var(--tb-gel-end)
   );
   box-shadow:
-    0 1px 2px var(--tb-gel-glow),
-    0 5px 12px var(--tb-gel-glow),
-    inset 0 1px 0 var(--tb-gel-gloss),
-    inset 0 -1px 0 var(--tb-gel-lip),
-    inset 0 -8px 8px -6px var(--tb-gel-shade);
+    var(--tb-shadow-low),
+    inset 0 -1px 1px var(--tb-gel-lip),
+    inset 0 -8px 8px -5px var(--tb-gel-shade);
+  text-shadow: 0 1px 1px var(--tb-gel-glow);
 
   &::before {
     content: "";
     position: absolute;
     z-index: -1;
-    inset: 0;
-    border-radius: inherit;
-    background-image: linear-gradient(var(--tb-gel-gloss), transparent min(50%, 20px));
+    inset: 0.14em 0.62em auto;
+    height: 0.78em;
+    border-radius: 999px;
+    background-image: linear-gradient(var(--tb-gel-gloss), rgb(255 255 255 / 0.1));
     pointer-events: none;
   }
 
   &:is(button, a):hover {
-    filter: saturate(1.15) brightness(0.985);
+    filter: brightness(1.03) saturate(1.08);
   }
 
   &:is(button, a):active {
-    filter: saturate(1.2) brightness(0.94);
+    filter: brightness(0.97) saturate(1.35);
   }
+
+  /* Dimming alone would turn the white highlight gray. */
+  &:is(button, a):active::before {
+    opacity: 0.55;
+  }
+}
+
+/* The two other tones. Use them together with tb-gel. */
+@utility tb-gel-silver {
+  --tb-gel-ink: var(--tb-silver-ink);
+  --tb-gel-edge: var(--tb-silver-edge);
+  --tb-gel-top: var(--tb-silver-top);
+  --tb-gel-mid: var(--tb-silver-mid);
+  --tb-gel-low: var(--tb-silver-low);
+  --tb-gel-end: var(--tb-silver-end);
+  --tb-gel-shade: var(--tb-silver-shade);
+  --tb-gel-lip: var(--tb-silver-lip);
+  --tb-gel-glow: var(--tb-silver-glow);
+}
+
+@utility tb-gel-red {
+  --tb-gel-ink: var(--tb-red-ink);
+  --tb-gel-edge: var(--tb-red-edge);
+  --tb-gel-top: var(--tb-red-top);
+  --tb-gel-mid: var(--tb-red-mid);
+  --tb-gel-low: var(--tb-red-low);
+  --tb-gel-end: var(--tb-red-end);
+  --tb-gel-shade: var(--tb-red-shade);
+  --tb-gel-lip: var(--tb-red-lip);
+  --tb-gel-glow: var(--tb-red-glow);
 }
 
 /* The groove a thumb slides in */

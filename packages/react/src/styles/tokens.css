@@ -14,10 +14,8 @@
   --tb-edge-strong: #7b828e;
   --tb-ring: #0a4fc0;
 
-  /* Errors */
+  /* Error text and edges */
   --tb-danger: #b42318;
-  --tb-danger-soft: #fbe9e7;
-  --tb-danger-soft-hover: #f7dad6;
 
   /* Glass */
   --tb-glass-top: rgb(255 255 255 / 0.78);
@@ -29,20 +27,44 @@
   --tb-shade: rgb(24 32 48 / 0.13);
   --tb-lip: rgb(255 255 255 / 0.75);
 
-  /* Gel, for the one main action and anything switched on */
-  --tb-gel-ink: #0a1d42;
-  --tb-gel-link: #0a4fc0;
-  --tb-gel-edge: #4f8ce6;
-  --tb-gel-top: #dcebff;
-  --tb-gel-mid: #a3cbff;
-  --tb-gel-low: #7fb6ff;
-  --tb-gel-end: #a5d2ff;
-  --tb-gel-soft: #e3eeff;
-  --tb-gel-soft-hover: #d3e4ff;
-  --tb-gel-gloss: rgb(255 255 255 / 0.8);
-  --tb-gel-lip: rgb(255 255 255 / 0.4);
-  --tb-gel-shade: rgb(14 74 184 / 0.28);
-  --tb-gel-glow: rgb(20 88 204 / 0.2);
+  /* Gel, in blue. For the one main action and anything switched on. */
+  --tb-gel-ink: #0b1430;
+  --tb-gel-edge: #1f3a93;
+  --tb-gel-top: #e6f0ff;
+  --tb-gel-mid: #a9ccff;
+  --tb-gel-low: #74aefd;
+  --tb-gel-end: #a2dafb;
+  --tb-gel-shade: rgb(12 88 214 / 0.2);
+  --tb-gel-lip: rgb(214 246 255 / 0.6);
+  --tb-gel-gloss: rgb(255 255 255 / 0.95);
+  --tb-gel-glow: rgb(255 255 255 / 0.55);
+
+  /* The same gel in silver, for every other button */
+  --tb-silver-ink: #15171c;
+  --tb-silver-edge: #666b75;
+  --tb-silver-top: #f2f3f5;
+  --tb-silver-mid: #ebecef;
+  --tb-silver-low: #dcdee3;
+  --tb-silver-end: #eaecef;
+  --tb-silver-shade: rgb(40 48 64 / 0.07);
+  --tb-silver-lip: rgb(255 255 255 / 0.7);
+  --tb-silver-glow: rgb(255 255 255 / 0.9);
+
+  /* And in red, for deleting and for messages that failed */
+  --tb-red-ink: #420a08;
+  --tb-red-edge: #98261f;
+  --tb-red-top: #ffedea;
+  --tb-red-mid: #ffc2bb;
+  --tb-red-low: #fb9c93;
+  --tb-red-end: #ffc9b5;
+  --tb-red-shade: rgb(205 32 20 / 0.17);
+  --tb-red-lip: rgb(255 238 226 / 0.6);
+  --tb-red-glow: rgb(255 255 255 / 0.5);
+
+  /* Flat blue: links, and the band inside a range */
+  --tb-link: #0a4fc0;
+  --tb-soft: #e3eeff;
+  --tb-soft-hover: #d3e4ff;
 
   /* The raised white thumb */
   --tb-thumb-top: #ffffff;
@@ -50,8 +72,8 @@
   --tb-thumb-edge: #b9bec7;
   --tb-track: rgb(24 32 48 / 0.055);
 
-  /* Two elevations, no more */
-  --tb-shadow-low: 0 1px 2px rgb(24 32 48 / 0.06), 0 4px 10px rgb(24 32 48 / 0.08);
+  /* Two elevations, no more. Buttons use the low one. */
+  --tb-shadow-low: 0 1px 2px rgb(24 32 48 / 0.08), 0 6px 16px rgb(24 32 48 / 0.12);
   --tb-shadow-high: 0 2px 4px rgb(24 32 48 / 0.04), 0 10px 24px rgb(24 32 48 / 0.1);
 
   /* Corners */
@@ -77,11 +99,7 @@
   --color-tb-edge-strong: var(--tb-edge-strong);
   --color-tb-ring: var(--tb-ring);
   --color-tb-danger: var(--tb-danger);
-  --color-tb-danger-soft: var(--tb-danger-soft);
-  --color-tb-danger-soft-hover: var(--tb-danger-soft-hover);
-  --color-tb-gel-ink: var(--tb-gel-ink);
-  --color-tb-gel-link: var(--tb-gel-link);
-  --color-tb-gel-edge: var(--tb-gel-edge);
-  --color-tb-gel-soft: var(--tb-gel-soft);
-  --color-tb-gel-soft-hover: var(--tb-gel-soft-hover);
+  --color-tb-link: var(--tb-link);
+  --color-tb-soft: var(--tb-soft);
+  --color-tb-soft-hover: var(--tb-soft-hover);
 }

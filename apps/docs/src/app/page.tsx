@@ -84,7 +84,7 @@ export default function Page() {
           <Section
             id="button"
             title="Button"
-            description="Blue is the main action. Glass is everything else. Flat ones are for quiet or crowded places."
+            description="Blue is the main action, silver is any other, and red deletes. Flat ones are for quiet or crowded places."
           >
             <Row label="Variants">
               <Button>Default</Button>
@@ -169,7 +169,7 @@ export default function Page() {
           >
             <div className="tb-dots grid max-w-xl grid-cols-2 gap-1.5 rounded-[40px] border border-tb-line p-5 sm:grid-cols-3">
               <Tile size="tall" render={<a href="#bubble" />}>
-                <TileMedia className="bg-tb-gel-soft p-3">
+                <TileMedia className="bg-tb-soft p-3">
                   <span aria-hidden="true" className="tb-gel relative isolate h-9 w-20 rounded-[18px] rounded-ee-md" />
                 </TileMedia>
                 <span>

@@ -34,12 +34,12 @@ Throwback UI is an open source React component library with a soft glass look: p
 
 ## Design language
 
-The rule: small things are glass, large surfaces stay flat, and one blue marks the main action.
+The rule: buttons are glossy, tiles are glass, large surfaces stay flat, and one blue marks the main action.
 
 ### What keeps it modern
 
-- **Almost no color.** Black text, grays and one blue, used for the main action, anything switched on and your own chat bubble.
-- **Soft edges.** Tiles get a light gray outline, never a dark one.
+- **Almost no color.** Black text, grays and one blue, used for the main action, anything switched on and your own chat bubble. Red is only for deleting and for errors.
+- **Two kinds of edge.** Tiles get a light gray outline. Buttons get a thin dark one, so they stand out from the tiles around them.
 - **Depth from light.** A thin highlight on top, shade along the bottom edge and one soft shadow.
 - **Big, plain shapes.** Corners of 24 to 32 px, 16 px labels and gaps of 4 to 6 px between tiles.
 - **Flat where it counts.** Page, text and content cards never get the shine.
@@ -50,12 +50,12 @@ The rule: small things are glass, large surfaces stay flat, and one blue marks t
 | --- | --- |
 | Page | One flat canvas color. A faint dot grid is optional and sits only behind glass |
 | Type | The same tight tracking everywhere, two weights, and a font that can be swapped |
-| Glass | A pale see-through gradient with a light gray edge. The default for buttons, tiles and tracks |
-| Gel | A pale to mid blue gradient with a soft blue edge and a white highlight along the top. Only for the one main action |
+| Glass | A pale see-through gradient with a light gray edge. The default for tiles, tracks and replies in a chat |
+| Gel | A solid gradient with a thin dark edge, a crisp white highlight along the top and light along the bottom. Blue is only for the one main action, silver is for every other button, and red is for deleting and for messages that failed |
 | Segmented control | Glass track with a raised white thumb |
-| Chat bubble | Gel for the sender, glass for the reply. Tone is a prop, and one tighter corner shows who is speaking |
+| Chat bubble | Blue gel for the sender, glass for the reply. Tone is a prop, and one tighter corner shows who is speaking |
 | Mobile menu | A full screen grid filled with Tiles of mixed sizes |
-| Calendar | Flat days in a plain grid. Gel only on the picked day or the two ends of a range, with a pale blue band between them |
+| Calendar | Flat days in a plain grid. Blue gel only on the picked day or the two ends of a range, with a pale blue band between them |
 | Content cards | Never glossy |
 | Shadow | Two elevation tokens, no more |
 | Motion | Short transforms, off when the user prefers reduced motion |

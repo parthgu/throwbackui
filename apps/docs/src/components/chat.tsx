@@ -7,7 +7,7 @@ import { Button } from "@throwbackui/react/button";
 const answers = [
   {
     question: "When do I use secondary?",
-    answer: "For every other action on the screen. It is glass, so it stays quiet next to the blue one.",
+    answer: "For every other action on the screen. It is silver, so it stays quiet next to the blue one.",
   },
   {
     question: "Does the glass need blur?",
