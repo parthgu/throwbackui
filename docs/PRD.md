@@ -55,6 +55,7 @@ The rule: small things are glass, large surfaces stay flat, and one blue marks t
 | Segmented control | Glass track with a raised white thumb |
 | Chat bubble | Gel for the sender, glass for the reply. Tone is a prop, and one tighter corner shows who is speaking |
 | Mobile menu | A full screen grid filled with Tiles of mixed sizes |
+| Calendar | Flat days in a plain grid. Gel only on the picked day or the two ends of a range, with a pale blue band between them |
 | Content cards | Never glossy |
 | Shadow | Two elevation tokens, no more |
 | Motion | Short transforms, off when the user prefers reduced motion |
@@ -71,7 +72,7 @@ The rule: small things are glass, large surfaces stay flat, and one blue marks t
 
 ## What to build on
 
-Build on Base UI. Start from shadcn's own Base UI component source, which is MIT licensed, and replace the styling. Add React DayPicker later for calendars, as [shadcn does](https://ui.shadcn.com/docs/components/base/calendar).
+Build on Base UI, with React DayPicker for Calendar and Date Picker. shadcn [uses the same pair](https://ui.shadcn.com/docs/components/base/calendar). Start from its component source, which is MIT licensed, and replace the styling.
 
 | Option | shadcn support | Best reason to pick it | Main drawback | Size, KB | Releases in 12 months |
 | --- | --- | --- | --- | --- | --- |
@@ -94,21 +95,27 @@ Size is Dialog, Menu, Select, Tabs and Switch bundled together, minified and gzi
 ### What it costs
 
 - Menus are heavy: 60 KB for Menu alone with esbuild, against 35 KB for Radix. Switch (6 KB) and Tabs (13 KB) are close to Radix.
-- There are no calendar, table, tree or color components. Tables can be styled HTML, and tree and color are out of scope for version 1.
+- There are no calendar, table, tree or color components. Calendars come from React DayPicker. Tables can be styled HTML, and tree and color are out of scope for version 1.
 - Listbox and Password Field are still marked preview in version 1.10, so avoid them until they are stable.
 
-Pick React Aria instead if date ranges, color pickers, editable tables or drag and drop become central.
+### Calendars
+
+Base UI is [working on a calendar](https://github.com/mui/base-ui/issues/1709), but there is no release date. [React DayPicker](https://daypicker.dev/) is MIT licensed and handles single days, several days, ranges, keyboard use and other languages. It adds about 20 KB, only for apps that use a calendar.
+
+React Aria has its own calendar, so it was compared before settling this. A date picker comes to 55–63 KB with Base UI and React DayPicker, and 74–78 KB with React Aria, measured the same way as the table above. React Aria's version includes separate fields for typing the month, day and year, which is its main advantage here. Ours takes a typed date in a normal text box.
+
+Pick React Aria instead if separate date and time fields, color pickers, editable tables or drag and drop become central.
 
 ## Components
 
-The first release has 27 components, enough for a landing page and a simple app. Version 1.0 brings the total to 58.
+The first release has 29 components, enough for a landing page and a simple app. Version 1.0 brings the total to 58.
 
-| Group | In v0.1 (27) | Added by v1.0 (31) |
+| Group | In v0.1 (29) | Added by v1.0 (29) |
 | --- | --- | --- |
 | Buttons | Button, Button Group, Toggle Group | Toggle |
 | Forms | Field, Input, Textarea, Checkbox, Radio Group | Input Group, Number Field, Input OTP |
 | Controls | Switch, Slider, Segmented Control | Toolbar |
-| Pickers | Select | Combobox, Calendar, Date Picker |
+| Pickers | Select, Calendar, Date Picker | Combobox |
 | Overlays | Dialog, Popover, Tooltip, Toast | Alert Dialog, Drawer, Hover Card |
 | Menus | Dropdown Menu | Context Menu, Menubar, Command |
 | Navigation | Tabs, Accordion, Mobile Menu | Breadcrumb, Pagination, Sidebar |
@@ -120,6 +127,8 @@ The first release has 27 components, enough for a landing page and a simple app.
 Where shadcn has the same component, keep its name, parts and props, so installing ours is a drop-in swap. Six are new and carry the look: Tile, Mobile Menu, Segmented Control, Window, Voice Wave and Agent Cursor.
 
 Mobile Menu is a Base UI [Dialog](https://base-ui.com/react/components/dialog) filled with Tiles, so keeping focus inside and locking page scroll come built in. Tiles have three sizes: a pill, a standard tile and a double-height one for media. The close button sits inside the panel, so someone using a screen reader on a phone can get out.
+
+Calendar keeps the props of shadcn's Calendar and picks one day, several days or a range. shadcn's [date picker](https://ui.shadcn.com/docs/components/base/date-picker) is a recipe, a Popover with a Calendar inside. Here it is a finished component made from our own Popover, Calendar and Button. It takes one date or a range, and people can type the date as well.
 
 ## Distribution
 
@@ -227,7 +236,7 @@ A component counts as done when it has code, tests, a docs page with at least th
 - **High contrast mode:** gradients and shadows disappear there, so a real border has to carry every shape.
 - **Focus:** a visible ring on every control, clearly different from the glossy highlight.
 - **Tests:** keyboard behavior, automated accessibility checks, and screenshots in every theme that has shipped.
-- **Size:** no more than 3 KB gzipped per component on top of Base UI (proposed budget).
+- **Size:** no more than 3 KB gzipped per component on top of Base UI or React DayPicker (proposed budget). Apps without a calendar never ship React DayPicker.
 - **Works with:** React 19, Tailwind CSS 4, Next.js and Vite, and current Chrome, Edge, Firefox and Safari.
 - **Server components:** only the interactive parts are marked `"use client"`.
 
@@ -237,12 +246,12 @@ A small look proof comes first, and nothing else gets built until the owner appr
 
 | Phase | What it includes | Done when |
 | --- | --- | --- |
-| Look proof | 6 components on one demo page, with both installs working | The owner approves the look |
-| v0.1 | 27 components, light theme, docs site, agent skill | All 27 meet the quality bar |
+| Look proof | 8 components on one demo page, with both installs working | The owner approves the look |
+| v0.1 | 29 components, light theme, docs site, agent skill | All 29 meet the quality bar |
 | v0.5 | Dark theme, MCP server, DESIGN.md, agent evals, shadcn listing | 90% of evals pass |
 | v1.0 | 58 components, stable API | No open accessibility bugs |
 
-The look proof is one page with Button, Input, Segmented Control, Tile, Mobile Menu and Bubble, plus Button installed both ways in a fresh app. It tests the two biggest unknowns, the look and the double publishing, before the expensive part.
+The look proof is one page with Button, Input, Segmented Control, Tile, Mobile Menu, Bubble, Calendar and Date Picker, plus Button and Date Picker installed both ways in a fresh app. It tests the two biggest unknowns, the look and the double publishing, before the expensive part.
 
 There are no dates yet. The look proof will show how long one component really takes.
 
@@ -263,4 +272,3 @@ There are no dates yet. The look proof will show how long one component really t
 ## Open questions
 
 - When does dark mode ship? Suggested: v0.5. Tokens allow for it from the start, but the look gets settled in light first.
-- Can calendars and date pickers wait for v1.0? Suggested: yes. Needing them early is the strongest argument for React Aria over Base UI.
