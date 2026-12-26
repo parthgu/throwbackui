@@ -183,7 +183,7 @@ function ComboboxItem({
     <ComboboxPrimitive.Item
       data-slot="combobox-item"
       className={cn(
-        "tb-row relative flex min-h-10 cursor-default items-center gap-2.5 rounded-[calc(var(--tb-radius-tile)-6px)] py-1.5 ps-[11px] pe-10 text-base wrap-anywhere outline-none select-none data-disabled:pointer-events-none data-disabled:opacity-50 data-highlighted:tb-satin [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "tb-row relative flex min-h-10 cursor-default items-center gap-2.5 rounded-[calc(var(--tb-radius-tile)-6px)] py-1.5 ps-[11px] pe-10 text-base wrap-anywhere outline-none select-none data-disabled:pointer-events-none data-disabled:opacity-50 data-highlighted:tb-satin data-highlighted:tb-row-on [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className,
       )}
       {...props}

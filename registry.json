@@ -285,14 +285,14 @@
           },
           "@media (forced-colors: active)": {
             "border-color": "Canvas"
-          },
-          "&:is([data-highlighted], [data-active])": {
-            "@media (forced-colors: active)": {
-              "border-color": "Highlight !important",
-              "background-color": "Highlight !important",
-              "color": "HighlightText !important",
-              "forced-color-adjust": "none"
-            }
+          }
+        },
+        "@utility tb-row-on": {
+          "@media (forced-colors: active)": {
+            "border-color": "Highlight !important",
+            "background-color": "Highlight !important",
+            "color": "HighlightText !important",
+            "forced-color-adjust": "none"
           }
         },
         "@utility tb-popup": {

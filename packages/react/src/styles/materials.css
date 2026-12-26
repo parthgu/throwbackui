@@ -146,7 +146,8 @@
 
 /*
   A row in a menu, a list or a sidebar. The border is there all the time, so the
-  text doesn't move when the row gets one. Use it with data-highlighted:tb-satin.
+  text doesn't move when the row gets one. A highlighted row is also tb-satin and
+  tb-row-on.
 */
 @utility tb-row {
   border: 1px solid transparent;
@@ -158,15 +159,18 @@
   @media (forced-colors: active) {
     border-color: Canvas;
   }
+}
 
-  /* The row may have colors of its own, such as the red of a delete item. */
-  &:is([data-highlighted], [data-active]) {
-    @media (forced-colors: active) {
-      border-color: Highlight !important;
-      background-color: Highlight !important;
-      color: HighlightText !important;
-      forced-color-adjust: none;
-    }
+/*
+  The system colors of a highlighted row in high contrast mode. The row may have
+  colors of its own, such as the red of a delete item.
+*/
+@utility tb-row-on {
+  @media (forced-colors: active) {
+    border-color: Highlight !important;
+    background-color: Highlight !important;
+    color: HighlightText !important;
+    forced-color-adjust: none;
   }
 }
 

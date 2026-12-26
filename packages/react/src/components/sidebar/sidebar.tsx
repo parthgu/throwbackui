@@ -452,7 +452,7 @@ function SidebarMenuItem({ className, ...props }: React.ComponentProps<"li">) {
 
 // A row, in the menu and below another row.
 const row =
-  "tb-row flex w-full min-w-0 cursor-pointer items-center gap-3 overflow-hidden rounded-(--tb-radius-field) text-start no-underline outline-tb-ring transition-[background-color] duration-120 hover:bg-tb-track focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 aria-expanded:bg-tb-track data-active:tb-satin data-active:bg-tb-soft data-active:font-medium data-active:text-tb-link motion-reduce:transition-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&>span:last-child]:truncate";
+  "tb-row flex w-full min-w-0 cursor-pointer items-center gap-3 overflow-hidden rounded-(--tb-radius-field) text-start no-underline outline-tb-ring transition-[background-color] duration-120 hover:bg-tb-track focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 aria-expanded:bg-tb-track data-active:tb-satin data-active:tb-row-on data-active:bg-tb-soft data-active:font-medium data-active:text-tb-link motion-reduce:transition-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&>span:last-child]:truncate";
 
 const sidebarMenuButtonVariants = cva(
   [

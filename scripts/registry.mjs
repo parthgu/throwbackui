@@ -30,9 +30,10 @@ function toObject(container) {
       continue;
     }
     const key = node.type === "atrule" ? `@${node.name} ${node.params}`.trim() : node.selector;
-    // The shadcn CLI writes the selector into the condition, and the project no longer builds.
-    if (node.type === "rule" && container.name === "media") {
-      throw new Error(`Put "@media ${container.params}" inside "${key}", not around it.`);
+    // The shadcn CLI loses one of the two, and the styles apply to every element or don't build.
+    const pair = [container, node];
+    if (pair.some(({ name }) => name === "media") && pair.some(({ type }) => type === "rule")) {
+      throw new Error(`Write "${key}" without nesting it in or around a media query.`);
     }
     if (key in out) throw new Error(`Write "${key}" once, not twice.`);
     out[key] = toObject(node);

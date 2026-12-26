@@ -146,7 +146,7 @@ function SelectItem({
     <SelectPrimitive.Item
       data-slot="select-item"
       className={cn(
-        "tb-row flex min-h-10 cursor-default items-center gap-2 rounded-[calc(var(--tb-radius-tile)-6px)] px-[11px] text-base outline-none select-none data-disabled:pointer-events-none data-disabled:opacity-50 data-highlighted:tb-satin",
+        "tb-row flex min-h-10 cursor-default items-center gap-2 rounded-[calc(var(--tb-radius-tile)-6px)] px-[11px] text-base outline-none select-none data-disabled:pointer-events-none data-disabled:opacity-50 data-highlighted:tb-satin data-highlighted:tb-row-on",
         className,
       )}
       {...props}
