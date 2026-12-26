@@ -261,7 +261,7 @@ There are no dates yet. The look proof will show how long one component really t
 
 ### How to tell it is working
 
-- **Agents:** at least 90% of eval prompts pass with the skill installed (proposed target, to be set properly after the first run).
+- **Agents:** at least 90% of eval prompts pass with the skill installed. In the first full run, on 2026-12-26, 12 of 12 passed with it and 11 of 12 without it.
 - **Install:** a new Next.js or Vite app shows a styled button in three commands or fewer, by either path.
 - **Adoption:** npm downloads, registry requests and GitHub stars, tracked from v0.1 with no target yet.
 

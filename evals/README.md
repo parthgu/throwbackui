@@ -26,7 +26,11 @@ pnpm evals --grade evals/results/<run>   # grades saved results again, without r
 | `--minutes` | `15` | Stops a run that takes longer than this |
 | `--keep` | off | Keeps the temporary apps |
 
-In the first five runs, with Claude Opus 5.6, a run cost $0.53 to $0.93 at API prices and took 78 to 115 seconds. All 12 prompts with and without the skill are 24 runs, so expect about $18 and 15 minutes with three at a time. The command prints the most it can spend before it starts.
+All 12 prompts with and without the skill are 24 runs. With Claude Opus 5.6 and three at a time, they cost $14.71 at API prices and took 11 minutes. One run cost $0.30 to $1.08 and took 33 to 107 seconds. The command prints the most it can spend before it starts.
+
+| Full run | Version | Model | With the skill | Without it |
+| --- | --- | --- | --- | --- |
+| 2026-12-26 | 0.5.0 | Claude Opus 5.6 | 12 of 12 | 11 of 12, one with hard-coded colors |
 
 The answers differ from run to run. One run per prompt shows where agents go wrong. To compare two versions of the skill, use `--repeat 3` or more.
 
