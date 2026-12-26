@@ -124,7 +124,7 @@ function DrawerContent({
           data-snap-points={snaps}
           initialFocus={viewport.initialFocus}
           className={cn(
-            "group/drawer-popup pointer-events-auto absolute flex flex-col border border-tb-line bg-tb-surface text-base tracking-(--tb-tracking) text-tb-ink shadow-(--tb-shadow-high) outline-none [--inset:24px]",
+            "group/drawer-popup pointer-events-auto absolute flex flex-col border border-tb-edge bg-tb-surface text-base tracking-(--tb-tracking) text-tb-ink shadow-(--tb-shadow-high) outline-none [--inset:24px]",
             "transform-[translate(var(--x,0px),var(--y,0px))_scale(var(--stack-scale))] transition-transform ease-[cubic-bezier(0.32,0.72,0,1)] will-change-transform",
             timing,
             // Fills the gap that a swipe the wrong way opens at the edge of the screen.

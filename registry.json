@@ -268,8 +268,33 @@
           "background-image": "linear-gradient(var(--tb-thumb-top) 40%, var(--tb-thumb-end))",
           "box-shadow": "var(--tb-shadow-low), inset 0 -4px 4px -3px var(--tb-shade)"
         },
+        "@utility tb-satin": {
+          "border-color": "color-mix(in srgb, currentColor 25%, transparent)",
+          "background-image": "linear-gradient( var(--tb-lip), transparent min(60%, 18px), transparent max(40%, 100% - 14px), var(--tb-shade-soft) )",
+          "background-origin": "border-box",
+          "box-shadow": "inset 0 1px 0 var(--tb-lip)",
+          "@media (forced-colors: active)": {
+            "background-image": "none",
+            "box-shadow": "none"
+          }
+        },
+        "@utility tb-row": {
+          "border": "1px solid transparent",
+          "&:is([data-highlighted], [data-popup-open])": {
+            "background-color": "var(--tb-track)"
+          },
+          "@media (forced-colors: active)": {
+            "border-color": "Canvas",
+            "&:is([data-highlighted], [data-active])": {
+              "border-color": "Highlight",
+              "background-color": "Highlight",
+              "color": "HighlightText",
+              "forced-color-adjust": "none"
+            }
+          }
+        },
         "@utility tb-popup": {
-          "border": "1px solid var(--tb-line)",
+          "border": "1px solid var(--tb-edge)",
           "background-color": "var(--tb-surface)",
           "color": "var(--tb-ink)",
           "box-shadow": "var(--tb-shadow-high)",

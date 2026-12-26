@@ -230,7 +230,7 @@ function Sidebar({
           // Hidden once it is off the screen, so the keyboard can't reach what is in it.
           className={cn(
             variant === "floating" && nested,
-            "flex size-full flex-col border-tb-line bg-tb-surface transition-[visibility] duration-200 group-data-[collapsible=offcanvas]:invisible group-data-[variant=floating]:rounded-(--tb-radius-tile) group-data-[variant=floating]:border group-data-[variant=floating]:shadow-(--tb-shadow-high) group-data-[variant=inset]:border-transparent group-data-[variant=inset]:bg-tb-canvas group-data-[side=left]:border-r group-data-[side=right]:border-l",
+            "flex size-full flex-col border-tb-line bg-tb-surface transition-[visibility] duration-200 group-data-[collapsible=offcanvas]:invisible group-data-[variant=floating]:rounded-(--tb-radius-tile) group-data-[variant=floating]:border group-data-[variant=floating]:border-tb-edge group-data-[variant=floating]:shadow-(--tb-shadow-high) group-data-[variant=inset]:border-transparent group-data-[variant=inset]:bg-tb-canvas group-data-[side=left]:border-r group-data-[side=right]:border-l",
           )}
         >
           {children}
@@ -452,25 +452,25 @@ function SidebarMenuItem({ className, ...props }: React.ComponentProps<"li">) {
 
 // A row, in the menu and below another row.
 const row =
-  "flex w-full min-w-0 cursor-pointer items-center gap-3 overflow-hidden rounded-(--tb-radius-field) text-start no-underline outline-tb-ring transition-[background-color] duration-120 hover:bg-tb-track focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 aria-expanded:bg-tb-track data-active:bg-tb-soft data-active:font-medium data-active:text-tb-link motion-reduce:transition-none forced-colors:data-active:bg-[Highlight] forced-colors:data-active:text-[HighlightText] forced-colors:data-active:forced-color-adjust-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&>span:last-child]:truncate";
+  "tb-row flex w-full min-w-0 cursor-pointer items-center gap-3 overflow-hidden rounded-(--tb-radius-field) text-start no-underline outline-tb-ring transition-[background-color] duration-120 hover:bg-tb-track focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 aria-expanded:bg-tb-track data-active:tb-satin data-active:bg-tb-soft data-active:font-medium data-active:text-tb-link motion-reduce:transition-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&>span:last-child]:truncate";
 
 const sidebarMenuButtonVariants = cva(
   [
     row,
-    "peer/menu-button group/menu-button h-(--row,2.5rem) shrink-0 px-3 group-has-data-[sidebar=menu-action]/menu-item:pe-10 group-data-[collapsible=icon]:size-10! group-data-[collapsible=icon]:pe-3!",
+    "peer/menu-button group/menu-button h-(--row,2.5rem) shrink-0 px-[11px] group-has-data-[sidebar=menu-action]/menu-item:pe-10 group-data-[collapsible=icon]:size-10! group-data-[collapsible=icon]:pe-[11px]!",
   ],
   {
     variants: {
       /** Outline adds a border. */
       variant: {
         default: "",
-        outline: "border border-tb-edge bg-tb-surface px-[11px]",
+        outline: "border-tb-edge bg-tb-surface",
       },
       /** The height. Large has room for an avatar and two lines of text. */
       size: {
         default: "",
         sm: "text-sm",
-        lg: "ps-1 group-data-[collapsible=icon]:p-1!",
+        lg: "ps-[3px] group-data-[collapsible=icon]:p-[3px]!",
       },
     },
     defaultVariants: {
@@ -634,7 +634,7 @@ function SidebarMenuSubButton({
     props: mergeProps<"a">(
       {
         "aria-current": isActive ? "page" : undefined,
-        className: cn(row, "h-8 px-3 text-[0.9375rem] data-[size=sm]:text-sm", className),
+        className: cn(row, "h-8 px-[11px] text-[0.9375rem] data-[size=sm]:text-sm", className),
       },
       props,
     ),

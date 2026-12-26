@@ -122,11 +122,58 @@
 }
 
 /*
+  A quiet version of gel, for small things that show a state: a badge, the
+  highlighted row of a menu, the open page in a sidebar. It adds a little light
+  and shade to the background color of the element, and gives its border the
+  color of the text.
+*/
+@utility tb-satin {
+  border-color: color-mix(in srgb, currentColor 25%, transparent);
+  background-image: linear-gradient(
+    var(--tb-lip),
+    transparent min(60%, 18px),
+    transparent max(40%, 100% - 14px),
+    var(--tb-shade-soft)
+  );
+  background-origin: border-box;
+  box-shadow: inset 0 1px 0 var(--tb-lip);
+
+  @media (forced-colors: active) {
+    background-image: none;
+    box-shadow: none;
+  }
+}
+
+/*
+  A row in a menu, a list or a sidebar. The border is there all the time, so the
+  text doesn't move when the row gets one. Use it with data-highlighted:tb-satin.
+*/
+@utility tb-row {
+  border: 1px solid transparent;
+
+  &:is([data-highlighted], [data-popup-open]) {
+    background-color: var(--tb-track);
+  }
+
+  @media (forced-colors: active) {
+    border-color: Canvas;
+
+    &:is([data-highlighted], [data-active]) {
+      /* The row may have colors of its own, such as the red of a delete item. */
+      border-color: Highlight !important;
+      background-color: Highlight !important;
+      color: HighlightText !important;
+      forced-color-adjust: none;
+    }
+  }
+}
+
+/*
   Anything that opens on top of the page: a popover, a menu, a dialog. It stays
   flat. It grows from the corner nearest its button, if it has one.
 */
 @utility tb-popup {
-  border: 1px solid var(--tb-line);
+  border: 1px solid var(--tb-edge);
   background-color: var(--tb-surface);
   color: var(--tb-ink);
   box-shadow: var(--tb-shadow-high);

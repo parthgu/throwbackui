@@ -28,7 +28,7 @@ export default {
   <AlertAction />
 </Alert>`,
   customize: [
-    { text: "Your classes override the built-in ones. This one is pale blue.", code: `<Alert className="border-transparent bg-tb-soft">…</Alert>` },
+    { text: "Your classes override the built-in ones. This one is pale blue.", code: `<Alert className="bg-tb-soft">…</Alert>` },
     { text: "Use less padding in a narrow column.", code: `<Alert className="px-4 py-3">…</Alert>` },
   ],
   accessibility: [

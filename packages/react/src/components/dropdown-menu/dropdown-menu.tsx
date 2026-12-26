@@ -8,7 +8,7 @@ import { cn } from "cn";
 // https://github.com/shadcn-ui/ui/blob/main/LICENSE.md
 
 const row =
-  "group/row relative flex min-h-10 cursor-default items-center gap-2.5 rounded-[calc(var(--tb-radius-tile)-6px)] px-3 py-1.5 text-base no-underline outline-none select-none data-disabled:pointer-events-none data-disabled:opacity-50 data-highlighted:bg-tb-track data-inset:ps-9.5 forced-colors:data-highlighted:bg-[Highlight] forced-colors:data-highlighted:text-[HighlightText] forced-colors:data-highlighted:forced-color-adjust-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4";
+  "tb-row group/row relative flex min-h-10 cursor-default items-center gap-2.5 rounded-[calc(var(--tb-radius-tile)-6px)] px-[11px] py-1.5 text-base no-underline outline-none select-none data-disabled:pointer-events-none data-disabled:opacity-50 data-highlighted:tb-satin data-inset:ps-[37px] [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4";
 
 type InsetProps = {
   /** Aligns the text with items that start with an icon. */
@@ -119,7 +119,7 @@ function DropdownMenuSubTrigger({
     <MenuPrimitive.SubmenuTrigger
       data-slot="dropdown-menu-sub-trigger"
       data-inset={inset ? "" : undefined}
-      className={cn(row, "data-popup-open:bg-tb-track", className)}
+      className={cn(row, "data-popup-open:tb-satin", className)}
       {...props}
     >
       {children}
