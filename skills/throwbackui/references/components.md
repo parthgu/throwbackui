@@ -25,6 +25,22 @@ Use something else:
 
 ## Forms
 
+### Checkbox (`checkbox`)
+
+Says yes or no to one thing, or picks any number of things from a list.
+
+Use it when:
+
+- The person agrees to something or turns on an option, and it counts once the form is sent.
+- The person can pick none, one or several things from a short list. Use CheckboxGroup for that.
+- A checkbox above a list picks everything in it at once. Mark it with `parent`.
+
+Use something else:
+
+- For a setting that changes right away, use Switch.
+- To pick exactly one of several options, use Radio Group.
+- To pick from a long list, use Select with `multiple`.
+
 ### Field (`field`)
 
 Puts a label, help text and an error message around one form control, and links them to it.
