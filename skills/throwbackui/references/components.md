@@ -23,6 +23,42 @@ Use something else:
 - To switch a setting on or off, use Switch.
 - To pick one of a few options, use Segmented Control.
 
+### Button Group (`button-group`)
+
+Joins buttons, inputs and selects that belong together into one shape.
+
+Use it when:
+
+- Two to four buttons act on the same thing, such as Reply, Forward and Archive for one message.
+- A button has a second button for more choices next to it, such as Publish and an arrow.
+- A button acts on the field next to it, such as an email field and Subscribe.
+- A field needs a fixed text in front of it or after it, such as https:// or kg. Use ButtonGroupText.
+
+Use something else:
+
+- For items that stay switched on, such as bold and italic, use Toggle Group.
+- To pick exactly one option, use Segmented Control.
+- For actions that have nothing to do with each other, such as Cancel and Save, use separate buttons with a gap.
+- For more than four actions, use Dropdown Menu. The group stays on one line, so a long one doesn't fit on a phone.
+
+### Toggle Group (`toggle-group`)
+
+A set of buttons that stay pressed in. Any number of them can be on, or none.
+
+Use it when:
+
+- Several options can be on at the same time, and they take effect at once: bold, italic and underline, or filters above a list. Add `multiple`.
+- One option can be on, and pressing it again turns it off: helpful or not helpful.
+- The options are short, a word or an icon, and there are two to seven of them.
+
+Use something else:
+
+- When exactly one option is always chosen, such as day, week or month, use Segmented Control. Toggle Group can end up with nothing chosen.
+- When the choice is part of a form that is sent later, or when the options need a sentence each, use Radio Group for one answer and Checkbox for several.
+- For one setting that is on or off, use Switch.
+- For buttons that do something and don't stay on, use Button Group.
+- To switch between parts of a page, use Tabs.
+
 ## Forms
 
 ### Checkbox (`checkbox`)
@@ -231,6 +267,23 @@ Use something else:
 
 ## Navigation
 
+### Accordion (`accordion`)
+
+A list of headings that open to show the text under them.
+
+Use it when:
+
+- A list of questions and answers, where most people need one or two of the answers.
+- Extra details that would make a page too long, such as delivery and returns on a product page.
+- Groups of settings or filters in a narrow column.
+
+Use something else:
+
+- When most people need all of the text, show it under normal headings.
+- When the parts are equally important and only one is needed at a time, use Tabs.
+- For a list of actions, use Dropdown Menu.
+- Don't put an accordion inside another one. Give the part its own page.
+
 ### Mobile Menu (`mobile-menu`)
 
 A full screen phone menu made of tiles.
@@ -247,6 +300,23 @@ Use something else:
 - For a short list of actions on one thing, use Dropdown Menu.
 - To ask a question or show a form on top of the page, use Dialog.
 - To switch between two to five views of the same page, use Tabs.
+
+### Tabs (`tabs`)
+
+Shows one part of a page at a time, with a row of labels to switch between the parts.
+
+Use it when:
+
+- A page has a few parts about the same thing, and people need one of them at a time: details, shipping and returns.
+- Use the default groove for a small part of a page, such as a card or a panel.
+- Use the `line` variant for the main sections of a page with a lot of content. It is flat.
+
+Use something else:
+
+- To choose a value or change how one list is shown, use Segmented Control. Tabs always come with panels.
+- When people need to compare the parts or read all of them, show them below each other with headings, or use Accordion.
+- When each part has its own address, use links in a `<nav>`.
+- For steps that have to be done in order, use a page for each step.
 
 ## Layout
 
