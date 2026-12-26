@@ -3,7 +3,7 @@ import { expect, test } from "./test";
 test("nothing shows through a material", async ({ page }) => {
   await page.goto("/docs/handbook/materials");
   const shapes = page.locator("ul.tb-dots > li > span:first-child > span");
-  await expect(shapes).toHaveCount(6);
+  await expect(shapes).toHaveCount(7);
   await shapes.last().scrollIntoViewIfNeeded();
 
   const middles = async () => {

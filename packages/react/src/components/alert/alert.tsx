@@ -6,13 +6,13 @@ import { cn } from "cn";
 // https://github.com/shadcn-ui/ui/blob/main/LICENSE.md
 
 const alertVariants = cva(
-  "group/alert @container/alert grid w-full grid-cols-[auto_minmax(0,1fr)_auto] items-start rounded-(--tb-radius-tile) border px-5 py-4 text-start text-base tracking-(--tb-tracking) wrap-break-word [&>svg]:col-start-1 [&>svg]:row-span-2 [&>svg]:me-3 [&>svg]:mt-0.5 [&>svg]:shrink-0 [&>svg:not([class*='size-'])]:size-5",
+  "group/alert @container/alert grid w-full grid-cols-[auto_minmax(0,1fr)_auto] items-start tb-satin rounded-(--tb-radius-tile) border px-5 py-4 text-start text-base tracking-(--tb-tracking) wrap-break-word [&>svg]:col-start-1 [&>svg]:row-span-2 [&>svg]:me-3 [&>svg]:mt-0.5 [&>svg]:shrink-0 [&>svg:not([class*='size-'])]:size-5",
   {
     variants: {
-      /** Default is a flat white panel. Destructive is pale red, for errors. */
+      /** Default is a white panel. Destructive is pale red, for errors. */
       variant: {
-        default: "border-tb-line bg-tb-surface text-tb-ink",
-        destructive: "border-transparent bg-tb-danger-soft text-tb-danger",
+        default: "bg-tb-surface text-tb-ink",
+        destructive: "bg-tb-danger-soft text-tb-danger",
       },
     },
     defaultVariants: {

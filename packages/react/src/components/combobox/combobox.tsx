@@ -183,7 +183,7 @@ function ComboboxItem({
     <ComboboxPrimitive.Item
       data-slot="combobox-item"
       className={cn(
-        "relative flex min-h-10 cursor-default items-center gap-2.5 rounded-[calc(var(--tb-radius-tile)-6px)] py-1.5 ps-3 pe-10 text-base wrap-anywhere outline-none select-none data-disabled:pointer-events-none data-disabled:opacity-50 data-highlighted:bg-tb-track forced-colors:data-highlighted:bg-[Highlight] forced-colors:data-highlighted:text-[HighlightText] forced-colors:data-highlighted:forced-color-adjust-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "tb-row relative flex min-h-10 cursor-default items-center gap-2.5 rounded-[calc(var(--tb-radius-tile)-6px)] py-1.5 ps-[11px] pe-10 text-base wrap-anywhere outline-none select-none data-disabled:pointer-events-none data-disabled:opacity-50 data-highlighted:tb-satin data-highlighted:tb-row-on [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className,
       )}
       {...props}
@@ -287,7 +287,7 @@ function ComboboxChip({
     <ComboboxPrimitive.Chip
       data-slot="combobox-chip"
       className={cn(
-        "flex min-h-7 max-w-full min-w-0 cursor-default items-center rounded-[calc(var(--tb-radius-field)-5px)] bg-tb-sunken ps-2 text-[0.9375rem] wrap-anywhere text-tb-ink not-has-[button]:pe-2 focus-visible:outline-2 focus-visible:outline-tb-ring data-disabled:bg-tb-surface data-disabled:text-tb-ink-muted forced-colors:border",
+        "tb-satin flex min-h-7 max-w-full min-w-0 cursor-default items-center rounded-[calc(var(--tb-radius-field)-5px)] border bg-tb-sunken ps-[7px] text-[0.9375rem] wrap-anywhere text-tb-ink not-has-[button]:pe-[7px] focus-visible:outline-2 focus-visible:outline-tb-ring data-disabled:bg-tb-surface data-disabled:bg-none data-disabled:text-tb-ink-muted",
         className,
       )}
       {...props}

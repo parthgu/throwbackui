@@ -167,7 +167,7 @@ This file describes the look of [Throwback UI](https://throwbackui.com), a React
 
 ## Overview
 
-Controls are glossy and everything else is flat. A button, a switch or a selected day has a gradient, a thin border and a highlight along the top. Pages, cards, tables and text have none of these.
+Controls are glossy and large surfaces are flat. A button, a switch or a selected day has a gradient, a thin border and a highlight along the top. Badges, alerts and highlighted rows have a much weaker version of it, called satin. Pages, cards, tables and text have none of these.
 
 The layout and type are modern: plain sans-serif text, large corners and generous spacing. Screens are mostly gray, with one blue button for the main action. Every surface is opaque.
 
@@ -186,13 +186,13 @@ The colors are grays, one blue and one red. The names are the same in both theme
 | `track` | The hover background of rows and menu items, and the groove of a segmented control or a progress bar |
 | `overlay` | Covers the page behind a dialog or a drawer |
 | `line` | Dividers, the borders of cards and tables, and placeholders for content that is loading |
-| `edge` | The borders of tiles |
+| `edge` | The borders of tiles, menus, popovers, dialogs and drawers |
 | `dot` | An optional grid of dots behind tiles and controls |
 | `edge-strong` | The borders of fields and checkboxes, with a contrast of at least 3:1 |
 | `ink`, `ink-muted` | Text, and secondary text |
 | `ring` | The focus ring |
 | `link` | Links |
-| `soft`, `soft-hover` | The flat blue background of selected items, such as a row or the open page in a sidebar |
+| `soft`, `soft-hover` | The pale blue background of selected items, such as a table row or the open page in a sidebar |
 | `danger`, `danger-soft`, `danger-soft-hover` | Error text and borders, and the background behind the text |
 | `gel-*` | The glossy blue of the main action, active controls and the user's own chat messages |
 | `silver-*` | The glossy gray of the other buttons |
@@ -244,7 +244,7 @@ There are two shadows.
 
 Cards and tables have no shadow. A border in `line` separates them from the page.
 
-Buttons, tiles and thumbs use one of these materials. Each one is a vertical gradient with a 1 px border.
+Buttons, tiles, thumbs and small things that show a state use one of these materials. Each one is a vertical gradient with a 1 px border.
 
 | Material | Gradient, from top to bottom | Border | Class |
 | --- | --- | --- | --- |
@@ -253,10 +253,13 @@ Buttons, tiles and thumbs use one of these materials. Each one is a vertical gra
 | Red gel | The same with `red-*` | `red-edge` | `tb-gel tb-gel-red` |
 | Glass | `glass-top`, `glass-mid`, `glass-end` | `edge` | `tb-glass` |
 | Raised thumb | `thumb-top`, `thumb-end` | `thumb-edge` | `tb-raised` |
+| Satin | The background color of the element, slightly lighter in the top 18 px and slightly darker in the bottom 14 px | The text color at 25% | `tb-satin` |
 
 Gel also has a white highlight just inside the top edge, about as tall as the text is high. In the dark theme it fades out above the letters.
 
-In a project with Throwback UI, use the classes together with `relative isolate`. The exact CSS is in [materials.css](https://github.com/parthgu/throwbackui/blob/main/packages/react/src/styles/materials.css).
+Satin has no shadow, so it doesn't look like a button. Use it for badges, alerts, highlighted rows and the open page in a sidebar.
+
+In a project with Throwback UI, use the gel and glass classes together with `relative isolate`. The exact CSS is in [materials.css](https://github.com/parthgu/throwbackui/blob/main/packages/react/src/styles/materials.css).
 
 ## Shapes
 
@@ -283,18 +286,19 @@ Only things that show waiting move on their own: a spinner, a placeholder that p
 The `components` in the tokens use the light colors. For the dark theme, use the colors with the same names under `dark`.
 
 - **Buttons:** one blue button per view, for the main action. The others are silver, or flat with a border in `silver-edge`. In tables and toolbars, use flat buttons.
-- **Selection:** a checked checkbox, a switch that is on and a selected day are blue gel. The selected part of a segmented control is a raised thumb in a gray groove. Larger selected areas, such as a range of days or a row, are flat in `soft`.
+- **Selection:** a checked checkbox, a switch that is on and a selected day are blue gel. The selected part of a segmented control is a raised thumb in a gray groove. Larger selected areas, such as a range of days or a table row, are flat in `soft`.
 - **Fields:** flat, with a border in `edge-strong`. An error adds a border in `danger` and a message below the field.
 - **Cards and tables:** flat, in `surface` with a border in `line`.
 - **Tables:** the header is `body-sm` in `ink-muted`. Rows are 48 px high with a line between them. Numbers are aligned to the end. Inside a card, a table has no border of its own.
 - **Progress:** a blue gel bar in a gray groove, 14 px high. In a table it is a flat line in `link` on `line`, 6 px high.
-- **Messages on the page:** flat, in `surface` with a border in `line`. An error is in `danger-soft` with a title in `danger` and an icon.
-- **Sidebars:** flat, in `surface` with a border in `line`. Rows are 40 px high. The open page is in `soft` with text in `link`.
+- **Badges:** satin, in `soft`, `sunken` or `danger-soft`, with small corners. An outline badge is flat.
+- **Messages on the page:** satin, in `surface`. An error is in `danger-soft` with a title in `danger` and an icon.
+- **Sidebars:** flat, in `surface` with a border in `line`. Rows are 40 px high. The open page is satin, in `soft` with text in `link`.
 - **Scroll bars:** a thin silver thumb without a groove.
 - **Keys:** a small box in `surface` with a border that is thicker at the bottom.
 - **Toolbars and menubars:** one row of small flat buttons on glass, or on `surface` in a dense screen. A button that stays on is flat in `soft`.
 - **Windows:** a frame for a screenshot, an editor or a demo. The title bar is glass and the content is flat, in `surface`.
-- **Menus, dialogs and drawers:** flat, in `surface` with a border in `line` and the high shadow.
+- **Menus, dialogs and drawers:** flat, in `surface` with a border in `edge` and the high shadow. The highlighted row of a menu is satin, in `track`.
 - **Focus:** a 2 px outline in `ring`, 3 px outside the element.
 - **Touch targets:** at least 24 by 24 px, and 40 px for the main controls.
 

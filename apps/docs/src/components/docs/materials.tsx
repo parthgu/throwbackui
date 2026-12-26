@@ -16,6 +16,9 @@ export function Materials() {
       <Item name="tb-glass">
         <span className="tb-glass relative isolate h-24 w-36 rounded-(--tb-radius-tile)" />
       </Item>
+      <Item name="tb-satin">
+        <span className="tb-satin h-12 w-36 rounded-(--tb-radius-field) border bg-tb-soft text-tb-link" />
+      </Item>
       <Item name="tb-track, with tb-raised in it">
         <span className="tb-track flex h-12 w-36 rounded-(--tb-radius-control) p-1">
           <span className="tb-raised w-1/2 rounded-(--tb-radius-control)" />
