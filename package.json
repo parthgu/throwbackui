@@ -10,6 +10,7 @@
     "docs:generate": "node scripts/docs.mjs",
     "lint": "oxlint",
     "parity": "node scripts/parity/check.mjs",
+    "readme:images": "node scripts/readme-images.mjs",
     "registry": "node scripts/registry.mjs",
     "registry:build": "node scripts/registry.mjs --build",
     "registry:check": "node scripts/registry.mjs --check",
