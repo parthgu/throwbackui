@@ -1,0 +1,13 @@
+{
+  "name": "@throwbackui/evals",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "vitest run lib"
+  },
+  "devDependencies": {
+    "oxc-parser": "^0.164.0",
+    "postcss": "^8.5.35",
+    "vitest": "^5.1.2"
+  }
+}

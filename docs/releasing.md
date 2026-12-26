@@ -14,6 +14,8 @@ While the version is below 1.0, a `minor` can break things and a `patch` can't.
 
 ## A release
 
+Before you start, run the [agent evals](../evals/README.md) with `pnpm build && pnpm evals`, and fix the skill or the docs where agents go wrong.
+
 1. Run `pnpm changeset version` on a branch. It sets the new version, writes `packages/react/CHANGELOG.md` and deletes the used changesets. Open a pull request with that and merge it.
 2. Tag the merged commit and push the tag:
 

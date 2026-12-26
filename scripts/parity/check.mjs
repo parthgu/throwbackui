@@ -3,13 +3,11 @@
 //
 //   pnpm parity              everything
 //   pnpm parity button tabs  only these
-import { execFile } from "node:child_process";
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
-import { createServer } from "node:http";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { promisify } from "node:util";
+import { addFromNpm, addFromShadcn, newApp, run, serve } from "../lib/apps.mjs";
 import { loadComponents, root } from "../lib/components.mjs";
 
 const { chromium } = createRequire(join(root, "apps/docs/package.json"))("@playwright/test");
@@ -19,35 +17,10 @@ const report = join(root, "parity-report");
 const temp = mkdtempSync(join(tmpdir(), "throwbackui-parity-"));
 const stop = [];
 
-const execute = promisify(execFile);
-async function run(command, args, cwd, env) {
-  try {
-    return (await execute(command, args, { cwd, env: { ...process.env, ...env }, maxBuffer: 1e8 })).stdout;
-  } catch (error) {
-    throw new Error(`${command} ${args.join(" ")}\n${error.stdout}\n${error.stderr}`);
-  }
-}
-
-function serve(folder) {
-  const types = { html: "text/html", js: "text/javascript", css: "text/css", json: "application/json" };
-  const server = createServer((request, response) => {
-    const path = new URL(request.url, "http://localhost").pathname;
-    const file = join(folder, path === "/" ? "index.html" : path);
-    if (!existsSync(file)) return response.writeHead(404).end();
-    response.writeHead(200, { "content-type": types[file.split(".").pop()] ?? "application/octet-stream" });
-    response.end(readFileSync(file));
-  });
-  stop.push(() => server.close());
-  return new Promise((resolve) =>
-    server.listen(0, "127.0.0.1", () => resolve(`http://127.0.0.1:${server.address().port}`)),
-  );
-}
-
 /** Makes an app with every example in it. `from` says where the components are. */
 async function app(name, install, from) {
   const folder = join(temp, name);
-  cpSync(join(root, "scripts/parity/app"), folder, { recursive: true });
-  await run("npm", ["install", "--no-audit", "--no-fund"], folder);
+  await newApp(folder);
   await install(folder);
   for (const { name: component, examples } of components) {
     mkdirSync(join(folder, "src/examples", component), { recursive: true });
@@ -57,35 +30,19 @@ async function app(name, install, from) {
     }
   }
   await run("npm", ["run", "build"], folder);
-  return serve(join(folder, "dist"));
+  const { address, close } = await serve(join(folder, "dist"));
+  stop.push(close);
+  return address;
 }
 
-async function npmApp() {
-  await run("pnpm", ["pack", "--pack-destination", temp], join(root, "packages/react"));
-  const tarball = readdirSync(temp).find((file) => file.endsWith(".tgz"));
-  return app("npm", async (folder) => {
-    await run("npm", ["install", "--no-audit", "--no-fund", join(temp, tarball)], folder);
-    writeFileSync(
-      join(folder, "src/index.css"),
-      '@import "tailwindcss";\n@import "@throwbackui/react/styles.css";\n',
-    );
-  }, "@throwbackui/react/");
-}
+const npmApp = () => app("npm", (folder) => addFromNpm(folder, temp), "@throwbackui/react/");
 
-async function shadcnApp() {
-  const files = join(temp, "registry");
-  mkdirSync(files);
-  const address = await serve(files);
-  await run("node", ["scripts/registry.mjs", "--build"], root, { REGISTRY_URL: address, REGISTRY_OUT: files });
-  const shadcn = (folder, ...args) => run("pnpm", ["exec", "shadcn", ...args, "--yes", "--cwd", folder], root);
-  return app("shadcn", async (folder) => {
-    await shadcn(folder, "init", "--defaults");
-    // Examples use other components as well.
-    const code = components.flatMap(({ examples }) => examples.map((example) => example.code)).join("\n");
-    const used = Array.from(code.matchAll(/"@throwbackui\/react\/([\w-]+)"/g), ([, name]) => name);
-    const names = new Set([...components.map(({ name }) => name), ...used]);
-    await shadcn(folder, "add", "--overwrite", ...Array.from(names, (name) => `${address}/${name}.json`));
-  }, "@/components/ui/");
+function shadcnApp() {
+  // Examples use other components as well.
+  const code = components.flatMap(({ examples }) => examples.map((example) => example.code)).join("\n");
+  const used = Array.from(code.matchAll(/"@throwbackui\/react\/([\w-]+)"/g), ([, name]) => name);
+  const names = new Set([...components.map(({ name }) => name), ...used]);
+  return app("shadcn", (folder) => addFromShadcn(folder, temp, names), "@/components/ui/");
 }
 
 /** The example at rest, in the dark theme, and with whatever its first button opens. */
