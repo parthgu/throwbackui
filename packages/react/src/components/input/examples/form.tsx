@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { Field } from "@base-ui/react/field";
 import { Form } from "@base-ui/react/form";
 import { Button } from "@throwbackui/react/button";
+import { Field, FieldError, FieldLabel } from "@throwbackui/react/field";
 import { Input } from "@throwbackui/react/input";
 
 export default function InputForm() {
@@ -14,16 +14,16 @@ export default function InputForm() {
       className="flex w-full max-w-xs flex-col items-start gap-4"
       onFormSubmit={(values) => setEmail(String(values.email))}
     >
-      <Field.Root name="email" className="flex w-full flex-col gap-1.5">
-        <Field.Label className="w-fit font-medium">Email</Field.Label>
+      <Field name="email">
+        <FieldLabel>Email</FieldLabel>
         <Input type="email" required autoComplete="email" placeholder="sam@example.com" />
-        <Field.Error match="valueMissing" className="text-sm text-tb-danger">
+        <FieldError match="valueMissing">
           Enter your email address.
-        </Field.Error>
-        <Field.Error match="typeMismatch" className="text-sm text-tb-danger">
+        </FieldError>
+        <FieldError match="typeMismatch">
           Enter a full address, like sam@example.com.
-        </Field.Error>
-      </Field.Root>
+        </FieldError>
+      </Field>
       <Button type="submit">Join the list</Button>
       <p role="status" className="text-sm text-tb-ink-muted">
         {email ? `Done. We will write to ${email}.` : "One email a month."}

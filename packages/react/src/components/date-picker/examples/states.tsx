@@ -1,28 +1,28 @@
 "use client";
 
-import { Field } from "@base-ui/react/field";
 import { DatePicker } from "@throwbackui/react/date-picker";
+import { Field, FieldError, FieldLabel } from "@throwbackui/react/field";
 
 const day = new Date(2026, 11, 25);
 
 export default function DatePickerStates() {
   return (
     <div className="flex w-full max-w-xs flex-col gap-5">
-      <Field.Root disabled className="flex flex-col gap-1.5">
-        <Field.Label className="w-fit font-medium">Disabled</Field.Label>
+      <Field disabled>
+        <FieldLabel>Disabled</FieldLabel>
         <DatePicker defaultValue={day} />
-      </Field.Root>
-      <Field.Root className="flex flex-col gap-1.5">
-        <Field.Label className="w-fit font-medium">Read only</Field.Label>
+      </Field>
+      <Field>
+        <FieldLabel>Read only</FieldLabel>
         <DatePicker readOnly defaultValue={day} />
-      </Field.Root>
-      <Field.Root invalid className="flex flex-col gap-1.5">
-        <Field.Label className="w-fit font-medium">With an error</Field.Label>
+      </Field>
+      <Field invalid>
+        <FieldLabel>With an error</FieldLabel>
         <DatePicker defaultValue={day} />
-        <Field.Error match className="text-sm text-tb-danger">
+        <FieldError match>
           We are closed that day.
-        </Field.Error>
-      </Field.Root>
+        </FieldError>
+      </Field>
     </div>
   );
 }

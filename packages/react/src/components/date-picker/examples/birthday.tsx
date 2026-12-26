@@ -1,12 +1,12 @@
 "use client";
 
-import { Field } from "@base-ui/react/field";
 import { DatePicker } from "@throwbackui/react/date-picker";
+import { Field, FieldLabel } from "@throwbackui/react/field";
 
 export default function DatePickerBirthday() {
   return (
-    <Field.Root className="flex w-full max-w-xs flex-col gap-1.5">
-      <Field.Label className="w-fit font-medium">Date of birth</Field.Label>
+    <Field className="max-w-xs">
+      <FieldLabel>Date of birth</FieldLabel>
       <DatePicker
         name="birthday"
         captionLayout="dropdown"
@@ -14,6 +14,6 @@ export default function DatePickerBirthday() {
         endMonth={new Date(2026, 11)}
         defaultMonth={new Date(1990, 0)}
       />
-    </Field.Root>
+    </Field>
   );
 }

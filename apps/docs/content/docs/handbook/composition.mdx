@@ -27,6 +27,13 @@ function RouterLink(props: ComponentProps<"a">) {
 <Tile render={<RouterLink href="/projects" />}>Projects</Tile>
 ```
 
+## Forms
+
+A [Field](/docs/components/field) connects one control with its label, its help text and its error. Give each Field a `name` and put them in Base UI's `Form`. It checks them, moves focus to the first problem and gives you all the values. Send this one empty to see it:
+
+<Example name="field/form" />
+
+Input, Textarea, Select, Checkbox, Radio Group, Switch, Slider and Date Picker all work in a Field.
 
 ## Links and buttons
 
