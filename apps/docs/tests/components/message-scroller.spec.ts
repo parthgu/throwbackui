@@ -43,6 +43,21 @@ test("a new question goes to the top, and the response is followed when the spac
   expect(await furthest(page)).toBeLessThan(2);
 });
 
+test("keeps up with lines that come in faster than the browser paints", async ({ page }) => {
+  await page.goto("/preview/message-scroller/basic");
+  const measured = furthest(page);
+  await row(page, "2")
+    .locator("[data-slot=bubble-content]")
+    .evaluate(async (el) => {
+      for (let i = 0; i < 60; i++) {
+        el.append("\nOne more line");
+        await new Promise((resolve) => setTimeout(resolve, 4));
+      }
+    });
+  expect(await measured).toBeLessThan(2);
+  expect(await left(page)).toBeLessThan(2);
+});
+
 for (const how of ["wheel", "PageUp"]) {
   test(`scrolling up with ${how} stops following, and the button starts it again`, async ({ page }) => {
     await page.goto("/preview/message-scroller/basic");
@@ -90,6 +105,18 @@ test("earlier messages load above without moving the ones in view", async ({ pag
   await page.getByRole("button", { name: "Load earlier messages" }).click();
   await expect(row(page, "message-3")).toBeAttached();
   expect(Math.abs((await offset(page, row(page, "message-6"))) - before)).toBeLessThan(1.5);
+});
+
+test("a picture that loads above while the user scrolls doesn't move the text", async ({ page }) => {
+  await page.goto("/preview/message-scroller/history");
+  await expect.poll(() => top(page)).toBeGreaterThan(100);
+  const before = await offset(page, row(page, "message-10"));
+  await viewport(page).evaluate(async (el) => {
+    el.scrollTop -= 20;
+    el.querySelector<HTMLElement>("[data-message-id]")!.style.paddingTop = "80px";
+    await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  });
+  expect(Math.abs((await offset(page, row(page, "message-10"))) - before - 20)).toBeLessThan(1.5);
 });
 
 test("jumps to a message, and marks the turn in view", async ({ page }) => {
