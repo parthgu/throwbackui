@@ -25,6 +25,39 @@ Use something else:
 
 ## Forms
 
+### Checkbox (`checkbox`)
+
+Says yes or no to one thing, or picks any number of things from a list.
+
+Use it when:
+
+- The person agrees to something or turns on an option, and it counts once the form is sent.
+- The person can pick none, one or several things from a short list. Use CheckboxGroup for that.
+- A checkbox above a list picks everything in it at once. Mark it with `parent`.
+
+Use something else:
+
+- For a setting that changes right away, use Switch.
+- To pick exactly one of several options, use Radio Group.
+- To pick from a long list, use Select with `multiple`.
+
+### Field (`field`)
+
+Puts a label, help text and an error message around one form control, and links them to it.
+
+Use it when:
+
+- Any control in a form that needs a visible label. That is almost every one.
+- Use FieldGroup to stack several fields, and FieldSet with FieldLegend when they belong together, such as the parts of an address.
+- Put a Field inside a FieldLabel to make a choice card, where the whole card can be pressed.
+- Give each Field a `name` and put them in Base UI's Form to get checking, messages and focus on the first problem.
+
+Use something else:
+
+- For a search box in a toolbar, use Input with an `aria-label`.
+- To put content in a box that is not a form control, use Card.
+- For a message about the whole page or a finished action, use Toast.
+
 ### Input (`input`)
 
 A flat, white text field with a clear edge.
@@ -41,6 +74,36 @@ Use something else:
 - For one of a fixed list of answers, use Select, Radio Group or Segmented Control.
 - For a date, use Date Picker. People can type in it too.
 - For a message to a chat or an assistant, use Prompt Input.
+
+### Radio Group (`radio-group`)
+
+Picks exactly one option from a short list that is always visible.
+
+Use it when:
+
+- The person has to choose one of two to six options, and seeing them all helps.
+- The options need a line of explanation each. Use choice cards for that.
+
+Use something else:
+
+- To switch what a page shows, use Segmented Control or Tabs.
+- For more than about six options, use Select.
+- To pick several options, use Checkbox.
+- For a single yes or no, use Checkbox.
+
+### Textarea (`textarea`)
+
+A text field for more than one line. It grows with what is written in it.
+
+Use it when:
+
+- The answer can be longer than one line: a comment, a description or an address.
+- Set `rows` to the number of lines you expect, because the size of the box tells people how much to write.
+
+Use something else:
+
+- For a short answer such as a name or an email address, use Input.
+- For a message to an AI assistant, use Prompt Input.
 
 ## Controls
 
@@ -61,6 +124,38 @@ Use something else:
 - To turn one thing on or off, use Switch.
 - To pick several options at once, use Toggle Group or Checkbox.
 - For buttons that each do something, use Button Group.
+
+### Slider (`slider`)
+
+Picks a number, or a range, by dragging a silver handle along a groove.
+
+Use it when:
+
+- The person feels their way to the right amount, and sees or hears the result: volume, zoom or brightness.
+- Use two values to filter by a range, such as the lowest and the highest price.
+- Show the value next to the label when the exact number matters.
+
+Use something else:
+
+- To enter an exact number, such as a quantity or an amount of money, use Input with `type="number"`.
+- To pick one of a few named steps, use Segmented Control.
+- To turn something on or off, use Switch.
+
+### Switch (`switch`)
+
+Turns one thing on or off. The groove fills with glossy blue when it is on.
+
+Use it when:
+
+- A setting changes right away, without a Save button: notifications, sync or a grid on a canvas.
+- The choice is between on and off, and the label still makes sense when it is off.
+- Use the small size in side panels, table rows and other crowded places.
+
+Use something else:
+
+- To agree to terms, or to pick several items from a list, use Checkbox.
+- To choose between two named options, such as monthly and yearly, use Segmented Control.
+- To start an action, use Button.
 
 ## Pickers
 
@@ -96,6 +191,23 @@ Use something else:
 - When the calendar should always be in view, use Calendar.
 - For a choice between a few set periods, such as the last 7 or 30 days, use Segmented Control or Select.
 - For a time, use Input with `type="time"`. Date Picker only knows whole days.
+
+### Select (`select`)
+
+Picks one option from a list that opens from a field. The button looks like an Input.
+
+Use it when:
+
+- The person picks one of about five or more options, and the list is known in advance: a role, a country or a time zone.
+- It sits in a form next to Inputs. It has the same height, corners and edge, so they line up.
+- Use the small size in toolbars and above tables.
+
+Use something else:
+
+- For two to four short options, use Segmented Control, so all of them can be seen at once.
+- When each option needs a sentence of explanation, use Radio Group.
+- To run an action from a list, such as rename or delete, use Dropdown Menu.
+- To pick a date, use Date Picker.
 
 ## Overlays
 

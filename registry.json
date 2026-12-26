@@ -230,6 +230,47 @@
       ]
     },
     {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "Says yes or no to one thing, or picks any number of things from a list.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "parthgu/throwbackui/theme",
+        "parthgu/throwbackui/use-form-reset"
+      ],
+      "files": [
+        {
+          "path": "packages/react/src/components/checkbox/checkbox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "field",
+      "type": "registry:ui",
+      "title": "Field",
+      "description": "Puts a label, help text and an error message around one form control, and links them to it.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "class-variance-authority@^0.7.1",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "parthgu/throwbackui/theme",
+        "parthgu/throwbackui/use-form-reset"
+      ],
+      "files": [
+        {
+          "path": "packages/react/src/components/field/field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "input",
       "type": "registry:ui",
       "title": "Input",
@@ -244,6 +285,45 @@
       "files": [
         {
           "path": "packages/react/src/components/input/input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "radio-group",
+      "type": "registry:ui",
+      "title": "Radio Group",
+      "description": "Picks exactly one option from a short list that is always visible.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "parthgu/throwbackui/theme",
+        "parthgu/throwbackui/use-form-reset"
+      ],
+      "files": [
+        {
+          "path": "packages/react/src/components/radio-group/radio-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Textarea",
+      "description": "A text field for more than one line. It grows with what is written in it.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "parthgu/throwbackui/theme"
+      ],
+      "files": [
+        {
+          "path": "packages/react/src/components/textarea/textarea.tsx",
           "type": "registry:ui"
         }
       ]
@@ -264,6 +344,46 @@
       "files": [
         {
           "path": "packages/react/src/components/segmented-control/segmented-control.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "Slider",
+      "description": "Picks a number, or a range, by dragging a silver handle along a groove.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "parthgu/throwbackui/theme",
+        "parthgu/throwbackui/use-form-reset"
+      ],
+      "files": [
+        {
+          "path": "packages/react/src/components/slider/slider.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "Turns one thing on or off. The groove fills with glossy blue when it is on.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "parthgu/throwbackui/theme",
+        "parthgu/throwbackui/use-form-reset"
+      ],
+      "files": [
+        {
+          "path": "packages/react/src/components/switch/switch.tsx",
           "type": "registry:ui"
         }
       ]
@@ -307,6 +427,26 @@
       "files": [
         {
           "path": "packages/react/src/components/date-picker/date-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "Picks one option from a list that opens from a field. The button looks like an Input.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "parthgu/throwbackui/theme",
+        "parthgu/throwbackui/use-form-reset"
+      ],
+      "files": [
+        {
+          "path": "packages/react/src/components/select/select.tsx",
           "type": "registry:ui"
         }
       ]

@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { Field } from "@base-ui/react/field";
 import { Form } from "@base-ui/react/form";
 import { Button } from "@throwbackui/react/button";
+import { Field, FieldError, FieldLabel } from "@throwbackui/react/field";
 import { Input } from "@throwbackui/react/input";
 import {
   Popover,
@@ -30,11 +30,11 @@ export default function PopoverForm() {
               setOpen(false);
             }}
           >
-            <Field.Root name="name" className="flex flex-col gap-1.5">
-              <Field.Label className="w-fit text-sm text-tb-ink-muted">Name</Field.Label>
+            <Field name="name">
+              <FieldLabel>Name</FieldLabel>
               <Input required defaultValue={name} autoComplete="off" />
-              <Field.Error className="text-sm text-tb-danger">Write a name first.</Field.Error>
-            </Field.Root>
+              <FieldError match="valueMissing">Write a name first.</FieldError>
+            </Field>
             <div className="flex justify-end gap-2">
               <Button variant="secondary" size="sm" onClick={() => setOpen(false)}>
                 Cancel

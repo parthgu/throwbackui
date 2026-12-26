@@ -1,11 +1,11 @@
-import { Field } from "@base-ui/react/field";
 import { DatePicker } from "@throwbackui/react/date-picker";
+import { Field, FieldLabel } from "@throwbackui/react/field";
 
 export default function DatePickerBasic() {
   return (
-    <Field.Root className="flex w-full max-w-xs flex-col gap-1.5">
-      <Field.Label className="w-fit font-medium">Due date</Field.Label>
+    <Field className="max-w-xs">
+      <FieldLabel>Due date</FieldLabel>
       <DatePicker name="due" />
-    </Field.Root>
+    </Field>
   );
 }

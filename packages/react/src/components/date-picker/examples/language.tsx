@@ -1,13 +1,13 @@
 "use client";
 
-import { Field } from "@base-ui/react/field";
 import { DatePicker } from "@throwbackui/react/date-picker";
 import { de } from "react-day-picker/locale/de";
+import { Field, FieldError, FieldLabel } from "@throwbackui/react/field";
 
 export default function DatePickerLanguage() {
   return (
-    <Field.Root validationMode="onBlur" lang="de" className="flex w-full max-w-xs flex-col gap-1.5">
-      <Field.Label className="w-fit font-medium">Liefertermin</Field.Label>
+    <Field validationMode="onBlur" lang="de" className="max-w-xs">
+      <FieldLabel>Liefertermin</FieldLabel>
       <DatePicker
         name="delivery"
         locale={de}
@@ -17,7 +17,7 @@ export default function DatePickerLanguage() {
           unavailable: "Dieser Tag ist nicht verfügbar.",
         }}
       />
-      <Field.Error className="text-sm text-tb-danger" />
-    </Field.Root>
+      <FieldError />
+    </Field>
   );
 }
