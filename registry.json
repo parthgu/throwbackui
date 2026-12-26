@@ -14,6 +14,7 @@
           "color-tb-surface": "var(--tb-surface)",
           "color-tb-sunken": "var(--tb-sunken)",
           "color-tb-line": "var(--tb-line)",
+          "color-tb-overlay": "var(--tb-overlay)",
           "color-tb-ink": "var(--tb-ink)",
           "color-tb-ink-muted": "var(--tb-ink-muted)",
           "color-tb-edge": "var(--tb-edge)",
@@ -21,6 +22,8 @@
           "color-tb-ring": "var(--tb-ring)",
           "color-tb-track": "var(--tb-track)",
           "color-tb-danger": "var(--tb-danger)",
+          "color-tb-danger-soft": "var(--tb-danger-soft)",
+          "color-tb-danger-soft-hover": "var(--tb-danger-soft-hover)",
           "color-tb-link": "var(--tb-link)",
           "color-tb-soft": "var(--tb-soft)",
           "color-tb-soft-hover": "var(--tb-soft-hover)"
@@ -32,6 +35,7 @@
           "--tb-surface": "#ffffff",
           "--tb-sunken": "#eceef1",
           "--tb-line": "#e1e4e8",
+          "--tb-overlay": "rgb(24 32 48 / 0.28)",
           "--tb-ink": "#15171c",
           "--tb-ink-muted": "#585e69",
           "--tb-edge": "#c9cdd4",
@@ -39,6 +43,8 @@
           "--tb-edge-strong": "#7b828e",
           "--tb-ring": "#0a4fc0",
           "--tb-danger": "#b42318",
+          "--tb-danger-soft": "#ffe9e6",
+          "--tb-danger-soft-hover": "#ffdbd6",
           "--tb-glass-top": "rgb(255 255 255 / 0.78)",
           "--tb-glass-mid": "rgb(230 233 238 / 0.5)",
           "--tb-glass-end": "rgb(253 253 254 / 0.62)",
@@ -172,6 +178,18 @@
           "background-image": "linear-gradient(var(--tb-thumb-top) 40%, var(--tb-thumb-end))",
           "box-shadow": "var(--tb-shadow-low), inset 0 -4px 4px -3px var(--tb-shade)"
         },
+        "@utility tb-popup": {
+          "border": "1px solid var(--tb-line)",
+          "background-color": "var(--tb-surface)",
+          "color": "var(--tb-ink)",
+          "box-shadow": "var(--tb-shadow-high)",
+          "transform-origin": "var(--transform-origin, center)",
+          "transition": "opacity 150ms ease-out, scale 150ms ease-out",
+          "&:is([data-starting-style], [data-ending-style])": {
+            "opacity": "0",
+            "scale": "0.98"
+          }
+        },
         "@utility tb-dots": {
           "background-image": "radial-gradient(var(--tb-dot) 1px, transparent 1.4px)",
           "background-size": "28px 28px"
@@ -179,17 +197,30 @@
       }
     },
     {
+      "name": "use-form-reset",
+      "type": "registry:hook",
+      "title": "useFormReset",
+      "description": "Puts a control back to its default value when its form is reset. Comes along with the form controls.",
+      "files": [
+        {
+          "path": "packages/react/src/hooks/use-form-reset.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
-      "description": "Starts an action. The default variant is the one glossy blue button for the main action on a screen.",
+      "description": "Starts an action. The default is the one glossy blue button for the main action.",
       "dependencies": [
         "@base-ui/react@^1.10.0",
         "class-variance-authority@^0.7.1",
         "cn@^0.5.2"
       ],
       "registryDependencies": [
-        "parthgu/throwbackui/theme"
+        "parthgu/throwbackui/theme",
+        "parthgu/throwbackui/spinner"
       ],
       "files": [
         {
@@ -227,71 +258,12 @@
         "cn@^0.5.2"
       ],
       "registryDependencies": [
-        "parthgu/throwbackui/theme"
+        "parthgu/throwbackui/theme",
+        "parthgu/throwbackui/use-form-reset"
       ],
       "files": [
         {
           "path": "packages/react/src/components/segmented-control/segmented-control.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "tile",
-      "type": "registry:ui",
-      "title": "Tile",
-      "description": "A large glass link or button in three sizes: pill, default and tall.",
-      "dependencies": [
-        "@base-ui/react@^1.10.0",
-        "class-variance-authority@^0.7.1",
-        "cn@^0.5.2"
-      ],
-      "registryDependencies": [
-        "parthgu/throwbackui/theme"
-      ],
-      "files": [
-        {
-          "path": "packages/react/src/components/tile/tile.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "mobile-menu",
-      "type": "registry:ui",
-      "title": "Mobile Menu",
-      "description": "A full screen phone menu made of tiles.",
-      "dependencies": [
-        "@base-ui/react@^1.10.0",
-        "cn@^0.5.2"
-      ],
-      "registryDependencies": [
-        "parthgu/throwbackui/theme",
-        "parthgu/throwbackui/tile"
-      ],
-      "files": [
-        {
-          "path": "packages/react/src/components/mobile-menu/mobile-menu.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "bubble",
-      "type": "registry:ui",
-      "title": "Bubble",
-      "description": "A chat message. Blue for the sender, glass for the reply.",
-      "dependencies": [
-        "@base-ui/react@^1.10.0",
-        "class-variance-authority@^0.7.1",
-        "cn@^0.5.2"
-      ],
-      "registryDependencies": [
-        "parthgu/throwbackui/theme"
-      ],
-      "files": [
-        {
-          "path": "packages/react/src/components/bubble/bubble.tsx",
           "type": "registry:ui"
         }
       ]
@@ -317,6 +289,29 @@
       ]
     },
     {
+      "name": "date-picker",
+      "type": "registry:ui",
+      "title": "Date Picker",
+      "description": "A text box for a date or a range, with a calendar to pick from.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "cn@^0.5.2",
+        "react-day-picker@^10.0.3"
+      ],
+      "registryDependencies": [
+        "parthgu/throwbackui/theme",
+        "parthgu/throwbackui/button",
+        "parthgu/throwbackui/calendar",
+        "parthgu/throwbackui/popover"
+      ],
+      "files": [
+        {
+          "path": "packages/react/src/components/date-picker/date-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "popover",
       "type": "registry:ui",
       "title": "Popover",
@@ -336,23 +331,79 @@
       ]
     },
     {
-      "name": "date-picker",
+      "name": "mobile-menu",
       "type": "registry:ui",
-      "title": "Date Picker",
-      "description": "A button that opens a calendar, for one date or a range.",
+      "title": "Mobile Menu",
+      "description": "A full screen phone menu made of tiles.",
       "dependencies": [
-        "cn@^0.5.2",
-        "react-day-picker@^10.0.3"
+        "@base-ui/react@^1.10.0",
+        "cn@^0.5.2"
       ],
       "registryDependencies": [
         "parthgu/throwbackui/theme",
-        "parthgu/throwbackui/button",
-        "parthgu/throwbackui/calendar",
-        "parthgu/throwbackui/popover"
+        "parthgu/throwbackui/tile"
       ],
       "files": [
         {
-          "path": "packages/react/src/components/date-picker/date-picker.tsx",
+          "path": "packages/react/src/components/mobile-menu/mobile-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tile",
+      "type": "registry:ui",
+      "title": "Tile",
+      "description": "A large glass link or button in three sizes: pill, default and tall.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "class-variance-authority@^0.7.1",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "parthgu/throwbackui/theme"
+      ],
+      "files": [
+        {
+          "path": "packages/react/src/components/tile/tile.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "spinner",
+      "type": "registry:ui",
+      "title": "Spinner",
+      "description": "Shows that something is loading when there is no way to tell how long it takes.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "parthgu/throwbackui/theme"
+      ],
+      "files": [
+        {
+          "path": "packages/react/src/components/spinner/spinner.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "bubble",
+      "type": "registry:ui",
+      "title": "Bubble",
+      "description": "A chat message. Blue for the sender, glass for the reply.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "class-variance-authority@^0.7.1",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "parthgu/throwbackui/theme"
+      ],
+      "files": [
+        {
+          "path": "packages/react/src/components/bubble/bubble.tsx",
           "type": "registry:ui"
         }
       ]

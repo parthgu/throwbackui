@@ -21,9 +21,10 @@ function PopoverContent({
   alignOffset = 0,
   side = "bottom",
   sideOffset = 4,
+  anchor,
   ...props
 }: Omit<PopoverPrimitive.Popup.Props, "className"> &
-  Pick<PopoverPrimitive.Positioner.Props, "align" | "alignOffset" | "side" | "sideOffset"> & {
+  Pick<PopoverPrimitive.Positioner.Props, "align" | "alignOffset" | "anchor" | "side" | "sideOffset"> & {
     className?: string;
   }) {
   return (
@@ -32,6 +33,7 @@ function PopoverContent({
         align={align}
         alignOffset={alignOffset}
         side={side}
+        anchor={anchor}
         sideOffset={sideOffset}
         collisionPadding={8}
         className="isolate z-50"
@@ -39,7 +41,7 @@ function PopoverContent({
         <PopoverPrimitive.Popup
           data-slot="popover-content"
           className={cn(
-            "flex max-h-(--available-height) w-72 max-w-(--available-width) origin-(--transform-origin) flex-col gap-2.5 overflow-y-auto rounded-(--tb-radius-tile) border border-tb-line bg-tb-surface p-4 text-base tracking-(--tb-tracking) text-tb-ink shadow-(--tb-shadow-high) outline-none transition-[opacity,scale] duration-150 ease-out data-ending-style:scale-98 data-ending-style:opacity-0 data-starting-style:scale-98 data-starting-style:opacity-0 motion-reduce:transition-none",
+            "tb-popup flex max-h-(--available-height) w-72 max-w-(--available-width) flex-col gap-2.5 overflow-y-auto rounded-(--tb-radius-tile) p-4 text-base tracking-(--tb-tracking) outline-none motion-reduce:transition-none",
             className,
           )}
           {...props}

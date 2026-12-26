@@ -5,12 +5,14 @@ import { cn } from "cn";
 import {
   DayPicker,
   Nav,
+  defaultLocale,
   getDefaultClassNames,
   useDayPicker,
   type ChevronProps,
   type DayButton,
   type Locale,
   type Modifiers,
+  type RootProps,
 } from "react-day-picker";
 import { Button, buttonVariants } from "@/registry/throwbackui/ui/button";
 
@@ -32,12 +34,15 @@ function Calendar({
   formatters,
   labels,
   components,
+  today,
   ...props
 }: CalendarProps) {
+  const inBrowser = React.useSyncExternalStore(noChanges, () => true, () => false);
   const defaults = getDefaultClassNames();
   const navButton = cn(
     buttonVariants({ variant: buttonVariant, size: "icon" }),
-    "aria-disabled:pointer-events-none aria-disabled:opacity-50",
+    // As wide as a day at most, so that the month still fits between them with large text.
+    "aspect-square h-auto w-[calc(100%/7)] max-w-10 aria-disabled:pointer-events-none aria-disabled:opacity-50",
   );
 
   return (
@@ -49,6 +54,8 @@ function Calendar({
       )}
       captionLayout={captionLayout}
       locale={locale}
+      // A page built last week has last week's today in it, so the dot waits for the browser.
+      today={today ?? (inBrowser || !(props.month ?? props.defaultMonth) ? undefined : new Date(0))}
       formatters={{
         // The same default as DayPicker, so the server and the browser agree.
         formatMonthDropdown: (date) =>
@@ -61,15 +68,15 @@ function Calendar({
         root: cn("w-fit max-w-full", defaults.root),
         months: cn("relative flex flex-col gap-6 md:flex-row", defaults.months),
         // Seven days across. They shrink together when there is less room.
-        month: cn("flex w-[calc(var(--cell-size)*7)] max-w-full flex-col gap-3", defaults.month),
+        month: cn("@container flex w-[calc(var(--cell-size)*7)] max-w-full flex-col gap-3", defaults.month),
         nav: cn(
-          "pointer-events-none absolute inset-x-0 top-0 z-10 flex items-center justify-between *:pointer-events-auto",
+          "pointer-events-none absolute inset-x-0 top-0 z-10 flex min-h-10 items-center justify-between *:pointer-events-auto",
           defaults.nav,
         ),
         button_previous: cn(navButton, defaults.button_previous),
         button_next: cn(navButton, defaults.button_next),
         month_caption: cn(
-          "flex h-10 w-full items-center justify-center px-11",
+          "flex min-h-10 w-full items-center justify-center px-[calc(100%/7)] text-center",
           defaults.month_caption,
         ),
         dropdowns: cn("flex items-center justify-center gap-1", defaults.dropdowns),
@@ -88,7 +95,7 @@ function Calendar({
         month_grid: cn("w-full border-collapse", defaults.month_grid),
         weekdays: cn("flex", defaults.weekdays),
         weekday: cn(
-          "flex-1 py-1 text-center text-sm font-normal text-tb-ink-muted select-none",
+          "flex-1 py-1 text-center text-[length:min(0.875rem,6cqi)]/5 font-normal text-tb-ink-muted select-none",
           defaults.weekday,
         ),
         week: cn("mt-0.5 flex w-full", defaults.week),
@@ -129,17 +136,30 @@ function Calendar({
   );
 }
 
+const noChanges = () => () => {};
+
 /** DayPicker says "25th". The plain number matches what is on screen, which voice control needs. */
 function labelDayButton(date: Date, modifiers: Modifiers) {
   const day = date.toLocaleDateString("en-US", { dateStyle: "full" });
   return `${modifiers.today ? "Today, " : ""}${day}${modifiers.selected ? ", selected" : ""}`;
 }
 
-function CalendarRoot({
-  rootRef,
-  ...props
-}: React.ComponentProps<"div"> & { rootRef?: React.Ref<HTMLDivElement> }) {
-  return <div data-slot="calendar" ref={rootRef} {...props} />;
+/** With a role it needs a name, so it gets the month on screen, in the words of its caption. */
+function CalendarRoot({ rootRef, ...props }: RootProps) {
+  const { months, formatters, dayPickerProps } = useDayPicker();
+  const { timeZone, numerals } = dayPickerProps;
+  const locale = { ...defaultLocale, ...dayPickerProps.locale };
+  const caption = months
+    .map((month) => formatters.formatCaption(month.date, { locale, timeZone, numerals }))
+    .join(", ");
+  return (
+    <div
+      data-slot="calendar"
+      ref={rootRef}
+      {...props}
+      aria-label={props["aria-label"] ?? (props.role && !props["aria-labelledby"] ? caption : undefined)}
+    />
+  );
 }
 
 /** Two buttons are not worth a landmark, and a page can have several calendars. */
@@ -176,7 +196,10 @@ function CalendarDayButton({
   modifiers,
   locale,
   ...props
-}: React.ComponentProps<typeof DayButton> & { locale?: Partial<Locale> }) {
+}: React.ComponentProps<typeof DayButton> & {
+  /** The language for `data-day`. The default is the calendar's own. */
+  locale?: Partial<Locale>;
+}) {
   const { dayPickerProps } = useDayPicker();
   const language = (locale ?? dayPickerProps.locale)?.code ?? "en-US";
   const ref = React.useRef<HTMLButtonElement>(null);
@@ -198,7 +221,7 @@ function CalendarDayButton({
       data-range-end={modifiers.range_end}
       data-range-middle={modifiers.range_middle}
       className={cn(
-        "size-full flex-col gap-1 p-0 text-base leading-none font-normal focus-visible:z-10 focus-visible:outline-offset-1 [&>span]:text-xs [&>span]:opacity-80",
+        "size-full flex-col gap-1 p-0 text-[length:min(1rem,8cqi)] leading-none font-normal focus-visible:z-10 focus-visible:outline-offset-1 [&>span]:text-xs [&>span]:opacity-80",
         picked && "font-medium",
         // Forced colors drop backgrounds, so picked days use the system's own highlight.
         modifiers.selected &&
@@ -207,7 +230,7 @@ function CalendarDayButton({
         inMiddle && "hover:border-transparent hover:bg-tb-soft-hover active:border-transparent active:bg-tb-soft-hover",
         // Today is a small dot under the number, in the color of the number.
         modifiers.today &&
-          "after:absolute after:bottom-[14%] after:left-1/2 after:size-1 after:-translate-x-1/2 after:rounded-full after:border-2 after:border-current",
+          "after:absolute after:bottom-[14%] after:left-1/2 after:size-[4px] after:-translate-x-1/2 after:rounded-full after:border-2 after:border-current",
         className,
       )}
       {...props}

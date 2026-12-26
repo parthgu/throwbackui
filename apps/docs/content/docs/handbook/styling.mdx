@@ -1,0 +1,71 @@
+---
+title: Styling
+description: Change one component with Tailwind classes.
+---
+
+Every part takes a `className`. Your classes win over the built-in ones, so you only write what is different:
+
+```tsx
+<Button className="w-full rounded-xl">Continue</Button>
+```
+
+There is no need for `!important`. If two classes set the same thing, the later one is kept and the other is dropped.
+
+Glass and gloss are gradients, which cover a background color. Take the gradient away with `bg-none` to see your own:
+
+```tsx
+<Button className="bg-tb-soft bg-none">Continue</Button>
+```
+
+To keep the gloss and change its color, use the [gel tokens](/docs/handbook/materials).
+
+## Style a state
+
+Parts say what state they are in with data attributes, and Tailwind can read those directly:
+
+```tsx
+<SegmentedControlItem value="week" className="data-checked:font-semibold">
+  Week
+</SegmentedControlItem>
+```
+
+Common ones are `data-checked`, `data-disabled`, `data-highlighted`, `data-popup-open` and `data-invalid`. The [Base UI docs](https://base-ui.com/react/handbook/styling) list them for each part.
+
+## Style a part from outside
+
+Each part also has a `data-slot` with its name. Use it to change something inside a component you can't put a class on:
+
+```tsx
+<div className="**:data-[slot=bubble-content]:max-w-md">
+  <Conversation />
+</div>
+```
+
+## Make your own version
+
+If you use the same change more than once, wrap it. Pass the other props through, so it still works like the original:
+
+```tsx
+import type { ComponentProps } from "react";
+import { Button } from "@throwbackui/react/button";
+
+export function SubmitButton(props: ComponentProps<typeof Button>) {
+  return <Button type="submit" size="lg" className="w-full" {...props} />;
+}
+```
+
+If you installed with shadcn, you can also edit the component itself. It is your file.
+
+## The look of a button on something else
+
+`buttonVariants` returns the classes, for a link or any other element:
+
+```tsx
+import { buttonVariants } from "@throwbackui/react/button";
+
+<a href="/pricing" className={buttonVariants({ variant: "secondary" })}>See the prices</a>
+```
+
+## Icons
+
+Any icon set works, and none is installed for you. An icon inside a Button or a menu item sizes itself. Give it a class such as `size-5` to choose your own size. The examples in these docs use Lucide.

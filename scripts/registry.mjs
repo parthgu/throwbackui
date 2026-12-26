@@ -1,35 +1,24 @@
 // Turns the component source into a shadcn registry, so both installs share one source.
 //
-//   pnpm registry         writes registry.json, which GitHub installs read
-//   pnpm registry:check   fails if registry.json is out of date
+//   pnpm registry         writes registry.json, which GitHub installs read, and the list of
+//                         adapted components in THIRD_PARTY_LICENSES.md
+//   pnpm registry:check   fails if either of them is out of date
 //   pnpm registry:build   writes the hosted files to apps/docs/public/r
 //
-// Set REGISTRY_URL to build the hosted files for another address, such as a local one.
+// Set REGISTRY_URL and REGISTRY_OUT to build the hosted files for another address or folder.
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { fileURLToPath } from "node:url";
 import postcss from "postcss";
+import { loadComponents, read, root } from "./lib/components.mjs";
 
-const root = fileURLToPath(new URL("..", import.meta.url));
-const read = (path) => readFileSync(join(root, path), "utf8");
 const pkg = JSON.parse(read("packages/react/package.json"));
 // React and Tailwind are already in any app that uses shadcn.
 const { react: _react, "react-dom": _dom, tailwindcss: _tailwind, ...peers } = pkg.peerDependencies;
 const dependencies = { ...peers, ...pkg.dependencies };
 
-const components = [
-  { name: "button", title: "Button", description: "Starts an action. The default variant is the one glossy blue button for the main action on a screen." },
-  { name: "input", title: "Input", description: "A flat, white text field with a clear edge." },
-  { name: "segmented-control", title: "Segmented Control", description: "Picks one of a few options with a sliding white thumb." },
-  { name: "tile", title: "Tile", description: "A large glass link or button in three sizes: pill, default and tall." },
-  { name: "mobile-menu", title: "Mobile Menu", description: "A full screen phone menu made of tiles." },
-  { name: "bubble", title: "Bubble", description: "A chat message. Blue for the sender, glass for the reply." },
-  { name: "calendar", title: "Calendar", description: "A month of days for picking one date, several or a range." },
-  { name: "popover", title: "Popover", description: "A flat panel that opens next to a button." },
-  { name: "date-picker", title: "Date Picker", description: "A button that opens a calendar, for one date or a range." },
-];
+const components = await loadComponents();
 
 /** Converts CSS to the nested object that shadcn's `css` field expects. */
 function toObject(container) {
@@ -75,9 +64,14 @@ function registry(address) {
           ...toObject(postcss.parse(read("packages/react/src/styles/materials.css"))),
         },
       },
-      ...components.map(({ name, title, description }) => {
-        const path = `packages/react/src/components/${name}/${name}.tsx`;
-        const source = read(path);
+      {
+        name: "use-form-reset",
+        type: "registry:hook",
+        title: "useFormReset",
+        description: "Puts a control back to its default value when its form is reset. Comes along with the form controls.",
+        files: [{ path: "packages/react/src/hooks/use-form-reset.ts", type: "registry:hook" }],
+      },
+      ...components.map(({ name, title, description, path, source }) => {
         // The shadcn CLI drops comments above the first import, and this one has to survive.
         if (/^\/\/ Adapted from[^]*^import /m.test(source)) {
           throw new Error(`Move the licence note in ${path} below the imports.`);
@@ -86,7 +80,7 @@ function registry(address) {
         const packages = Object.entries(dependencies).filter(([pkg]) =>
           new RegExp(`from "${pkg}["/]`).test(source),
         );
-        const uses = [...source.matchAll(/from "@\/registry\/throwbackui\/ui\/([\w-]+)"/g)].map(
+        const uses = [...source.matchAll(/from "@\/registry\/throwbackui\/(?:ui|hooks)\/([\w-]+)"/g)].map(
           ([, used]) => used,
         );
         return {
@@ -107,9 +101,27 @@ const format = (value) => `${JSON.stringify(value, null, 2)}\n`;
 const github = format(registry((name) => `parthgu/throwbackui/${name}`));
 const mode = process.argv[2];
 
+// The components that carry shadcn's notice, by name, so the list can't miss one.
+const licenses = "packages/react/THIRD_PARTY_LICENSES.md";
+const adapted = components
+  .filter(({ source }) => source.includes("// Adapted from shadcn/ui (MIT"))
+  .map(({ title }) => title)
+  .sort();
+const credited = read(licenses).replace(
+  /^.*(?= are adapted from \[shadcn\/ui\])/m,
+  new Intl.ListFormat("en-GB").format(adapted),
+);
+if (!credited.includes(`${adapted.at(-1)} are adapted from [shadcn/ui]`)) {
+  throw new Error(`${licenses} has lost its line about shadcn/ui.`);
+}
+
 if (mode === "--check") {
-  if (read("registry.json") !== github) {
-    console.error("registry.json is out of date. Run `pnpm registry`.");
+  const old = [
+    ["registry.json", github],
+    [licenses, credited],
+  ].filter(([path, content]) => read(path) !== content);
+  if (old.length) {
+    console.error(`${old.map(([path]) => path).join(" and ")} out of date. Run \`pnpm registry\`.`);
     process.exit(1);
   }
 } else if (mode === "--build") {
@@ -118,7 +130,7 @@ if (mode === "--check") {
   try {
     const file = join(temp, "registry.json");
     writeFileSync(file, format(registry((name) => `${base}/${name}.json`)));
-    execFileSync("pnpm", ["exec", "shadcn", "build", file, "--output", "apps/docs/public/r"], {
+    execFileSync("pnpm", ["exec", "shadcn", "build", file, "--output", process.env.REGISTRY_OUT ?? "apps/docs/public/r"], {
       cwd: root,
       stdio: "inherit",
     });
@@ -127,4 +139,5 @@ if (mode === "--check") {
   }
 } else {
   writeFileSync(join(root, "registry.json"), github);
+  writeFileSync(join(root, licenses), credited);
 }

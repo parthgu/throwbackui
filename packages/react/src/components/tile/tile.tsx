@@ -5,15 +5,17 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "cn";
 
 const tileVariants = cva(
-  "relative isolate flex w-full min-w-0 cursor-pointer font-medium tracking-(--tb-tracking) no-underline select-none [--tb-elevation:var(--tb-shadow-high)] transition-[scale,background-color,filter] duration-120 focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tb-ring active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 [&[inert]]:opacity-50 motion-reduce:transition-none motion-reduce:active:scale-100 [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-5",
+  "relative isolate flex w-full min-w-0 font-medium tracking-(--tb-tracking) wrap-anywhere no-underline [button,a]:cursor-pointer [button,a]:select-none [--tb-elevation:var(--tb-shadow-high)] transition-[scale,background-color,filter] duration-120 focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tb-ring [button,a]:active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 [&[inert]]:opacity-50 motion-reduce:transition-none motion-reduce:[button,a]:active:scale-100 [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-5",
   {
     variants: {
+      /** Glass, or blue for the one main action in a group of tiles. */
       variant: {
         default: "tb-glass text-tb-ink",
         primary: "tb-gel",
       },
+      /** The shape. Pill is one line, default is a centered label, tall has room for `TileMedia`. */
       size: {
-        pill: "min-h-13 items-center gap-2.5 rounded-(--tb-radius-tile) px-4 text-base",
+        pill: "min-h-13 items-center gap-2.5 rounded-(--tb-radius-tile) px-4 text-start text-base",
         default:
           "min-h-20 items-center justify-center gap-2.5 rounded-(--tb-radius-tile) px-3 text-center text-base",
         tall: "min-h-42 flex-col items-start justify-between gap-3 rounded-(--tb-radius-tile-lg) p-4 text-start text-base",
@@ -52,17 +54,17 @@ function Tile({
       props,
     ),
     render,
-    state: { slot: "tile", size },
+    state: { slot: "tile", variant, size, disabled: Boolean(disabled) },
   });
 }
 
-/** Artwork for a tall tile: an image, an icon or a small preview. */
+/** Artwork for a tall tile: a picture, a drawing or a small preview. */
 function TileMedia({ className, ...props }: React.ComponentProps<"span">) {
   return (
     <span
       data-slot="tile-media"
       className={cn(
-        "flex w-full flex-1 items-center justify-center overflow-hidden rounded-2xl",
+        "flex w-full flex-1 items-center justify-center overflow-hidden rounded-[calc(var(--tb-radius-tile-lg)-1rem)]",
         className,
       )}
       {...props}
@@ -70,17 +72,23 @@ function TileMedia({ className, ...props }: React.ComponentProps<"span">) {
   );
 }
 
+/** The name of the tile. Only needed next to a `TileDescription`. */
 function TileTitle({ className, ...props }: React.ComponentProps<"span">) {
   return (
     <span data-slot="tile-title" className={cn("block leading-tight", className)} {...props} />
   );
 }
 
+/** A second, quieter line under the title. */
 function TileDescription({ className, ...props }: React.ComponentProps<"span">) {
   return (
     <span
       data-slot="tile-description"
-      className={cn("block text-sm leading-snug font-normal text-tb-ink-muted", className)}
+      className={cn(
+        // Gray is hard to read on the blue one.
+        "block text-sm leading-snug font-normal text-tb-ink-muted [[data-slot=tile][data-variant=primary]_&]:text-inherit",
+        className,
+      )}
       {...props}
     />
   );

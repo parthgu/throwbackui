@@ -7,6 +7,7 @@ import { cn } from "cn";
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
 // https://github.com/shadcn-ui/ui/blob/main/LICENSE.md
 
+/** Keeps several messages in a row from the same person close together. */
 function BubbleGroup({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -21,15 +22,18 @@ const bubbleVariants = cva(
   "group/bubble relative flex w-fit max-w-[80%] min-w-0 flex-col gap-1 group-data-[align=end]/message:self-end data-[align=end]:self-end data-[variant=ghost]:max-w-full",
   {
     variants: {
+      /** The tone. Blue is the person using the app, glass is the reply, red is a message that failed. */
       variant: {
         default: "*:data-[slot=bubble-content]:tb-gel",
         secondary: "*:data-[slot=bubble-content]:tb-glass",
-        muted: "*:data-[slot=bubble-content]:bg-tb-sunken",
-        tinted: "*:data-[slot=bubble-content]:bg-tb-soft",
+        muted:
+          "*:data-[slot=bubble-content]:bg-tb-sunken [&>[data-slot=bubble-content]:is(button,a):hover]:bg-tb-line",
+        tinted:
+          "*:data-[slot=bubble-content]:bg-tb-soft [&>[data-slot=bubble-content]:is(button,a):hover]:bg-tb-soft-hover",
         outline:
-          "*:data-[slot=bubble-content]:border-tb-edge *:data-[slot=bubble-content]:bg-tb-surface",
+          "*:data-[slot=bubble-content]:border-tb-edge *:data-[slot=bubble-content]:bg-tb-surface [&>[data-slot=bubble-content]:is(button,a):hover]:bg-tb-sunken",
         ghost:
-          "*:data-[slot=bubble-content]:rounded-none *:data-[slot=bubble-content]:border-0 *:data-[slot=bubble-content]:p-0",
+          "*:data-[slot=bubble-content]:rounded-none *:data-[slot=bubble-content]:border-0 *:data-[slot=bubble-content]:p-0 [&>[data-slot=bubble-content]:is(button,a):hover]:underline",
         destructive:
           "*:data-[slot=bubble-content]:tb-gel *:data-[slot=bubble-content]:tb-gel-red",
       },
@@ -40,6 +44,7 @@ const bubbleVariants = cva(
   },
 );
 
+/** One message. It is as wide as its text, up to 80% of the space. */
 function Bubble({
   variant = "default",
   align = "start",
@@ -47,6 +52,7 @@ function Bubble({
   ...props
 }: React.ComponentProps<"div"> &
   VariantProps<typeof bubbleVariants> & {
+    /** The side it sits on. Use `end` for the person using the app. */
     align?: "start" | "end";
   }) {
   return (
@@ -60,6 +66,7 @@ function Bubble({
   );
 }
 
+/** The text. Pass `render={<button />}` or `render={<a />}` to make the whole bubble one. */
 function BubbleContent({ className, render, ...props }: useRender.ComponentProps<"div">) {
   return useRender({
     defaultTagName: "div",
@@ -67,7 +74,9 @@ function BubbleContent({ className, render, ...props }: useRender.ComponentProps
       {
         className: cn(
           // The tighter corner points at whoever is speaking.
-          "relative isolate min-h-10 w-fit max-w-full min-w-10 rounded-(--tb-radius-bubble) rounded-es-(--tb-radius-bubble-tight) border border-transparent px-4 py-2 text-base leading-snug tracking-(--tb-tracking) text-tb-ink wrap-break-word group-data-[align=end]/bubble:self-end group-data-[align=end]/bubble:rounded-es-(--tb-radius-bubble) group-data-[align=end]/bubble:rounded-ee-(--tb-radius-bubble-tight) [button,a]:cursor-pointer [button]:text-start [button,a]:focus-visible:outline-2 [button,a]:focus-visible:outline-offset-2 [button,a]:focus-visible:outline-tb-ring",
+          "relative isolate min-h-10 w-fit max-w-full min-w-10 rounded-(--tb-radius-bubble) rounded-es-(--tb-radius-bubble-tight) border border-transparent px-4 py-2 text-base leading-snug tracking-(--tb-tracking) text-tb-ink wrap-break-word group-data-[align=end]/bubble:self-end group-data-[align=end]/bubble:rounded-es-(--tb-radius-bubble) group-data-[align=end]/bubble:rounded-ee-(--tb-radius-bubble-tight) [button,a]:cursor-pointer [button,a]:transition-[background-color,filter] [button,a]:duration-120 motion-reduce:[button,a]:transition-none [button]:text-start [button,a]:focus-visible:outline-2 [button,a]:focus-visible:outline-offset-2 [button,a]:focus-visible:outline-tb-ring",
+          // Links written in the text, unless they have classes of their own.
+          "[&_a:not([class])]:rounded-[2px] [&_a:not([class])]:underline [&_a:not([class])]:underline-offset-3 [&_a:not([class])]:focus-visible:outline-2 [&_a:not([class])]:focus-visible:outline-offset-2 [&_a:not([class])]:focus-visible:outline-tb-ring",
           className,
         ),
       },
@@ -89,8 +98,8 @@ const bubbleReactionsVariants = cva(
         bottom: "bottom-0 translate-y-3/4",
       },
       align: {
-        start: "left-3",
-        end: "right-3",
+        start: "start-3",
+        end: "end-3",
       },
     },
     defaultVariants: {
@@ -100,13 +109,16 @@ const bubbleReactionsVariants = cva(
   },
 );
 
+/** A small row on the edge of the bubble. Leave room for it, because it overlaps what comes next. */
 function BubbleReactions({
   side = "bottom",
   align = "end",
   className,
   ...props
 }: React.ComponentProps<"div"> & {
+  /** The corner it sits in. */
   align?: "start" | "end";
+  /** The edge it sits on. */
   side?: "top" | "bottom";
 }) {
   return (

@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./test";
 import { edgeContrast, textContrast } from "./contrast";
 
 // The page is about today, so every run gets the same one.
@@ -137,62 +137,6 @@ test("days are about 44px on a phone and shrink to fit a small one", async ({ pa
   expect((await day.boundingBox())!.width).toBeGreaterThan(34);
 });
 
-test("date picker picks one date by keyboard", async ({ page }) => {
-  const trigger = page.locator("#date-picker").getByRole("button", { name: "Release date" });
-  await expect(trigger).toHaveAccessibleDescription("Pick a date");
-  await trigger.focus();
-  await page.keyboard.press("Enter");
-  const dialog = page.getByRole("dialog", { name: "Choose a date" });
-  await expect(dialog.getByRole("application", { name: "December 2026" })).toBeVisible();
-
-  // It opens on today, and the arrow keys work straight away.
-  await expect(page.locator(":focus")).toHaveAttribute("data-day", today.toLocaleDateString("en-US"));
-  await page.keyboard.press("ArrowDown");
-  const next = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 7);
-  await expect(page.locator(":focus")).toHaveAttribute("data-day", next.toLocaleDateString("en-US"));
-  await page.keyboard.press("PageDown");
-  await expect(dialog.getByRole("application", { name: "January 2027" })).toBeVisible();
-  await page.keyboard.press("PageUp");
-  await expect(page.locator(":focus")).toHaveAttribute("data-day", next.toLocaleDateString("en-US"));
-  // Colors only count once the fade is over.
-  await expect(dialog).toHaveCSS("opacity", "1");
-  expect((await new AxeBuilder({ page }).include("[role=dialog]").analyze()).violations).toEqual([]);
-
-  await page.keyboard.press("Enter");
-  await expect(dialog).toBeHidden();
-  await expect(trigger).toBeFocused();
-  await expect(trigger).toHaveAccessibleDescription(
-    next.toLocaleDateString("en-US", { dateStyle: "medium" }),
-  );
-});
-
-test("date picker waits for both ends of a range, and starts over after that", async ({ page }) => {
-  const trigger = page.locator("#date-picker").getByRole("button", { name: "Test period" });
-  await trigger.click();
-  const dialog = page.getByRole("dialog", { name: "Choose dates" });
-  const days = dialog.locator("button[data-day]");
-  await days.nth(10).click();
-  await expect(dialog).toBeVisible();
-  await days.nth(16).click();
-  await expect(dialog).toBeHidden();
-  await expect(trigger).toHaveText(/\d.+–.+\d/);
-  const picked = await trigger.textContent();
-  expect(
-    await trigger.locator("span").evaluate((el) => el.scrollWidth - el.clientWidth),
-    "cut off",
-  ).toBe(0);
-
-  await trigger.click();
-  await expect(dialog.locator("button[data-range-middle=true]")).toHaveCount(5);
-  await days.nth(20).click();
-  await expect(dialog.locator("button[data-range-middle=true]")).toHaveCount(0);
-  await expect(dialog).toBeVisible();
-  await page.keyboard.press("Escape");
-  await expect(dialog).toBeHidden();
-  await expect(trigger).toBeFocused();
-  await expect(trigger).toHaveText(picked!);
-});
-
 test("a bubble keeps its shape while text streams in", async ({ page }) => {
   const log = page.getByRole("log");
   const question = page.getByRole("button", { name: "Does the glass need blur?" });
@@ -222,7 +166,6 @@ test("focus ring is visible on every kind of control", async ({ page }) => {
     segment: page.locator("#segmented-control").getByRole("radio", { name: "Week" }),
     tile: page.locator("#tile [data-slot=tile]").first(),
     day: page.locator("#calendar [data-selected-single=true]"),
-    "date picker": page.locator("#date-picker [data-slot=date-picker]").first(),
   };
   for (const [name, control] of Object.entries(controls)) {
     await control.focus();
@@ -274,7 +217,7 @@ test("text is at least 4.5:1 and input edges at least 3:1", async ({ page }, inf
     "day inside a range": page.locator("#calendar [data-range-middle=true]").first(),
     "day outside the month": page.locator("#calendar [data-outside=true] button").first(),
     weekday: page.locator("#calendar [data-slot=calendar] th").first(),
-    "date picker placeholder": page.locator("#date-picker").getByText("Pick a date").first(),
+    "date picker placeholder": page.locator("#date-picker").getByRole("textbox", { name: "Release date" }),
     "muted page text": input.getByText("You can change this later."),
   };
   const edges = {

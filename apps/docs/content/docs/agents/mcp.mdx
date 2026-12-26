@@ -1,0 +1,30 @@
+---
+title: MCP Server
+description: Let an agent search for components and install them through shadcn's MCP server.
+---
+
+shadcn has an MCP server that can search and install from any registry, including this one. It is useful if you already work with shadcn.
+
+## Set it up
+
+Tell shadcn where the registry is:
+
+```bash
+npx shadcn@latest registry add @throwbackui=https://throwbackui.com/r/{name}.json
+```
+
+Then add the server to your agent. Use `cursor`, `vscode` or `codex` in place of `claude` for those:
+
+```bash
+npx shadcn@latest mcp init --client claude
+```
+
+Restart the agent, and ask it for something:
+
+```text
+Which form components does the @throwbackui registry have? Add the ones I need for a sign-up form.
+```
+
+## Skill or server
+
+The [skill](/docs/agents/skill) teaches an agent how to use the components well. The server finds and installs them. They work together, and if you only want one, take the skill.

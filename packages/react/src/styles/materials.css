@@ -123,6 +123,24 @@
     inset 0 -4px 4px -3px var(--tb-shade);
 }
 
+/*
+  Anything that opens on top of the page: a popover, a menu, a dialog. It stays
+  flat and white. It grows from the corner nearest its button, if it has one.
+*/
+@utility tb-popup {
+  border: 1px solid var(--tb-line);
+  background-color: var(--tb-surface);
+  color: var(--tb-ink);
+  box-shadow: var(--tb-shadow-high);
+  transform-origin: var(--transform-origin, center);
+  transition: opacity 150ms ease-out, scale 150ms ease-out;
+
+  &:is([data-starting-style], [data-ending-style]) {
+    opacity: 0;
+    scale: 0.98;
+  }
+}
+
 /* A faint dot grid. Only behind glass, so the glass has something to show. */
 @utility tb-dots {
   background-image: radial-gradient(var(--tb-dot) 1px, transparent 1.4px);

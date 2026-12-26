@@ -1,0 +1,21 @@
+[
+  {
+    "title": "Getting Started",
+    "pages": ["index", "quick-start", "components/index", "design-principles", "frameworks", "releases"]
+  },
+  {
+    "title": "Handbook",
+    "pages": [
+      "handbook/colors",
+      "handbook/materials",
+      "handbook/theming",
+      "handbook/styling",
+      "handbook/animation",
+      "handbook/composition"
+    ]
+  },
+  {
+    "title": "For Agents",
+    "pages": ["agents/llms-txt", "agents/skill", "agents/mcp"]
+  }
+]

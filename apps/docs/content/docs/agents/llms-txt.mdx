@@ -1,0 +1,33 @@
+---
+title: llms.txt
+description: These docs as plain Markdown, for coding agents.
+---
+
+Every page on this site is also Markdown. Add `.md` to its address:
+
+```text
+https://throwbackui.com/docs/components/button.md
+```
+
+A client that asks for Markdown with an `Accept: text/markdown` header gets it from the normal address.
+
+## The whole set
+
+| File | What is in it |
+| --- | --- |
+| [llms.txt](https://throwbackui.com/llms.txt) | A list of every page, with one line about each |
+| [llms-full.txt](https://throwbackui.com/llms-full.txt) | All the pages in one file |
+
+Give an agent `llms.txt` and let it open the pages it needs. The full file is long, and most of it won't be useful for one task.
+
+## Without the internet
+
+The npm package has the same pages inside, for the version you installed:
+
+```text
+node_modules/@throwbackui/react/dist/docs/components/button.md
+```
+
+## Copy prompt
+
+The "Copy prompt" button on each component page copies a short instruction for a chat with a coding agent: what the component is for, where its docs are and how to install it.

@@ -8,44 +8,18 @@ import { Tile, TileDescription, TileMedia, TileTitle } from "@throwbackui/react/
 import { Chat } from "@/components/chat";
 import { FeedbackForm } from "@/components/feedback-form";
 import { CalendarExamples, DatePickerExamples } from "@/components/date-examples";
-import { ArrowIcon, DownloadIcon, MenuIcon, PlanIcon, PlusIcon } from "@/components/icons";
+import { ArrowIcon, DownloadIcon, PlanIcon, PlusIcon } from "@/components/icons";
 import { LoadingButton } from "@/components/loading-button";
-import { MenuPicture, SiteMenu } from "@/components/site-menu";
 import { PLAN, REPO } from "@/components/site";
+import { SiteHeader } from "@/components/site-header";
+import { MenuPicture, SiteMenu } from "@/components/site-menu";
 
-const nav = [
-  ["Components", "#components"],
-  ["Install", "#install"],
-  ["Plan", PLAN],
-  ["GitHub", REPO],
-] as const;
+export const metadata = { alternates: { canonical: "/" } };
 
 export default function Page() {
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-tb-line bg-tb-canvas">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5">
-          <a href="#top" className="rounded-md text-lg font-medium outline-offset-4 outline-tb-ring focus-visible:outline-2">
-            Throwback UI
-          </a>
-          <nav aria-label="Main" className="-mr-3.5 hidden md:flex">
-            {nav.map(([label, href]) => (
-              <a key={label} href={href} className={buttonVariants({ variant: "ghost", size: "sm" })}>
-                {label}
-              </a>
-            ))}
-          </nav>
-          <div className="md:hidden">
-            <SiteMenu
-              trigger={
-                <Button variant="secondary" size="icon" aria-label="Open menu">
-                  <MenuIcon />
-                </Button>
-              }
-            />
-          </div>
-        </div>
-      </header>
+      <SiteHeader />
 
       <main id="top">
         <section className="mx-auto max-w-6xl px-5 pt-16 pb-14 md:pt-24 md:pb-20">
@@ -251,7 +225,7 @@ export default function Page() {
           <Section
             id="date-picker"
             title="Date Picker"
-            description="A button that opens a calendar. A single date closes it, and a range waits for both ends."
+            description="Type the date the way you write it, or pick it from the calendar. A range has a box for each end."
           >
             <DatePickerExamples />
           </Section>

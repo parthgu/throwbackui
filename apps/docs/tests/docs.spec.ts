@@ -1,0 +1,100 @@
+// These run on every component without being told about it. What only one component does is tested
+// in tests/components/<name>.spec.ts.
+import { readFileSync } from "node:fs";
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test, type Page } from "./test";
+import { lowTextContrast } from "./contrast";
+
+const read = (name: string) =>
+  JSON.parse(readFileSync(new URL(`../src/generated/${name}.json`, import.meta.url), "utf8"));
+const nav: { items: { title: string; url: string }[] }[] = read("nav");
+const pages = nav.flatMap(({ items }) => items.map(({ url }) => url));
+const previews: Record<string, string[]> = read("previews");
+
+const sideways = (page: Page) =>
+  page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+
+const errors: string[] = [];
+test.beforeEach(({ page }) => {
+  errors.length = 0;
+  page.on("pageerror", (error) => errors.push(String(error)));
+  page.on("console", (message) => {
+    if (message.type() === "error" || message.type() === "warning") errors.push(message.text());
+  });
+});
+
+for (const url of pages) {
+  test(`page ${url}`, async ({ page }) => {
+    await page.goto(url);
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+    for (const width of [320, 390, 768, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      expect(await sideways(page), `at ${width}px`).toBe(0);
+    }
+    expect(errors).toEqual([]);
+
+    const markdown = await page.request.get(url, { headers: { accept: "text/markdown" } });
+    expect(markdown.headers()["content-type"]).toContain("text/markdown");
+    expect(await markdown.text()).toMatch(/^# /);
+  });
+}
+
+for (const [component, examples] of Object.entries(previews)) {
+  test(`${component} examples`, async ({ page, browserName }) => {
+    test.slow();
+    for (const example of examples) {
+      await test.step(example, async () => {
+        await page.setViewportSize({ width: 390, height: 844 });
+        await page.goto(`/preview/${component}/${example}`);
+        expect.soft(await lowTextContrast(page), `${example}: text below 4.5:1`).toEqual([]);
+        await page.setViewportSize({ width: 320, height: 844 });
+        expect.soft(await sideways(page), `${example}: scrolls sideways at 320px`).toBe(0);
+        // Safari only tabs to buttons and links when a system setting is on.
+        if (browserName !== "webkit") {
+          expect.soft(await missingFocusRings(page), `${example}: no focus ring`).toEqual([]);
+        }
+      });
+    }
+    expect(errors).toEqual([]);
+  });
+}
+
+/** Tabs through the page once, and lists what can be reached but doesn't show the ring. */
+async function missingFocusRings(page: Page) {
+  const missing: string[] = [];
+  const seen = new Set<string>();
+  for (let i = 0; i < 40; i++) {
+    await page.keyboard.press("Tab");
+    const found = await page.evaluate(() => {
+      const el = document.activeElement;
+      if (!el || el === document.body || !el.closest("main, [data-base-ui-portal]")) return null;
+      const all = [...document.querySelectorAll("*")];
+      const name = `${el.tagName.toLowerCase()}[${el.getAttribute("role") ?? ""}] "${(el.getAttribute("aria-label") ?? el.textContent ?? "").trim().slice(0, 40)}"`;
+      // An input inside a larger control puts the ring on that control.
+      const near = [el, el.parentElement, el.parentElement?.parentElement].filter((at) => at != null);
+      const ring = near.some((at) => {
+        const { outlineStyle, outlineWidth, outlineColor } = getComputedStyle(at);
+        const alpha = /\/ 0\)|, 0\)$/.test(outlineColor);
+        return outlineStyle !== "none" && outlineStyle !== "auto" && parseFloat(outlineWidth) >= 2 && !alpha;
+      });
+      return { id: String(all.indexOf(el)), name, ring };
+    });
+    if (!found || seen.has(found.id)) break;
+    seen.add(found.id);
+    if (!found.ring) missing.push(found.name);
+  }
+  return missing;
+}
+
+test("a sample can be copied while it is folded", async ({ page, context, browserName }) => {
+  test.skip(browserName !== "chromium", "Only Chromium lets a test read the clipboard.");
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("/docs/components/bubble");
+  const fold = page.getByRole("button", { name: "Show all the code" }).first();
+  await fold.focus();
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("button", { name: "Copy code" }).and(page.locator(":focus"))).toHaveCount(1);
+  await page.keyboard.press("Enter");
+  await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toContain("export default function");
+});

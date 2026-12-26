@@ -4,9 +4,11 @@ on:
   pull_request:
   push:
     branches: [main]
+  # The release runs the same checks first.
+  workflow_call:
 
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 permissions:
@@ -14,20 +16,47 @@ permissions:
 
 jobs:
   check:
+    name: Lint, types, unit tests and size
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
       - run: pnpm lint
       - run: pnpm registry:check
-      # Build first: the page type checks against the built package.
-      - run: pnpm build
+      - run: pnpm skill:check
+      - run: pnpm size
       - run: pnpm typecheck
       - run: pnpm test
-      - run: pnpm --filter @throwbackui/docs exec playwright install --with-deps
-      - run: pnpm test:browser
+
+  browser:
+    name: Browser tests (${{ matrix.browser }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit, firefox]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+      - run: pnpm --filter @throwbackui/docs exec playwright install --with-deps ${{ matrix.browser }}
+      - run: pnpm test:browser --project ${{ matrix.browser }}
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: browser-${{ matrix.browser }}
+          path: apps/docs/test-results
+
+  parity:
+    name: npm and shadcn installs match
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+      - run: pnpm --filter @throwbackui/docs exec playwright install --with-deps chromium
+      - run: pnpm parity
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: parity-report
+          path: parity-report
+          if-no-files-found: ignore

@@ -1,0 +1,40 @@
+---
+title: Colors
+description: Every color in the library, and what each one is for.
+---
+
+There are grays, one blue and one red. Each color is a CSS variable that starts with `--tb-`, and the ones you use in your own screens are also Tailwind colors.
+
+## Use these in your own screens
+
+| Class | For |
+| --- | --- |
+| `bg-tb-canvas` | The page |
+| `bg-tb-surface` | Cards, menus and anything white |
+| `bg-tb-sunken` | An area set back from the page, or a field that is turned off |
+| `bg-tb-track` | The highlight on a row under the pointer |
+| `border-tb-line` | Hairlines and the edges of cards |
+| `border-tb-edge` | The edge of a tile |
+| `border-tb-edge-strong` | The edge of anything you type in or tick |
+| `text-tb-ink` | Text |
+| `text-tb-ink-muted` | Supporting text |
+| `text-tb-link` | Links |
+| `text-tb-danger` | Error text |
+| `bg-tb-soft` | A pale blue background, for something chosen but not important |
+
+They work with every Tailwind color utility, so `fill-tb-ink-muted` and `outline-tb-ring` are fine too.
+
+## Contrast
+
+Text is at least 4.5:1 against its background, also on top of gloss. The edges of inputs, checkboxes and switches are at least 3:1. The tests measure this from pictures of the real page, because a gradient can't be read from CSS.
+
+If you change a color, check these pairs: ink on canvas, muted ink on canvas, muted ink on sunken, and gel ink on the darkest part of the gel.
+
+## All of them
+
+<Tokens group="Flat surfaces and text" />
+<Tokens group="Edges" />
+<Tokens group="Error text and edges" />
+<Tokens group="Flat blue" />
+
+The colors that make up the glass and the gel are on the [Materials](/docs/handbook/materials) page.

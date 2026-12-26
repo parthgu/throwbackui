@@ -5,6 +5,7 @@
   --tb-surface: #ffffff;
   --tb-sunken: #eceef1;
   --tb-line: #e1e4e8;
+  --tb-overlay: rgb(24 32 48 / 0.28);
   --tb-ink: #15171c;
   --tb-ink-muted: #585e69;
 
@@ -16,6 +17,10 @@
 
   /* Error text and edges */
   --tb-danger: #b42318;
+
+  /* Flat red behind that text, as --tb-soft is for blue */
+  --tb-danger-soft: #ffe9e6;
+  --tb-danger-soft-hover: #ffdbd6;
 
   /* Glass */
   --tb-glass-top: rgb(255 255 255 / 0.78);
@@ -93,6 +98,7 @@
   --color-tb-surface: var(--tb-surface);
   --color-tb-sunken: var(--tb-sunken);
   --color-tb-line: var(--tb-line);
+  --color-tb-overlay: var(--tb-overlay);
   --color-tb-ink: var(--tb-ink);
   --color-tb-ink-muted: var(--tb-ink-muted);
   --color-tb-edge: var(--tb-edge);
@@ -100,6 +106,8 @@
   --color-tb-ring: var(--tb-ring);
   --color-tb-track: var(--tb-track);
   --color-tb-danger: var(--tb-danger);
+  --color-tb-danger-soft: var(--tb-danger-soft);
+  --color-tb-danger-soft-hover: var(--tb-danger-soft-hover);
   --color-tb-link: var(--tb-link);
   --color-tb-soft: var(--tb-soft);
   --color-tb-soft-hover: var(--tb-soft-hover);

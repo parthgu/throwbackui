@@ -1,56 +1,96 @@
 "use client";
 
 import * as React from "react";
+import { flushSync } from "react-dom";
+import { Field } from "@base-ui/react/field";
 import { cn } from "cn";
 import {
-  defaultLocale,
-  useDayPicker,
+  DateLib,
+  TZDate,
+  dateMatchModifiers,
+  rangeContainsModifiers,
   type DateRange,
+  type Matcher,
   type PropsBase,
   type PropsRange,
-  type RootProps,
 } from "react-day-picker";
 import { Button } from "@/registry/throwbackui/ui/button";
 import { Calendar, type CalendarProps } from "@/registry/throwbackui/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/registry/throwbackui/ui/popover";
 
-type ButtonProps = Pick<
-  React.ComponentProps<"button">,
-  "ref" | "id" | "className" | "style" | "onFocus" | "onBlur" | "aria-describedby" | "aria-invalid"
+type InputProps = Pick<
+  React.ComponentProps<"input">,
+  | "ref"
+  | "id"
+  | "className"
+  | "style"
+  | "autoFocus"
+  | "onFocus"
+  | "onBlur"
+  | "aria-describedby"
+  | "aria-invalid"
 >;
 
-type DatePickerProps = Omit<PropsBase, "mode" | "required" | "role" | keyof ButtonProps> &
-  ButtonProps & {
-    /** Shown until a date is picked. */
+type Messages = {
+  /** Names the calendar button and the open calendar. */
+  choose: string;
+  /** Describes the first text box of a range, and names the second. */
+  start: string;
+  end: string;
+  /** The text is not a date. */
+  invalid: string;
+  /** The day is turned off or out of range, or the range is too short or too long. */
+  unavailable: string;
+  /** The range ends before it starts. */
+  order: string;
+  /** Only one end of the range has a date. */
+  incomplete: string;
+};
+
+type DatePickerProps = Omit<PropsBase, "mode" | "required" | "role" | keyof InputProps> &
+  InputProps & {
+    /** The name in a form, which gets the day as `YYYY-MM-DD`. */
+    name?: string;
+    /** The name for the end of a range. It is `name` with `End` after it if you leave it out. */
+    endName?: string;
+    /** Whether a form needs the date. A range needs both. */
+    required?: boolean;
+    /** Shows the date without letting anyone change it. */
+    readOnly?: boolean;
+    /** Shown in an empty text box. The default is how to type a date, such as `MM/DD/YYYY`. */
     placeholder?: string;
-    /** Names the open calendar for screen readers. */
-    calendarLabel?: string;
-    /** Turns the picked dates into text. The default follows `locale`, `timeZone` and `numerals`. */
-    formatValue?: (from: Date, to?: Date) => string;
+    /** Writes a date once it is typed or picked. Keep to something people can also type. */
+    formatValue?: (date: Date) => string;
+    /** The words and error messages: `choose`, `start`, `end`, `invalid`, `unavailable`, `order` and `incomplete`. */
+    messages?: Partial<Messages>;
   } & (
     | {
+        /** One date, or a range with a start and an end. */
         mode?: "single";
-        selected?: Date;
-        onSelect?: (date: Date) => void;
+        /** The date, if you control it. */
+        value?: Date;
+        /** The date to start with, and to go back to when the form is reset. */
+        defaultValue?: Date;
+        /** Called with the new date. It gets `undefined` when the text is empty or can't be used. */
+        onValueChange?: (date: Date | undefined) => void;
       }
     | ({
         mode: "range";
-        selected?: DateRange;
-        /** Called once both ends are picked. */
-        onSelect?: (range: { from: Date; to: Date }) => void;
+        value?: DateRange;
+        defaultValue?: DateRange;
+        onValueChange?: (range: DateRange | undefined) => void;
       } & Pick<PropsRange, "min" | "max" | "excludeDisabled">)
   );
 
+/** What is in the text boxes until it becomes a date, and why it can't. */
+type Typed = { days: string; boxes: ({ text: string; error?: string } | undefined)[] };
+
 /**
- * A button that opens a Calendar, for one date or a range.
+ * A text box for a date, with a button that opens a Calendar. A range has two text boxes.
  *
- * Pass `selected` and `onSelect` to control it, or neither to let it keep the date.
- * Picking the chosen day again keeps it. To clear the date, set `selected` to undefined.
- *
- * Name it with a `<label>` for its `id`, or with `aria-label` or `aria-labelledby`.
- * `disabled` on its own turns the whole picker off, and `disabled={{ before: new Date() }}`
- * turns off days. `ref`, `className`, `style`, focus events and `data-*` go to the button,
- * and everything else goes to Calendar.
+ * `ref`, `id`, `aria-*` and `data-*` go to the text box. `className` and `style` go to the field
+ * around it. `disabled` on its own turns the whole picker off, and
+ * `disabled={{ before: new Date() }}` turns off days. Everything else goes to Calendar.
  */
 function DatePicker(props: DatePickerProps) {
   const {
@@ -58,97 +98,353 @@ function DatePicker(props: DatePickerProps) {
     id,
     className,
     style,
+    autoFocus,
     onFocus,
     onBlur,
-    "aria-label": ariaLabel,
-    "aria-labelledby": ariaLabelledby,
-    "aria-describedby": ariaDescribedby,
-    "aria-invalid": ariaInvalid,
+    name,
+    endName,
+    required,
+    readOnly,
     placeholder,
-    calendarLabel,
     formatValue,
+    messages,
     disabled,
     mode = "single",
-    selected: selectedProp,
-    onSelect,
-    ...rest
+    value,
+    defaultValue,
+    onValueChange,
+    ...others
   } = props;
-  const [dataProps, calendarProps] = splitDataProps(rest);
-  const valueId = React.useId();
-  const [open, setOpen] = React.useState(false);
-  const [ownValue, setOwnValue] = React.useState<Date | DateRange>();
-  // The first end of a new range. It is dropped if the picker closes before the second.
-  const [draft, setDraft] = React.useState<DateRange>();
-
+  const [boxProps, calendarProps] = splitProps(others);
+  const { locale, timeZone, numerals = "latn", startMonth, endMonth, hidden } = calendarProps;
+  const { min = 0, max = Infinity, excludeDisabled } = calendarProps as PropsRange;
+  const language = locale?.code ?? "en-US";
   const isRange = mode === "range";
-  // With `selected={undefined}` the picker is controlled and still empty.
-  const selected = "selected" in props ? selectedProp : ownValue;
-  const { from, to } = toRange(selected);
-  const text = from
-    ? (formatValue ?? defaultFormat(calendarProps))(from, to)
-    : (placeholder ?? (isRange ? "Pick dates" : "Pick a date"));
+  const hint = dateHint(language);
+  const example = placeholder ?? hint;
+  const words = {
+    choose: isRange ? "Choose dates" : "Choose a date",
+    start: "Start date",
+    end: "End date",
+    invalid: `Write the date as ${hint}.`,
+    unavailable: "This date is not available.",
+    order: "The end can't be before the start.",
+    incomplete: "Add both dates.",
+    ...messages,
+  };
+
+  const uid = React.useId();
+  const field = React.useRef<HTMLDivElement>(null);
+  const control = React.useRef<HTMLInputElement>(null);
+  const [open, setOpen] = React.useState(false);
+  // The first end of a new range. It is dropped if the calendar closes before the second.
+  const [draft, setDraft] = React.useState<DateRange>();
+  const [ownValue, setOwnValue] = React.useState<Date | DateRange | undefined>(defaultValue);
+
+  // Days are compared and submitted as text, so no time zone can move them.
+  const toDay = (date?: Date) =>
+    date ? lib.format(timeZone ? new TZDate(date, timeZone) : date, "yyyy-MM-dd") : "";
+  const toDate = (day: string) => {
+    const [year, month, date] = day.split("-").map(Number);
+    return lib.newDate(year!, month! - 1, date!);
+  };
+  const lib = new DateLib(
+    { timeZone },
+    {
+      isSameDay: (a, b) => toDay(a) === toDay(b),
+      differenceInCalendarDays: (a, b) => (Date.parse(toDay(a)) - Date.parse(toDay(b))) / 864e5,
+    },
+  );
+  const format =
+    formatValue ??
+    new Intl.DateTimeFormat(language, {
+      ...gregorian,
+      numberingSystem: numerals,
+      dateStyle: "medium",
+      timeZone,
+    }).format;
+
+  // With `value={undefined}` the picker is controlled and still empty.
+  const selected = "value" in props ? value : ownValue;
+  const { from, to } = selected instanceof Date ? { from: selected } : (selected ?? {});
+  const dates = isRange ? [from, to] : [from];
+  const days = dates.map(toDay);
+  const [typed, setTyped] = React.useState<Typed>({ days: `${days}`, boxes: [] });
+  // A new value from outside replaces what was typed.
+  if (typed.days !== `${days}`) setTyped({ days: `${days}`, boxes: [] });
+  const { boxes } = typed;
+  const texts = dates.map((date, at) => boxes[at]?.text ?? (date ? format(date) : ""));
+  const errors = dates.map((_, at) => boxes[at]?.error ?? "");
+  const error = errors.find(Boolean);
+
+  const change = (next: string[], nextBoxes: Typed["boxes"] = []) => {
+    setTyped({ days: `${next}`, boxes: nextBoxes });
+    if (`${next}` === `${days}`) return;
+    const [start, end] = next.map((day) => (day ? toDate(day) : undefined));
+    const result = isRange && (start || end) ? { from: start, to: end } : start;
+    setOwnValue(result);
+    // The props say which of the two `mode` calls for, but TypeScript can't follow that here.
+    (onValueChange as ((value?: Date | DateRange) => void) | undefined)?.(result);
+  };
+
+  /** Turns the text into dates, or says why it can't. */
+  const settle = () => {
+    if (!boxes.length) return;
+    const off = [disabled, hidden].flat() as Matcher[];
+    const next = days.map((day, at) => {
+      const text = boxes[at]?.text.trim();
+      return text ? (readDate(text, language) ?? "") : text === "" ? "" : day;
+    });
+    const wrong = next.map((day, at) =>
+      !day
+        ? boxes[at]?.text.trim() && words.invalid
+        : (dateMatchModifiers(toDate(day), off, lib) ||
+            (startMonth && day.slice(0, 7) < toDay(startMonth).slice(0, 7)) ||
+            (endMonth && day.slice(0, 7) > toDay(endMonth).slice(0, 7))) &&
+          words.unavailable,
+    );
+    if (next[0] && next[1] && !wrong.some(Boolean)) {
+      const range = { from: toDate(next[0]), to: toDate(next[1]) };
+      const length = lib.differenceInCalendarDays(range.to, range.from);
+      wrong[1] =
+        length < 0
+          ? words.order
+          : (length < min ||
+              length > max ||
+              (excludeDisabled && rangeContainsModifiers(range, off, lib))) &&
+            words.unavailable;
+    }
+    // Right away, because a form reads the result during the same event.
+    flushSync(() =>
+      change(
+        next.map((day, at) => (wrong[at] ? "" : day)),
+        wrong.map((message, at) => (message ? { text: texts[at]!, error: message } : undefined)),
+      ),
+    );
+  };
+
+  const select = (picked: Date | DateRange) => {
+    const next = picked instanceof Date ? [picked] : [picked.from, picked.to];
+    if (isRange && !next[1]) return setDraft(picked as DateRange);
+    change(next.map(toDay));
+    changeOpen(false);
+  };
 
   const changeOpen = (next: boolean) => {
     setOpen(next);
     setDraft(undefined);
   };
 
-  const select = (value: Date | DateRange) => {
-    if (!(value instanceof Date) && !(value.from && value.to)) return setDraft(value);
-    setOwnValue(value);
-    // The props say which of the two `mode` calls for, but TypeScript can't follow that here.
-    (onSelect as ((value: Date | DateRange) => void) | undefined)?.(value);
-    changeOpen(false);
+  React.useEffect(() => {
+    const { form } = control.current!;
+    const reset = () => {
+      setTyped({ days: "reset", boxes: [] });
+      setOwnValue(defaultValue);
+    };
+    form?.addEventListener("reset", reset);
+    return () => form?.removeEventListener("reset", reset);
+  });
+
+  // Picks up a date that was typed before React took the page over.
+  React.useLayoutEffect(() => {
+    const inputs = [...field.current!.querySelectorAll<HTMLInputElement>("[data-slot$=input]")];
+    const early = inputs.map(({ value: text, defaultValue: old }) => (text === old ? undefined : { text }));
+    if (!early.some(Boolean)) return;
+    setTyped({ days: `${days}`, boxes: early });
+    // Whoever has moved on already doesn't leave the box again, and leaving is what reads it.
+    if (!field.current!.contains(document.activeElement))
+      setTimeout(() => inputs[0]!.dispatchEvent(new FocusEvent("focusout", { bubbles: true })));
+  }, []);
+
+  const renderField = ({
+    ref: controlRef,
+    id: boxId,
+    name: formName,
+    value: fieldValue,
+    disabled: isOff,
+    onFocus: onFieldFocus,
+    onBlur: onFieldBlur,
+    onChange,
+    onKeyDown,
+    ...shared
+  }: React.ComponentProps<"input">) => {
+    const label = shared["aria-label"];
+    const labelledby = shared["aria-labelledby"];
+    // Moving between the text boxes, the button and the calendar stays inside the field. It only
+    // hears about it early when the text can't be used.
+    const crossing =
+      (tellField?: React.FocusEventHandler, tell?: React.FocusEventHandler) =>
+      (event: React.FocusEvent) => {
+        const inside = open || event.currentTarget.contains(event.relatedTarget);
+        if (!inside || (event.target as HTMLInputElement).validity?.customError)
+          tellField?.({ ...event, currentTarget: control.current! });
+        if (!inside) tell?.(event);
+      };
+
+    return (
+      <div
+        ref={(element) => {
+          field.current = element;
+          const half = isRange && !from !== !to && words.incomplete;
+          const said = [...errors, error || half || ""];
+          element?.querySelectorAll("input").forEach((input, at) => input.setCustomValidity(said[at] ?? ""));
+        }}
+        data-slot="date-picker"
+        style={style}
+        className={cn(
+          "relative flex min-h-10 w-full min-w-0 cursor-text flex-wrap items-center rounded-(--tb-radius-field) border border-tb-edge-strong bg-tb-surface ps-3.5 pe-10 text-base tracking-(--tb-tracking) text-tb-ink transition-[border-color] duration-120 has-[input:focus-visible]:border-tb-ring has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-offset-1 has-[input:focus-visible]:outline-tb-ring has-[input:disabled]:cursor-not-allowed has-[input:disabled]:bg-tb-sunken has-[input:disabled]:text-tb-ink-muted has-aria-invalid:border-tb-danger has-aria-invalid:ring-1 has-aria-invalid:ring-tb-danger has-aria-invalid:has-[input:focus-visible]:border-tb-danger has-aria-invalid:has-[input:focus-visible]:outline-tb-danger motion-reduce:transition-none",
+          className,
+        )}
+        // The space next to the second line belongs to the end of the range.
+        onMouseDown={(event) => {
+          if (event.target !== event.currentTarget) return;
+          event.preventDefault();
+          field.current!.querySelectorAll<HTMLElement>("[data-slot$=input]")[days.length - 1]!.focus();
+        }}
+        onFocus={crossing(onFieldFocus as React.FocusEventHandler, onFocus as React.FocusEventHandler)}
+        onBlur={crossing(onFieldBlur as React.FocusEventHandler, onBlur as React.FocusEventHandler)}
+      >
+        {texts.map((text, at) => (
+          <div
+            key={at}
+            // In a range each box is as wide as its text, so the dash sits in the middle. The end
+            // takes the rest of the line, or a line of its own when the two don't fit on one. A
+            // box that is being typed in keeps room for the example, so that nothing jumps.
+            data-text={isRange ? text || example : undefined}
+            data-room={isRange && (at || boxes[at]) ? example : undefined}
+            suppressHydrationWarning
+            className={cn(
+              "relative grid h-9.5 min-w-0 overflow-hidden pe-1.5 whitespace-pre before:invisible before:content-[attr(data-text)] before:[grid-area:1/1] after:invisible after:content-[attr(data-room)] after:[grid-area:1/1]",
+              at ? "grow ps-[0.87em]" : "-ms-3.5 ps-3.5",
+              !isRange && "flex-1",
+            )}
+          >
+            {at ? (
+              <span aria-hidden="true" className="absolute inset-y-0 start-0 content-center">
+                –
+              </span>
+            ) : null}
+            <input
+              {...(at
+                ? {
+                    "aria-label": label ? `${label}, ${words.end}` : words.end,
+                    "aria-labelledby": labelledby && `${labelledby} ${uid}e`,
+                    "aria-describedby": shared["aria-describedby"],
+                  }
+                : {
+                    ...shared,
+                    ref,
+                    id: boxId,
+                    "aria-describedby": cn(isRange && `${uid}s`, shared["aria-describedby"]) || undefined,
+                  })}
+              aria-invalid={error ? !!errors[at] : shared["aria-invalid"]}
+              data-slot="date-picker-input"
+              autoComplete="off"
+              spellCheck={false}
+              // Browsers and Node word a few languages differently. Both are right.
+              suppressHydrationWarning
+              placeholder={example}
+              disabled={isOff}
+              readOnly={readOnly}
+              // One end of a range needs the other.
+              required={required || !!dates[1 - at]}
+              value={text}
+              onChange={(event) => {
+                const next = [...boxes];
+                next[at] = { text: event.target.value };
+                setTyped({ ...typed, boxes: next });
+              }}
+              onBlur={settle}
+              onKeyDown={(event) => {
+                if (event.key === "Enter") settle();
+                onKeyDown?.({ ...event, currentTarget: control.current! });
+              }}
+              className={cn(
+                "absolute inset-0 size-full bg-transparent text-ellipsis outline-none placeholder:text-tb-ink-muted placeholder:opacity-100 disabled:cursor-not-allowed",
+                at ? "ps-[0.87em]" : "ps-3.5",
+              )}
+            />
+          </div>
+        ))}
+        {/* What a Field works with. It sees the days, not how they are written. */}
+        <input
+          ref={controlRef}
+          value={fieldValue}
+          onChange={onChange}
+          disabled={isOff}
+          readOnly={readOnly}
+          required={required}
+          onFocus={() => {
+            const find = (state: string) =>
+              field.current!.querySelector<HTMLElement>(`[data-slot$=input]${state}`);
+            (find(":invalid") ?? find(""))!.focus();
+          }}
+          autoComplete="off"
+          tabIndex={-1}
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-1 opacity-0"
+        />
+        {formName
+          ? days.map((day, at) => (
+              <input
+                key={at}
+                type="hidden"
+                name={at ? (endName ?? `${formName}End`) : formName}
+                value={day}
+                disabled={isOff}
+              />
+            ))
+          : null}
+        <PopoverTrigger
+          id={`${uid}b`}
+          disabled={isOff || readOnly}
+          aria-label={[words.choose, ...texts, label].filter(Boolean).join(", ")}
+          aria-labelledby={labelledby && `${uid}b ${labelledby}`}
+          render={
+            <Button
+              variant="ghost"
+              size="icon-sm"
+              className="absolute end-[3px] top-[3px] rounded-[calc(var(--tb-radius-field)-4px)] text-tb-ink-muted after:absolute after:-inset-1"
+            />
+          }
+        >
+          <CalendarIcon />
+        </PopoverTrigger>
+        <span hidden id={`${uid}s`}>
+          {words.start}
+        </span>
+        <span hidden id={`${uid}e`}>
+          {words.end}
+        </span>
+      </div>
+    );
   };
 
   return (
     <Popover open={open} onOpenChange={changeOpen}>
-      <PopoverTrigger
-        ref={ref}
+      <Field.Control
+        {...boxProps}
+        ref={control}
         id={id}
-        style={style}
-        onFocus={onFocus}
-        onBlur={onBlur}
+        name={name}
+        value={(error ? texts : days).filter(Boolean).join("/")}
+        autoFocus={autoFocus}
         disabled={disabled === true}
-        // A label would replace the date as the button's name, so add the date back.
-        aria-label={ariaLabel}
-        aria-labelledby={ariaLabelledby ? `${ariaLabelledby} ${valueId}` : undefined}
-        aria-describedby={
-          cn(ariaDescribedby, !ariaLabelledby && (id || ariaLabel) && valueId) || undefined
-        }
-        render={
-          <Button
-            // A flat field, like Input.
-            variant="ghost"
-            data-slot="date-picker"
-            {...dataProps}
-            data-empty={from ? undefined : ""}
-            aria-invalid={ariaInvalid}
-            className={cn(
-              "w-full min-w-0 justify-start rounded-(--tb-radius-field) border-tb-edge-strong bg-tb-surface px-3.5 font-normal hover:border-tb-edge-strong hover:bg-tb-surface active:border-tb-edge-strong active:bg-tb-surface aria-expanded:border-tb-edge-strong aria-expanded:bg-tb-surface data-empty:text-tb-ink-muted aria-invalid:border-tb-danger aria-invalid:hover:border-tb-danger aria-invalid:ring-1 aria-invalid:ring-tb-danger",
-              className,
-            )}
-          />
-        }
-      >
-        <CalendarIcon />
-        {/* A few languages word a range differently in Node and Safari. Both are right. */}
-        <span id={valueId} className="truncate" suppressHydrationWarning>
-          {text}
-        </span>
-      </PopoverTrigger>
+        render={renderField}
+      />
       <PopoverContent
+        anchor={field}
         align="start"
-        aria-label={calendarLabel ?? (isRange ? "Choose dates" : "Choose a date")}
+        aria-label={words.choose}
         // The one day that Tab would reach: the picked day, or today.
         initialFocus={() =>
           document.querySelector<HTMLElement>(
-            `[data-date-picker="${valueId}"] [role=grid] button[tabindex="0"]`,
+            `[data-date-picker="${uid}"] [role=grid] button[tabindex="0"]`,
           ) ?? true
         }
         className="w-auto"
       >
-        <div data-date-picker={valueId}>
+        <div data-date-picker={uid}>
           <Calendar
             // NVDA keeps the arrow keys for itself without this role.
             role="application"
@@ -161,8 +457,7 @@ function DatePicker(props: DatePickerProps) {
               resetOnSelect: isRange,
             } as CalendarProps)}
             disabled={disabled}
-            defaultMonth={from ?? calendarProps.defaultMonth}
-            components={{ Root: PickerCalendarRoot, ...calendarProps.components }}
+            defaultMonth={from ?? to ?? calendarProps.defaultMonth}
           />
         </div>
       </PopoverContent>
@@ -170,45 +465,100 @@ function DatePicker(props: DatePickerProps) {
   );
 }
 
-/** Names the calendar after the month on screen, in the words of its own caption. */
-function PickerCalendarRoot({ rootRef, ...props }: RootProps) {
-  const { months, formatters, dayPickerProps } = useDayPicker();
-  const { timeZone, numerals } = dayPickerProps;
-  const locale = { ...defaultLocale, ...dayPickerProps.locale };
-  const label = months
-    .map((month) => formatters.formatCaption(month.date, { locale, timeZone, numerals }))
-    .join(", ");
-  return <div data-slot="calendar" ref={rootRef} {...props} aria-label={label} />;
+/** Sorts out what goes to the text box. The rest is for the calendar. */
+function splitProps<Props extends object>(props: Props) {
+  const forBox = (name: string) => /^(aria|data)-/.test(name);
+  const pick = (wanted: boolean) =>
+    Object.fromEntries(Object.entries(props).filter(([name]) => forBox(name) === wanted));
+  return [pick(true), pick(false) as Props] as const;
 }
 
-function splitDataProps<Props extends object>(props: Props) {
-  const isData = ([name]: [string, unknown]) => name.startsWith("data-");
-  const entries = Object.entries(props);
-  return [
-    Object.fromEntries(entries.filter(isData)),
-    Object.fromEntries(entries.filter((entry) => !isData(entry))) as Props,
-  ] as const;
+const gregorian = { calendar: "gregory", numberingSystem: "latn" } as const;
+
+/** A date in numbers, in parts, in the order people in that language write it. */
+const numberParts = (language: string) =>
+  new Intl.DateTimeFormat(language, {
+    ...gregorian,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts();
+
+/** How to type a date in a language, such as MM/DD/YYYY, TT.MM.JJJJ or 年/月/日. */
+function dateHint(language: string) {
+  const names = new Intl.DisplayNames(language, { type: "dateTimeField", style: "narrow" });
+  return numberParts(language)
+    .map(({ type, value }) => {
+      if (type === "literal") return value;
+      const name = names.of(type)!;
+      const letter = name[0]!.toUpperCase();
+      // Scripts without capital letters use the whole word.
+      return letter === letter.toLowerCase() ? name : letter.repeat(value.length);
+    })
+    .join("");
 }
 
-function toRange(value: Date | DateRange | undefined): Partial<DateRange> {
-  return value instanceof Date ? { from: value } : (value ?? {});
-}
+/** Lower case, without accents, and with the digits 0 to 9 in every script. */
+const simplify = (text: string, language: string) =>
+  text
+    .toLocaleLowerCase(language)
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f\u064b-\u0655]/g, "")
+    .replace(/\p{Nd}/gu, (digit) => {
+      const code = digit.codePointAt(0)!;
+      let zero = code;
+      while (/\p{Nd}/u.test(String.fromCodePoint(zero - 1))) zero--;
+      return `${(code - zero) % 10}`;
+    });
 
-/** The same days, digits and year as the grid, whatever the locale usually uses. */
-function defaultFormat({
-  locale,
-  timeZone,
-  numerals = "latn",
-}: Pick<PropsBase, "locale" | "timeZone" | "numerals">) {
-  const format = new Intl.DateTimeFormat(locale?.code ?? "en-US", {
-    dateStyle: "medium",
-    calendar: "gregory",
-    numberingSystem: numerals,
-    timeZone,
+/**
+ * Reads a date the way people write it in a language, and gives it as `YYYY-MM-DD`. Gives nothing
+ * for text that is not a date or could mean two things.
+ */
+function readDate(text: string, language = "en-US") {
+  const split = (from: string, by: RegExp) => simplify(from, language).match(by) ?? [];
+  // Thai puts a dot inside its short months.
+  const word = /[\p{L}\p{M}]+(\.[\p{L}\p{M}]+)*/gu;
+  const numbers = split(text, /\d+/g);
+  const words = split(text.replace(/(\d)(st|nd|rd|th)\b/gi, "$1"), word);
+
+  // The months whose name has all of these words, or starts with them. "Sept" is only one.
+  const styles = [{ dateStyle: "medium" }, { dateStyle: "long" }, { month: "long" }] as const;
+  const formats = styles.map((style) => new Intl.DateTimeFormat(language, { ...gregorian, ...style }));
+  const months = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].filter((month) => {
+    const date = new Date(2026, month - 1, 2);
+    const known = split(formats.map((format) => format.format(date)).join(" "), word);
+    return words.every((typed) =>
+      known.some((name) => name === typed || (typed.length > 2 && name.startsWith(typed))),
+    );
   });
-  // Node and browsers put different spaces around the dash.
-  return (from: Date, to?: Date) =>
-    (to ? format.formatRange(from, to) : format.format(from)).replace(/\s+/g, " ");
+
+  let order = numberParts(language)
+    .map(({ type }) => type as string)
+    .filter((type) => type !== "literal");
+  // Four digits are always the year. A year in front means year, month, day everywhere.
+  if (numbers[0]?.length === 4) order = ["year", "month", "day"];
+  if (numbers.length === 2) {
+    order = numbers[1]!.length === 4 ? ["day", "year"] : order.filter((part) => part !== "month");
+    if (months.length === 1) {
+      order.push("month");
+      numbers.push(`${months[0]}`);
+    }
+  }
+  if (numbers.length !== 3 || order.length !== 3) return;
+
+  const [year, month, day] = ["year", "month", "day"].map((part) => numbers[order.indexOf(part)]!);
+  // Two digits mean the last 80 years or the next 20.
+  const first = new Date().getFullYear() - 80;
+  const fullYear = year!.length === 2 ? first + ((+year! - (first % 100) + 100) % 100) : year;
+  const iso = `${fullYear}-${month!.padStart(2, "0")}-${day!.padStart(2, "0")}`;
+  const date = new Date(`${iso}T00:00Z`);
+  // The 30th of February would become a day in March.
+  const isReal =
+    /^[1-9]\d{3}(-\d\d){2}$/.test(iso) &&
+    !Number.isNaN(+date) &&
+    date.toISOString().startsWith(iso);
+  return isReal && months.includes(+month!) ? iso : undefined;
 }
 
 function CalendarIcon() {
@@ -221,11 +571,10 @@ function CalendarIcon() {
       strokeWidth="1.5"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className="text-tb-ink-muted"
     >
       <path d="M2.5 4.5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1zM2.5 7h11M5.5 2v3M10.5 2v3" />
     </svg>
   );
 }
 
-export { DatePicker, type DatePickerProps };
+export { DatePicker, readDate, type DatePickerProps };
