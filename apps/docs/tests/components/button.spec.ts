@@ -47,6 +47,29 @@ test("every variant shows the focus ring and has readable text", async ({ page }
   }
 });
 
+for (const color of ["blue", "red"]) {
+  test(`${color} has readable text at every size, also under the pointer and pressed`, async ({ page }) => {
+    await page.goto("/preview/button/sizes");
+    const buttons = page.locator("main").getByRole("button").filter({ hasText: /\S/ });
+    await expect(buttons).toHaveCount(4);
+    for (const button of await buttons.all()) {
+      // Half a pixel moves the text to a lighter part of the gradient.
+      await button.evaluate((el, color) => {
+        el.classList.remove("tb-gel-silver");
+        if (color === "red") el.classList.add("tb-gel-red");
+        el.style.cssText = "position: relative; top: 0.5px";
+      }, color);
+      const name = (await button.textContent())!;
+      expect.soft(await textContrast(button), name).toBeGreaterThanOrEqual(4.5);
+      await button.hover();
+      expect.soft(await textContrast(button), `${name}, under the pointer`).toBeGreaterThanOrEqual(4.5);
+      await page.mouse.down();
+      expect.soft(await textContrast(button), `${name}, pressed`).toBeGreaterThanOrEqual(4.5);
+      await page.mouse.up();
+    }
+  });
+}
+
 test("reduced motion turns movement off", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/preview/button/basic");
