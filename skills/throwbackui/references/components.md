@@ -75,6 +75,22 @@ Use something else:
 - For a date, use Date Picker. People can type in it too.
 - For a message to a chat or an assistant, use Prompt Input.
 
+### Radio Group (`radio-group`)
+
+Picks exactly one option from a short list that is always visible.
+
+Use it when:
+
+- The person has to choose one of two to six options, and seeing them all helps.
+- The options need a line of explanation each. Use choice cards for that.
+
+Use something else:
+
+- To switch what a page shows, use Segmented Control or Tabs.
+- For more than about six options, use Select.
+- To pick several options, use Checkbox.
+- For a single yes or no, use Checkbox.
+
 ### Textarea (`textarea`)
 
 A text field for more than one line. It grows with what is written in it.
