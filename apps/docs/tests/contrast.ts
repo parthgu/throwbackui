@@ -193,10 +193,7 @@ export async function lowTextContrast(page: Page) {
   );
 }
 
-/**
- * The left border, as drawn, against what is just inside and just outside it. A filled shape that
- * stands out from the page by itself doesn't need the border, so the higher of the two counts.
- */
+/** How much a shape stands out from what is around it: its left border or its fill, whichever is clearer. */
 export async function edgeContrast(target: Locator) {
   await target.scrollIntoViewIfNeeded();
   const box = await target.boundingBox();
@@ -255,11 +252,8 @@ function measure(target: Locator, shot: Buffer, options: Kind) {
                 contrast(front.map((v, i) => v * alpha + back[i]! * (1 - alpha)) as Color, back),
               ),
             )
-          : // The edge is the pixel that stands out most from both sides.
-            Math.max(
-              contrast(pixels[0]!, pixels.at(-1)!),
-              ...pixels.map((edge) => Math.min(contrast(edge, pixels[0]!), contrast(edge, pixels.at(-1)!))),
-            );
+          : // The first pixel is outside the shape.
+            Math.max(...pixels.map((color) => contrast(color, pixels[0]!)));
       return Math.round(ratio * 100) / 100;
     },
     { png: shot.toString("base64"), options },
