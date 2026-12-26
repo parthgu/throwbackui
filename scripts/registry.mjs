@@ -122,7 +122,7 @@ const listed = read(readme)
   .replace(/(<!-- components: (.+?) -->)[^]*?( *<!-- \/components -->)/g, (_, open, names, close) => {
     const links = components
       .filter(({ group }) => names.split(", ").includes(group))
-      .map(({ name, title }) => `      <a href="https://throwbackui.com/docs/components/${name}">${title}</a>`);
+      .map(({ name, title }) => `      <a href="https://throwbackui.com/docs/components/${name}">${title.replaceAll(" ", "&nbsp;")}</a>`);
     return `${open}\n${links.join(" ·\n")}\n${close}`;
   })
   .replace(/(<!-- count -->)\d+/, `$1${components.length}`);

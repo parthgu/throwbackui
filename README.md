@@ -1,6 +1,6 @@
 <div align="center">
 
-<h1><img src="apps/docs/src/app/icon.svg" alt="" width="30" height="30">&nbsp; Throwback UI</h1>
+<h1><img src="apps/docs/src/app/icon.svg" alt="" width="30" height="30" align="center">&nbsp; Throwback UI</h1>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/hero-dark.webp">
@@ -41,29 +41,29 @@ Select a name to see live examples and props.
         <source media="(prefers-color-scheme: dark)" srcset="docs/images/buttons-dark.webp">
         <img src="docs/images/buttons-light.webp" alt="Size options, a slider, a switch and two buttons" width="100%">
       </picture>
-      <h3>Buttons and controls</h3>
+      <p><b>Buttons and controls</b><br>
       <!-- components: Buttons, Controls -->
       <a href="https://throwbackui.com/docs/components/button">Button</a> ·
-      <a href="https://throwbackui.com/docs/components/button-group">Button Group</a> ·
-      <a href="https://throwbackui.com/docs/components/toggle-group">Toggle Group</a> ·
-      <a href="https://throwbackui.com/docs/components/segmented-control">Segmented Control</a> ·
+      <a href="https://throwbackui.com/docs/components/button-group">Button&nbsp;Group</a> ·
+      <a href="https://throwbackui.com/docs/components/toggle-group">Toggle&nbsp;Group</a> ·
+      <a href="https://throwbackui.com/docs/components/segmented-control">Segmented&nbsp;Control</a> ·
       <a href="https://throwbackui.com/docs/components/slider">Slider</a> ·
       <a href="https://throwbackui.com/docs/components/switch">Switch</a>
-      <!-- /components -->
+      <!-- /components --></p>
     </td>
     <td width="50%" valign="top">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="docs/images/forms-dark.webp">
         <img src="docs/images/forms-light.webp" alt="An email field, two radio buttons and a checkbox" width="100%">
       </picture>
-      <h3>Forms</h3>
+      <p><b>Forms</b><br>
       <!-- components: Forms -->
       <a href="https://throwbackui.com/docs/components/checkbox">Checkbox</a> ·
       <a href="https://throwbackui.com/docs/components/field">Field</a> ·
       <a href="https://throwbackui.com/docs/components/input">Input</a> ·
-      <a href="https://throwbackui.com/docs/components/radio-group">Radio Group</a> ·
+      <a href="https://throwbackui.com/docs/components/radio-group">Radio&nbsp;Group</a> ·
       <a href="https://throwbackui.com/docs/components/textarea">Textarea</a>
-      <!-- /components -->
+      <!-- /components --></p>
     </td>
   </tr>
   <tr>
@@ -72,26 +72,26 @@ Select a name to see live examples and props.
         <source media="(prefers-color-scheme: dark)" srcset="docs/images/pickers-dark.webp">
         <img src="docs/images/pickers-light.webp" alt="A select above a calendar" width="100%">
       </picture>
-      <h3>Pickers</h3>
+      <p><b>Pickers</b><br>
       <!-- components: Pickers -->
       <a href="https://throwbackui.com/docs/components/calendar">Calendar</a> ·
-      <a href="https://throwbackui.com/docs/components/date-picker">Date Picker</a> ·
+      <a href="https://throwbackui.com/docs/components/date-picker">Date&nbsp;Picker</a> ·
       <a href="https://throwbackui.com/docs/components/select">Select</a>
-      <!-- /components -->
+      <!-- /components --></p>
     </td>
     <td width="50%" valign="top">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="docs/images/menus-dark.webp">
         <img src="docs/images/menus-light.webp" alt="A dialog with two buttons, and a menu button" width="100%">
       </picture>
-      <h3>Menus and overlays</h3>
+      <p><b>Menus and overlays</b><br>
       <!-- components: Overlays, Menus -->
       <a href="https://throwbackui.com/docs/components/dialog">Dialog</a> ·
       <a href="https://throwbackui.com/docs/components/popover">Popover</a> ·
       <a href="https://throwbackui.com/docs/components/toast">Toast</a> ·
       <a href="https://throwbackui.com/docs/components/tooltip">Tooltip</a> ·
-      <a href="https://throwbackui.com/docs/components/dropdown-menu">Dropdown Menu</a>
-      <!-- /components -->
+      <a href="https://throwbackui.com/docs/components/dropdown-menu">Dropdown&nbsp;Menu</a>
+      <!-- /components --></p>
     </td>
   </tr>
   <tr>
@@ -100,19 +100,19 @@ Select a name to see live examples and props.
         <source media="(prefers-color-scheme: dark)" srcset="docs/images/navigation-dark.webp">
         <img src="docs/images/navigation-light.webp" alt="Two tabs above an accordion" width="100%">
       </picture>
-      <h3>Navigation</h3>
+      <p><b>Navigation</b><br>
       <!-- components: Navigation -->
       <a href="https://throwbackui.com/docs/components/accordion">Accordion</a> ·
-      <a href="https://throwbackui.com/docs/components/mobile-menu">Mobile Menu</a> ·
+      <a href="https://throwbackui.com/docs/components/mobile-menu">Mobile&nbsp;Menu</a> ·
       <a href="https://throwbackui.com/docs/components/tabs">Tabs</a>
-      <!-- /components -->
+      <!-- /components --></p>
     </td>
     <td width="50%" valign="top">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="docs/images/layout-dark.webp">
         <img src="docs/images/layout-light.webp" alt="A card with a list of files, above two tiles" width="100%">
       </picture>
-      <h3>Layout, status and chat</h3>
+      <p><b>Layout, status and chat</b><br>
       <!-- components: Layout, Feedback, Data display, AI -->
       <a href="https://throwbackui.com/docs/components/card">Card</a> ·
       <a href="https://throwbackui.com/docs/components/tile">Tile</a> ·
@@ -120,8 +120,8 @@ Select a name to see live examples and props.
       <a href="https://throwbackui.com/docs/components/avatar">Avatar</a> ·
       <a href="https://throwbackui.com/docs/components/badge">Badge</a> ·
       <a href="https://throwbackui.com/docs/components/bubble">Bubble</a> ·
-      <a href="https://throwbackui.com/docs/components/prompt-input">Prompt Input</a>
-      <!-- /components -->
+      <a href="https://throwbackui.com/docs/components/prompt-input">Prompt&nbsp;Input</a>
+      <!-- /components --></p>
     </td>
   </tr>
 </table>
