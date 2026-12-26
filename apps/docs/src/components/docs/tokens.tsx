@@ -42,6 +42,13 @@ function Picture({ name, value }: { name: string; value: string }) {
       />
     );
   }
+  if (name.includes("tracking")) {
+    return (
+      <span aria-hidden="true" className="w-9 shrink-0 text-center font-sans text-lg" style={{ letterSpacing: `var(${name})` }}>
+        Aa
+      </span>
+    );
+  }
   // Some colors are see-through, so half of each sits on a darker background.
   return (
     <span aria-hidden="true" className="relative size-9 shrink-0 overflow-hidden rounded-xl border border-tb-edge">

@@ -45,7 +45,8 @@ Read [references/components.md](references/components.md). It says when to use e
 The page has the parts, the props and working examples. Use the first of these that you have:
 
 1. `node_modules/@throwbackui/react/dist/docs/components/<name>.md`, which matches the installed version
-2. `https://throwbackui.com/docs/components/<name>.md`
+2. The `get_component` tool of the Throwback UI MCP server, if it is connected
+3. `https://throwbackui.com/docs/components/<name>.md`
 
 Don't guess a prop from memory. If a component is missing from the list, build it from plain elements and the tokens, and say so.
 

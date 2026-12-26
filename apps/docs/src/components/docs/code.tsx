@@ -1,6 +1,7 @@
 import { createHighlighter, type ThemeRegistrationRaw } from "shiki";
 import { CodeFold } from "./code-fold";
 import { CopyButton } from "./copy-button";
+import { npmImport, shadcnPath } from "./import-path";
 
 const color = (name: string) => `var(--code-${name})`;
 
@@ -21,9 +22,6 @@ const theme: ThemeRegistrationRaw = {
 
 const highlighter = createHighlighter({ themes: [theme], langs: ["tsx", "css", "bash", "json"] });
 
-const npm = "@throwbackui/react/";
-const shadcn = "@/components/ui/";
-
 export async function highlight(code: string, lang: string) {
   const shiki = await highlighter;
   const html = shiki.codeToHtml(code, {
@@ -32,8 +30,8 @@ export async function highlight(code: string, lang: string) {
   });
   // Both import paths are in the page. The install choice decides which one shows, in globals.css.
   return html.replace(
-    /@throwbackui\/react\/(?!styles)/g,
-    `<span data-install-only="npm">${npm}</span><span data-install-only="shadcn">${shadcn}</span>`,
+    npmImport,
+    `<span data-install-only="npm">$&</span><span data-install-only="shadcn">${shadcnPath}</span>`,
   );
 }
 

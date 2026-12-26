@@ -18,7 +18,7 @@
   /* Error text and borders */
   --tb-danger: #b42318;
 
-  /* Flat red behind that text, as --tb-soft is for blue */
+  /* Flat red: the background of that text, as --tb-soft is for blue */
   --tb-danger-soft: #ffe9e6;
   --tb-danger-soft-hover: #ffdbd6;
 
