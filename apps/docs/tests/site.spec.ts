@@ -176,7 +176,9 @@ test("the booking form asks for dates, and then goes through", async ({ page }) 
   await expect(from).toBeFocused();
   await from.fill("1/12/2027");
   await to.fill("1/15/2027");
-  await form.getByRole("button", { name: "Find stays" }).click();
+  await expect(form.getByText("Select your dates.")).toBeHidden();
+  // Held as long as a person holds it. If the form moves meanwhile, the click misses the button.
+  await form.getByRole("button", { name: "Find stays" }).click({ delay: 100 });
   await expect(page.getByText("There are no real listings to search.")).toBeVisible();
 });
 
