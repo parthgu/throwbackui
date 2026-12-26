@@ -23,6 +23,24 @@ Use something else:
 - To switch a setting on or off, use Switch.
 - To pick one of a few options, use Segmented Control.
 
+### Button Group (`button-group`)
+
+Joins buttons, inputs and selects that belong together into one shape.
+
+Use it when:
+
+- Two to four buttons act on the same thing, such as Reply, Forward and Archive for one message.
+- A button has a second button for more choices next to it, such as Publish and an arrow.
+- A button acts on the field next to it, such as an email field and Subscribe.
+- A field needs a fixed text in front of it or after it, such as https:// or kg. Use ButtonGroupText.
+
+Use something else:
+
+- For items that stay switched on, such as bold and italic, use Toggle Group.
+- To pick exactly one option, use Segmented Control.
+- For actions that have nothing to do with each other, such as Cancel and Save, use separate buttons with a gap.
+- For more than four actions, use Dropdown Menu. The group stays on one line, so a long one doesn't fit on a phone.
+
 ## Forms
 
 ### Checkbox (`checkbox`)
