@@ -12,7 +12,7 @@ export default {
   avoid: [
     "For a search or a single line in a form, use Input.",
     "For long text in a form, where Enter should make a new line, use Textarea.",
-    "For the messages themselves, use Bubble.",
+    "For the messages themselves, use Bubble inside a Message Scroller.",
   ],
   examples: [
     { name: "basic", title: "Basic", description: "The box clears after sending and keeps focus." },
@@ -50,5 +50,5 @@ export default {
   props: {
     PromptInputTextarea: [["placeholder", "A hint shown while the textarea is empty. It doesn't replace the `aria-label`."], ["name", "The name of the text when the form is submitted natively."]],
   },
-  related: ["bubble", "button", "input"],
+  related: ["message-scroller", "bubble", "button", "input"],
 } satisfies ComponentMeta;

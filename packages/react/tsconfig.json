@@ -14,6 +14,7 @@
     "paths": {
       "@/registry/throwbackui/hooks/*": ["./src/hooks/*"],
       "@/registry/throwbackui/ui/accordion": ["./src/components/accordion/accordion.tsx"],
+      "@/registry/throwbackui/ui/agent-cursor": ["./src/components/agent-cursor/agent-cursor.tsx"],
       "@/registry/throwbackui/ui/alert": ["./src/components/alert/alert.tsx"],
       "@/registry/throwbackui/ui/alert-dialog": ["./src/components/alert-dialog/alert-dialog.tsx"],
       "@/registry/throwbackui/ui/avatar": ["./src/components/avatar/avatar.tsx"],
@@ -27,6 +28,7 @@
       "@/registry/throwbackui/ui/checkbox": ["./src/components/checkbox/checkbox.tsx"],
       "@/registry/throwbackui/ui/combobox": ["./src/components/combobox/combobox.tsx"],
       "@/registry/throwbackui/ui/command": ["./src/components/command/command.tsx"],
+      "@/registry/throwbackui/ui/confirmation": ["./src/components/confirmation/confirmation.tsx"],
       "@/registry/throwbackui/ui/context-menu": ["./src/components/context-menu/context-menu.tsx"],
       "@/registry/throwbackui/ui/date-picker": ["./src/components/date-picker/date-picker.tsx"],
       "@/registry/throwbackui/ui/dialog": ["./src/components/dialog/dialog.tsx"],
@@ -39,6 +41,7 @@
       "@/registry/throwbackui/ui/input-otp": ["./src/components/input-otp/input-otp.tsx"],
       "@/registry/throwbackui/ui/kbd": ["./src/components/kbd/kbd.tsx"],
       "@/registry/throwbackui/ui/menubar": ["./src/components/menubar/menubar.tsx"],
+      "@/registry/throwbackui/ui/message-scroller": ["./src/components/message-scroller/message-scroller.tsx"],
       "@/registry/throwbackui/ui/mobile-menu": ["./src/components/mobile-menu/mobile-menu.tsx"],
       "@/registry/throwbackui/ui/number-field": ["./src/components/number-field/number-field.tsx"],
       "@/registry/throwbackui/ui/pagination": ["./src/components/pagination/pagination.tsx"],
@@ -46,6 +49,7 @@
       "@/registry/throwbackui/ui/progress": ["./src/components/progress/progress.tsx"],
       "@/registry/throwbackui/ui/prompt-input": ["./src/components/prompt-input/prompt-input.tsx"],
       "@/registry/throwbackui/ui/radio-group": ["./src/components/radio-group/radio-group.tsx"],
+      "@/registry/throwbackui/ui/reasoning": ["./src/components/reasoning/reasoning.tsx"],
       "@/registry/throwbackui/ui/scroll-area": ["./src/components/scroll-area/scroll-area.tsx"],
       "@/registry/throwbackui/ui/segmented-control": ["./src/components/segmented-control/segmented-control.tsx"],
       "@/registry/throwbackui/ui/select": ["./src/components/select/select.tsx"],
@@ -62,8 +66,10 @@
       "@/registry/throwbackui/ui/toast": ["./src/components/toast/toast.tsx"],
       "@/registry/throwbackui/ui/toggle": ["./src/components/toggle/toggle.tsx"],
       "@/registry/throwbackui/ui/toggle-group": ["./src/components/toggle-group/toggle-group.tsx"],
+      "@/registry/throwbackui/ui/tool": ["./src/components/tool/tool.tsx"],
       "@/registry/throwbackui/ui/toolbar": ["./src/components/toolbar/toolbar.tsx"],
       "@/registry/throwbackui/ui/tooltip": ["./src/components/tooltip/tooltip.tsx"],
+      "@/registry/throwbackui/ui/voice-wave": ["./src/components/voice-wave/voice-wave.tsx"],
       "@/registry/throwbackui/ui/window": ["./src/components/window/window.tsx"]
     }
   },

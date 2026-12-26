@@ -224,7 +224,7 @@ We [test this](evals/README.md) with 12 prompts, such as "build the account sett
 
 ## Status
 
-Throwback UI is an early preview, and the API may change before version 1.0. Next are the other components, for a total of 58. The [plan](docs/PRD.md) has the details, and [Releases](https://throwbackui.com/docs/releases) lists what changed.
+Throwback UI is an early preview, and the API may change before version 1.0. The [plan](docs/PRD.md) has the details, and [Releases](https://throwbackui.com/docs/releases) lists what changed.
 
 ## Development
 

@@ -12,6 +12,7 @@ export default {
   ],
   avoid: [
     "For the text box, use Prompt Input.",
+    "For the scrolling list around the messages, use Message Scroller.",
     "For a short notification, such as \"Saved\", use Toast.",
     "For a note about a control, use Tooltip.",
     "For content that isn't a message, use Card.",
@@ -57,5 +58,5 @@ export default {
       "Reactions follow the reading direction, so they switch sides on a right to left page.",
     ],
   },
-  related: ["prompt-input", "avatar", "spinner", "card"],
+  related: ["message-scroller", "prompt-input", "avatar", "spinner", "card"],
 } satisfies ComponentMeta;
