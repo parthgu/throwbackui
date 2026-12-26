@@ -192,6 +192,23 @@ Use something else:
 - For a choice between a few set periods, such as the last 7 or 30 days, use Segmented Control or Select.
 - For a time, use Input with `type="time"`. Date Picker only knows whole days.
 
+### Select (`select`)
+
+Picks one option from a list that opens from a field. The button looks like an Input.
+
+Use it when:
+
+- The person picks one of about five or more options, and the list is known in advance: a role, a country or a time zone.
+- It sits in a form next to Inputs. It has the same height, corners and edge, so they line up.
+- Use the small size in toolbars and above tables.
+
+Use something else:
+
+- For two to four short options, use Segmented Control, so all of them can be seen at once.
+- When each option needs a sentence of explanation, use Radio Group.
+- To run an action from a list, such as rename or delete, use Dropdown Menu.
+- To pick a date, use Date Picker.
+
 ## Overlays
 
 ### Popover (`popover`)
