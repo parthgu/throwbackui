@@ -64,7 +64,7 @@ Controls are glossy. Everything else is flat.
 
 - **One blue button per view.** `<Button>` is the main action. Every other button is `variant="secondary"` or `"outline"`, and `"ghost"` in dense layouts. `"destructive"` is only for deleting.
 - **Cards, tables, text and the page stay flat.** Don't put gloss or glass on a large surface.
-- **Two colors.** Blue for the main action and active controls, red for destructive actions and errors. No green for success and no yellow for warnings: use an icon and words.
+- **Two colors.** Blue for the main action and active controls, red for destructive actions and errors. No green for success and no yellow for warnings: use an icon and words. For a few categories, such as the parts of a usage bar, use `bg-tb-link`, `bg-(--tb-gel-low)`, `bg-tb-ink` and `bg-tb-edge-strong`, in that order, and label each one.
 - **Colors, corners and shadows come from the tokens.** Use `bg-tb-canvas` for the page, `bg-tb-surface` for cards, `border-tb-line` for hairlines, `text-tb-ink` and `text-tb-ink-muted` for text, `rounded-(--tb-radius-tile)` for cards and tiles, `rounded-(--tb-radius-field)` for fields. Don't write a hex value, a Tailwind palette color such as `bg-blue-500`, or a shadow of your own.
 - **Text on the page** is `text-tb-ink`, with `tracking-(--tb-tracking)`. Two weights: regular and medium.
 - **Light and dark.** Both themes come from the tokens. The dark one is on inside any element with the class `dark`, usually `<html>`. Don't add `dark:` classes for colors that have a token.

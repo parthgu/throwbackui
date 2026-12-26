@@ -46,3 +46,13 @@ test("lets className override the space inside", () => {
   expect(className).toContain("[--card-spacing:--spacing(8)]");
   expect(className).not.toContain(" [--card-spacing:--spacing(6)]");
 });
+
+test("lets className set the padding, also when a picture comes first", () => {
+  render(<Card className="p-5">Text</Card>);
+  const { className } = screen.getByText("Text");
+  expect(className).toContain("p-5");
+  // A picture only changes the variables, which nothing reads anymore.
+  expect(className).not.toContain("pt-(--card-top)");
+  expect(className).not.toContain("pb-(--card-bottom)");
+  expect(className).not.toContain(":pt-0");
+});

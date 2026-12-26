@@ -6,6 +6,7 @@
   "scripts": {
     "build": "pnpm --filter @throwbackui/react build && pnpm docs:generate && pnpm registry:build && pnpm --filter @throwbackui/docs build",
     "dev": "pnpm --filter @throwbackui/react build && pnpm docs:generate && pnpm --filter @throwbackui/docs dev",
+    "evals": "node evals/run.mjs",
     "docs:generate": "node scripts/docs.mjs",
     "lint": "oxlint",
     "parity": "node scripts/parity/check.mjs",
