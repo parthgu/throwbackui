@@ -62,6 +62,10 @@ The rule: buttons are glossy, tiles are glass, small things that show a state ar
 | Sidebar | Flat. The open page is a pale blue satin row |
 | Segmented control | An opaque gray track with a raised white thumb |
 | Chat bubble | Blue gel for the sender, glass for the reply. Tone is a prop, and one tighter corner shows who is speaking |
+| Tool and reasoning | A thin glass bar with a small gel light for the state: blue while it runs, silver when it is done, red when it failed. What opens below it is flat |
+| Confirmation | Flat, with the buttons on a strip of glass. After the answer it is a small glass bar |
+| Voice wave | Blue gel bars while someone speaks, gray dots otherwise. The flat variant is for lists |
+| Agent cursor | A blue gel pointer with a name. Silver is for a second agent |
 | Mobile menu | A full screen grid filled with Tiles of mixed sizes |
 | Calendar | Flat days in a plain grid. Blue gel only on the picked day or the two ends of a range, with a pale blue band between them |
 | Content cards | Never glossy |
@@ -132,7 +136,7 @@ The first release has 29 components, enough for a landing page and a simple app.
 | Data display | Badge, Avatar | Table, Kbd |
 | AI | Bubble, Prompt Input | Message Scroller, Voice Wave, Tool, Reasoning, Confirmation, Agent Cursor |
 
-Where shadcn has the same component, keep its name, parts and props, so installing ours is a drop-in swap. Input OTP has the same parts and main props, but runs on Base UI's OTP Field instead of the `input-otp` package. Each slot is a real input, and `pattern` checks one character at a time. Command has shadcn's parts, but runs on Base UI's Autocomplete instead of `cmdk`. It keeps the order of the items instead of ranking them. Sidebar has all of shadcn's parts. On a phone it is our Drawer, so it can be swiped away, and it closes when a link in it is pressed. The links of Pagination are real links, and one without an address is disabled. Number Field and Toolbar are not in shadcn, so they follow the parts of Base UI. Six are new and carry the look: Tile, Mobile Menu, Segmented Control, Window, Voice Wave and Agent Cursor.
+Where shadcn has the same component, keep its name, parts and props, so installing ours is a drop-in swap. Input OTP has the same parts and main props, but runs on Base UI's OTP Field instead of the `input-otp` package. Each slot is a real input, and `pattern` checks one character at a time. Command has shadcn's parts, but runs on Base UI's Autocomplete instead of `cmdk`. It keeps the order of the items instead of ranking them. Sidebar has all of shadcn's parts. On a phone it is our Drawer, so it can be swiped away, and it closes when a link in it is pressed. The links of Pagination are real links, and one without an address is disabled. Number Field and Toolbar are not in shadcn, so they follow the parts of Base UI. Message Scroller has shadcn's parts, props and hooks, without the `@shadcn/react` package. shadcn builds tool calls, reasoning and approvals from other components, so ours have the part names that AI Elements made common, with plain props. Six are new and carry the look: Tile, Mobile Menu, Segmented Control, Window, Voice Wave and Agent Cursor.
 
 Mobile Menu is a Base UI [Dialog](https://base-ui.com/react/components/dialog) filled with Tiles, so keeping focus inside and locking page scroll come built in. Tiles have three sizes: a pill, a standard tile and a double-height one for media. The close button sits inside the panel, so someone using a screen reader on a phone can get out.
 
@@ -246,7 +250,7 @@ A component counts as done when it has code, tests, a docs page with at least th
 - **High contrast mode:** gradients and shadows disappear there, so a real border has to carry every shape.
 - **Focus:** a visible ring on every control, clearly different from the glossy highlight.
 - **Tests:** keyboard behavior, automated accessibility checks, and screenshots in every theme that has shipped.
-- **Size:** no more than 3 KB gzipped per component on top of Base UI or React DayPicker (proposed budget). Date Picker gets 6 KB, because it reads typed dates in every language, and Sidebar gets 5 KB, because it has 24 parts. Apps without a calendar never ship React DayPicker.
+- **Size:** no more than 3 KB gzipped per component on top of Base UI or React DayPicker (proposed budget). Date Picker gets 6 KB, because it reads typed dates in every language, Sidebar gets 5 KB, because it has 24 parts, and Message Scroller gets 4.7 KB, because all of its scroll behavior is in it. Apps without a calendar never ship React DayPicker.
 - **Works with:** React 19, Tailwind CSS 4, Next.js and Vite, and current Chrome, Edge, Firefox and Safari.
 - **Server components:** only the interactive parts are marked `"use client"`.
 

@@ -870,6 +870,22 @@ When to use something else:
 
 ## AI
 
+### Agent Cursor (`agent-cursor`)
+
+A pointer with a name that shows where an AI agent is working on the page.
+
+Use it when:
+
+- To show which field, row or button an agent is using while it works in your app.
+- In a shared document or on a canvas, for one or more agents.
+- In a demo or a product tour, to show a click with `pressed`.
+
+When to use something else:
+
+- For an explanation next to a control, use Tooltip or Popover.
+- For what an agent did, use Tool. The pointer leaves no record.
+- Don't use it as the only sign that something changed. Say it in text too.
+
 ### Bubble (`bubble`)
 
 A chat message bubble, with variants for sent and received messages.
@@ -884,9 +900,43 @@ Use it when:
 When to use something else:
 
 - For the text box, use Prompt Input.
+- For the scrolling list around the messages, use Message Scroller.
 - For a short notification, such as "Saved", use Toast.
 - For a note about a control, use Tooltip.
 - For content that isn't a message, use Card.
+
+### Confirmation (`confirmation`)
+
+Asks the user in a chat before an AI agent does something, and shows the answer afterwards.
+
+Use it when:
+
+- Before a tool call that sends a message, buys something or removes data.
+- When the agent needs access to private data, such as a calendar.
+- Name the action on the button, such as "Send invoice", and say in the description what happens next.
+
+When to use something else:
+
+- Before something the user started, such as pressing Delete, use Alert Dialog.
+- For a message that needs no answer, use Alert.
+- For harmless calls, such as a search, show a Tool without asking.
+
+### Message Scroller (`message-scroller`)
+
+A scrolling list for a conversation. It follows a response while it streams and keeps the user's place.
+
+Use it when:
+
+- For the messages of an AI assistant. Set `scrollAnchor` on the user's messages and `autoScroll` on the provider.
+- For a conversation between people, where older messages load at the top.
+- To open a saved conversation at the last question. Use `defaultScrollPosition="last-anchor"`.
+- To jump to a message from a search result or a list of topics, with `useMessageScroller`.
+
+When to use something else:
+
+- For content that doesn't grow, such as a list in a panel, use Scroll Area.
+- For the messages themselves, use Bubble inside a MessageScrollerItem.
+- For thousands of messages, add a library that only renders the visible rows.
 
 ### Prompt Input (`prompt-input`)
 
@@ -902,4 +952,54 @@ When to use something else:
 
 - For a search or a single line in a form, use Input.
 - For long text in a form, where Enter should make a new line, use Textarea.
-- For the messages themselves, use Bubble.
+- For the messages themselves, use Bubble inside a Message Scroller.
+
+### Reasoning (`reasoning`)
+
+The thoughts of an AI model, open while it thinks and closed when it is done.
+
+Use it when:
+
+- Above a response, for the reasoning that some models send before their answer.
+- Set `isStreaming` while the model thinks. It opens, shows the time it took at the end, and closes.
+- For the steps of an agent, with a Tool for each call inside it.
+
+When to use something else:
+
+- For a single tool call, use Tool.
+- For the response itself, use Bubble.
+- If you have no text to show, use a Spinner with "Thinking…" next to it.
+- For other content that opens and closes, use Accordion.
+
+### Tool (`tool`)
+
+One tool call of an AI agent, with its state, and its input and output when opened.
+
+Use it when:
+
+- To show what an AI agent does between its messages, such as searching, reading a file or calling an API.
+- Pass the `state` of the call as it changes. The user sees whether it is running, done or failed.
+- Use the flat variant when an agent makes many calls in a row.
+
+When to use something else:
+
+- For the thoughts of the model, use Reasoning.
+- To ask before a tool runs, use Confirmation.
+- For other content that opens and closes, such as questions and answers, use Accordion.
+- For the progress of an upload or an import, use Progress.
+
+### Voice Wave (`voice-wave`)
+
+Bars that move with a voice, for speech input, voice assistants and calls.
+
+Use it when:
+
+- To show that the app is listening, with the `stream` of the microphone.
+- To show that a voice assistant is speaking. Pass its audio as a `stream`, or leave it out for a wave that moves by itself.
+- To show who is speaking in a call, with the flat variant next to each name.
+
+When to use something else:
+
+- For loading or thinking, use Spinner or Reasoning.
+- For the progress of a recording or a file, use Progress or Slider.
+- Don't use it as the only sign that the microphone is on. Say it in text too.

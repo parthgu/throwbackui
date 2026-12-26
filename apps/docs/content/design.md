@@ -279,7 +279,7 @@ When one rounded element sits inside another, subtract the gap from the outer co
 
 Transitions are short, and things only move a little. Color changes take 120 ms. Popups fade in and grow from 98% in 150 ms. The thumb of a switch or a segmented control slides in up to 200 ms.
 
-Only things that show waiting move on their own: a spinner, a placeholder that pulses and a progress bar without a value. Nothing moves for decoration. Turn off all transitions when the user prefers reduced motion.
+Only things that show waiting or sound move on their own: a spinner, a placeholder that pulses, a progress bar without a value and the bars of a voice. The pointer of an agent takes 500 ms to a new place. Nothing moves for decoration. Turn off all transitions when the user prefers reduced motion.
 
 ## Components
 
@@ -298,6 +298,10 @@ The `components` in the tokens use the light colors. For the dark theme, use the
 - **Keys:** a small box in `surface` with a border that is thicker at the bottom.
 - **Toolbars and menubars:** one row of small flat buttons on glass, or on `surface` in a dense screen. A button that stays on is flat in `soft`.
 - **Windows:** a frame for a screenshot, an editor or a demo. The title bar is glass and the content is flat, in `surface`.
+- **Tool calls and reasoning:** a thin glass bar with a round light of 20 px and an icon in it. The light is blue gel while something runs or waits for the user, silver when it is done and red when it failed. The state is always written out too.
+- **Questions from an agent:** flat, in `surface`, with the buttons on a strip of glass at the bottom.
+- **Voice:** a row of blue gel bars while someone speaks. The bars are dots in `edge-strong` otherwise.
+- **Pointer of an agent:** blue gel, with its name in a small label.
 - **Menus, dialogs and drawers:** flat, in `surface` with a border in `edge` and the high shadow. The highlighted row of a menu is satin, in `track`.
 - **Focus:** a 2 px outline in `ring`, 3 px outside the element.
 - **Touch targets:** at least 24 by 24 px, and 40 px for the main controls.

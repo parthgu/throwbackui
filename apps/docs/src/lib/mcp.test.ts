@@ -37,6 +37,12 @@ describe("searchDocs", () => {
     ["notice about a failed payment", "alert"],
     ["keyboard shortcut", "kbd"],
     ["rows and columns of data", "table"],
+    ["scroll a chat while it streams", "message-scroller"],
+    ["microphone listening", "voice-wave"],
+    ["tool call of an agent", "tool"],
+    ["thinking of the model", "reasoning"],
+    ["approve before an agent sends something", "confirmation"],
+    ["pointer of an ai agent", "agent-cursor"],
   ])("finds %s", (query, name) => {
     expect(firstHit(query)).toBe(name);
   });

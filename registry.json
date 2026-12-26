@@ -318,6 +318,14 @@
           "to": {
             "translate": "250%"
           }
+        },
+        "@keyframes tb-wave": {
+          "0%,\n  100%": {
+            "height": "22%"
+          },
+          "50%": {
+            "height": "calc(var(--tb-peak, 1) * 100%)"
+          }
         }
       }
     },
@@ -1363,6 +1371,24 @@
       ]
     },
     {
+      "name": "agent-cursor",
+      "type": "registry:ui",
+      "title": "Agent Cursor",
+      "description": "A pointer with a name that shows where an AI agent is working on the page.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "parthgu/throwbackui/theme"
+      ],
+      "files": [
+        {
+          "path": "packages/react/src/components/agent-cursor/agent-cursor.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "bubble",
       "type": "registry:ui",
       "title": "Bubble",
@@ -1383,6 +1409,46 @@
       ]
     },
     {
+      "name": "confirmation",
+      "type": "registry:ui",
+      "title": "Confirmation",
+      "description": "Asks the user in a chat before an AI agent does something, and shows the answer afterwards.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "parthgu/throwbackui/theme",
+        "parthgu/throwbackui/button"
+      ],
+      "files": [
+        {
+          "path": "packages/react/src/components/confirmation/confirmation.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "message-scroller",
+      "type": "registry:ui",
+      "title": "Message Scroller",
+      "description": "A scrolling list for a conversation. It follows a response while it streams and keeps the user's place.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "parthgu/throwbackui/theme",
+        "parthgu/throwbackui/button",
+        "parthgu/throwbackui/scroll-area"
+      ],
+      "files": [
+        {
+          "path": "packages/react/src/components/message-scroller/message-scroller.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "prompt-input",
       "type": "registry:ui",
       "title": "Prompt Input",
@@ -1398,6 +1464,65 @@
       "files": [
         {
           "path": "packages/react/src/components/prompt-input/prompt-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "reasoning",
+      "type": "registry:ui",
+      "title": "Reasoning",
+      "description": "The thoughts of an AI model, open while it thinks and closed when it is done.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "parthgu/throwbackui/theme",
+        "parthgu/throwbackui/spinner"
+      ],
+      "files": [
+        {
+          "path": "packages/react/src/components/reasoning/reasoning.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tool",
+      "type": "registry:ui",
+      "title": "Tool",
+      "description": "One tool call of an AI agent, with its state, and its input and output when opened.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "parthgu/throwbackui/theme",
+        "parthgu/throwbackui/scroll-area",
+        "parthgu/throwbackui/spinner"
+      ],
+      "files": [
+        {
+          "path": "packages/react/src/components/tool/tool.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "voice-wave",
+      "type": "registry:ui",
+      "title": "Voice Wave",
+      "description": "Bars that move with a voice, for speech input, voice assistants and calls.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "parthgu/throwbackui/theme"
+      ],
+      "files": [
+        {
+          "path": "packages/react/src/components/voice-wave/voice-wave.tsx",
           "type": "registry:ui"
         }
       ]

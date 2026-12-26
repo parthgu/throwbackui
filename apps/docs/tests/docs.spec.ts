@@ -19,6 +19,8 @@ test.beforeEach(({ page }) => {
   errors.length = 0;
   page.on("pageerror", (error) => errors.push(String(error)));
   page.on("console", (message) => {
+    // Firefox says this about every script that moves something while a page scrolls, such as a scroll bar.
+    if (message.text().includes("scroll-linked positioning effect")) return;
     if (message.type() === "error" || message.type() === "warning") errors.push(message.text());
   });
 });
