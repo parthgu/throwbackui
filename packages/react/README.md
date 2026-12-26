@@ -10,6 +10,8 @@ You need React 19 and Tailwind CSS 4.
 npm install @throwbackui/react @base-ui/react
 ```
 
+pnpm, Yarn and Bun work as well: use `pnpm add`, `yarn add` or `bun add`.
+
 Import the styles in your main CSS file, after Tailwind:
 
 ```css

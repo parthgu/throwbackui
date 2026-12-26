@@ -2,11 +2,13 @@ import type { ComponentProps, ReactElement } from "react";
 import type { MDXComponents } from "mdx/types";
 import Link from "next/link";
 import { Code } from "./code";
+import { Commands } from "./commands";
 import { Example } from "./example";
 import { Gallery } from "./gallery";
 import { Install, Unreleased } from "./install";
 import { InstallSwitch } from "./install-switch";
 import { Materials } from "./materials";
+import { hasCommands } from "./package-manager";
 import { PropsTable } from "./props-table";
 import { Tokens } from "./tokens";
 
@@ -44,10 +46,12 @@ export const mdxComponents: MDXComponents = {
     />
   ),
   pre: ({ children }) => {
-    const { className = "", children: code } = (children as ReactElement<ComponentProps<"code">>).props;
+    const { className = "", children: text } = (children as ReactElement<ComponentProps<"code">>).props;
+    const code = String(text).trim();
+    const lang = className.replace("language-", "");
     return (
       <div className="my-5">
-        <Code code={String(code).trim()} lang={className.replace("language-", "")} />
+        {lang === "bash" && hasCommands(code) ? <Commands code={code} /> : <Code code={code} lang={lang} />}
       </div>
     );
   },

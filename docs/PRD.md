@@ -193,7 +193,7 @@ Build the site with this library, so the docs prove the look. The structure foll
 ### Every component page, in this order
 
 1. Name, one-line description and a "Copy prompt" button
-2. Live example with its code, and install tabs for npm and shadcn
+2. Live example with its code, and install tabs for shadcn and the npm package, each with commands for npm, pnpm, Yarn and Bun
 3. Examples: variants, sizes, with icon, loading, disabled
 4. Customizing it with Tailwind classes and tokens
 5. Keyboard and screen reader behavior
