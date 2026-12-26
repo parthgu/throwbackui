@@ -391,6 +391,23 @@ Use something else:
 
 ## Layout
 
+### Card (`card`)
+
+A flat white surface that keeps one subject together: text, a form, a picture or a number.
+
+Use it when:
+
+- Content about one thing needs an edge around it, such as a plan, an invoice or a group of settings.
+- Several of the same kind sit next to each other in a grid, such as stats, products or articles.
+- Use the footer for the actions that belong to everything in the card.
+
+Use something else:
+
+- If the whole thing is one link or button, use Tile. A Tile is small, made of glass and pressed. A Card is flat, holds content and is never pressed itself.
+- For a grid of features or a menu, use Tile.
+- For something that opens on top of the page, use Popover or Dialog.
+- Don't put a Card inside a Card. Use a line or some space instead.
+
 ### Tile (`tile`)
 
 A large glass link or button in three sizes: pill, default and tall.
@@ -427,6 +444,41 @@ Use something else:
 - If you know how far along it is, say so, for example "3 of 10 files".
 - For something that is nearly instant, show nothing. A spinner that flashes makes it feel slower.
 
+## Data display
+
+### Avatar (`avatar`)
+
+A round picture of a person or a team, with initials when there is no picture.
+
+Use it when:
+
+- A person or a team is shown next to what they wrote, own or are part of.
+- Use AvatarGroup to show who is in a project or a chat, with a count when there are more than about four.
+- Always add an AvatarFallback, because a picture can be missing or slow.
+
+Use something else:
+
+- For a picture that people need to look at closely, use a normal `<img>`.
+- For a status without a person, use Badge.
+- To make it open something, put it inside a Button or a link, so it can be reached with the keyboard.
+
+### Badge (`badge`)
+
+A short, flat label for a status, a count or a category.
+
+Use it when:
+
+- Something in a list or a card has a status, such as Paid, Draft or Late.
+- A number belongs to something, such as unread messages next to a folder.
+- Use destructive only when something is wrong and someone should look at it.
+- Use secondary or outline when many are on the screen, so the blue ones keep their meaning.
+
+Use something else:
+
+- To start an action or switch a filter on, use Button. A badge is flat with small corners, so nobody expects it to do something.
+- For a sentence, write normal text. A badge holds one to three words.
+- To pick one of a few options, use Segmented Control.
+
 ## AI
 
 ### Bubble (`bubble`)
@@ -446,3 +498,19 @@ Use something else:
 - For news that comes and goes, such as "Saved", use Toast.
 - For a note about a control, use Tooltip.
 - For content that nobody said, use Card.
+
+### Prompt Input (`prompt-input`)
+
+The box where someone writes to an assistant, with a send button that also stops the answer.
+
+Use it when:
+
+- Someone writes to an AI assistant or in a chat, where Enter sends and the text can be long.
+- Pass `status` and `onStop` while an answer is being written, so it can be stopped.
+- Put a few quiet buttons in the footer, such as attaching a file or picking a model. Use the ghost variant for them, so the blue one stays the main action.
+
+Use something else:
+
+- For a search or a single line in a form, use Input.
+- For long text in a form, where Enter should make a new line, use Textarea.
+- For the messages themselves, use Bubble.
