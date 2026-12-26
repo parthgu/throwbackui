@@ -20,7 +20,11 @@ npx shadcn@latest add parthgu/throwbackui/button
 
 The source is copied into your project, along with the theme it needs. shadcn's `init` adds a Button of its own, so say yes when it asks to replace that one.
 
-An npm package, `@throwbackui/react`, comes with version 0.1.
+Or install all of them as a package. The [quick start](https://throwbackui.com/docs/quick-start) has the two lines of CSS that go with it.
+
+```bash
+npm install @throwbackui/react @base-ui/react
+```
 
 If you work with a coding agent, this skill teaches it which component to use and how the parts fit together:
 
