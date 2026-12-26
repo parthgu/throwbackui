@@ -247,7 +247,7 @@ A component counts as done when it has code, tests, a docs page with at least th
 - **High contrast mode:** gradients and shadows disappear there, so a real border has to carry every shape.
 - **Focus:** a visible ring on every control, clearly different from the glossy highlight.
 - **Tests:** keyboard behavior, automated accessibility checks, and screenshots in every theme that has shipped.
-- **Size:** no more than 3 KB gzipped per component on top of Base UI or React DayPicker (proposed budget). Date Picker gets 6 KB, because it reads typed dates in every language, Sidebar gets 5 KB, because it has 24 parts, and Message Scroller gets 4.5 KB, because all of its scroll behavior is in it. Apps without a calendar never ship React DayPicker.
+- **Size:** no more than 3 KB gzipped per component on top of Base UI or React DayPicker (proposed budget). Date Picker gets 6 KB, because it reads typed dates in every language, Sidebar gets 5 KB, because it has 24 parts, and Message Scroller gets 4.7 KB, because all of its scroll behavior is in it. Apps without a calendar never ship React DayPicker.
 - **Works with:** React 19, Tailwind CSS 4, Next.js and Vite, and current Chrome, Edge, Firefox and Safari.
 - **Server components:** only the interactive parts are marked `"use client"`.
 

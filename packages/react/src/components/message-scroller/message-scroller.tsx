@@ -183,11 +183,18 @@ function createScroller(options: React.RefObject<Required<Options>>) {
     look();
   }
 
+  /** New text would cancel the scrolling before it starts, so the wish to go up is enough. */
+  function onUp(event: Event) {
+    const { deltaY, key } = event as WheelEvent & KeyboardEvent;
+    if (top > 0 && (deltaY < 0 || /Up$|Home/.test(key))) following = false;
+  }
+
   function onScroll() {
     const now = viewport!.scrollTop;
     const left = maximum() - now;
-    if (left <= 1 || (now > top && left <= options.current.scrollEdgeThreshold)) following = true;
-    else if (now < top) following = false;
+    // A list that got shorter also moves up, but the user didn't.
+    if (now < top && now + left >= end) following = false;
+    else if (left <= 1 || (now > top && left <= options.current.scrollEdgeThreshold)) following = true;
     look();
   }
 
@@ -217,12 +224,16 @@ function createScroller(options: React.RefObject<Required<Options>>) {
         update(records.flatMap((record) => [...record.addedNodes])),
       );
       children.observe(content, { childList: true });
-      viewport.addEventListener("scroll", onScroll, { passive: true });
+      const listeners = new AbortController();
+      const passive = { passive: true, signal: listeners.signal };
+      viewport.addEventListener("scroll", onScroll, passive);
+      viewport.addEventListener("wheel", onUp, passive);
+      viewport.addEventListener("keydown", onUp, passive);
       update();
       return () => {
         sizes.disconnect();
         children.disconnect();
-        viewport!.removeEventListener("scroll", onScroll);
+        listeners.abort();
         viewport = content = room = undefined;
         opened = false;
       };
