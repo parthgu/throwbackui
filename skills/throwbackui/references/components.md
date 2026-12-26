@@ -283,6 +283,23 @@ Use something else:
 - For a long form, or a decision that has to be made before going on, use Dialog.
 - For a date, use Date Picker. It is a Popover with a Calendar already inside.
 
+### Tooltip (`tooltip`)
+
+A small label that appears when you point at a control or move to it with the keyboard.
+
+Use it when:
+
+- Show the name of a button that only has an icon.
+- Add the keyboard shortcut of a button.
+- Keep it to a few words.
+
+Use something else:
+
+- Never make it the only place where something is said. Touch screens don't show it, so put anything people need on the page.
+- For more than one line, or for anything with a link or a button in it, use Popover.
+- To explain a field, write the text under the field.
+- A button with a text label rarely needs one.
+
 ## Menus
 
 ### Dropdown Menu (`dropdown-menu`)
