@@ -17,6 +17,6 @@
   },
   {
     "title": "For Agents",
-    "pages": ["agents/llms-txt", "agents/skill", "agents/mcp"]
+    "pages": ["agents/llms-txt", "agents/skill", "agents/mcp", "agents/design-md"]
   }
 ]

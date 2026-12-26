@@ -3,7 +3,7 @@
 //
 //   apps/docs/content/docs/components   a page for each component
 //   apps/docs/src/generated             props, example code, the sidebar and the MCP answers
-//   apps/docs/public                    the same pages as Markdown, llms.txt and llms-full.txt
+//   apps/docs/public                    the same pages as Markdown, llms.txt, llms-full.txt and DESIGN.md
 //   packages/react/dist/docs            the Markdown again, inside the npm package
 //
 // None of these are in git.
@@ -11,6 +11,7 @@ import { existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
 import postcss from "postcss";
 import { groups, loadComponents, read, root } from "./lib/components.mjs";
+import { designFile } from "./lib/design.mjs";
 import { componentPage, componentPrompt, escape, fence, site, table } from "./lib/page.mjs";
 import { readProps } from "./lib/props.mjs";
 
@@ -130,6 +131,10 @@ for (const { path, content } of markdown) {
   write(`${docs}/public/docs${path && `/${path}`}.md`, content);
   write(`packages/react/dist/docs/${path || "index"}.md`, content);
 }
+
+const design = designFile(read(`${docs}/content/design.md`), tokens);
+write(`${docs}/public/DESIGN.md`, design);
+write("packages/react/dist/docs/DESIGN.md", design);
 
 const sections = [...new Set(written.map(({ section }) => section))];
 const llms = [
