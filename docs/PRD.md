@@ -227,7 +227,7 @@ AGENTS.md                     rules for agents working on this repo
 - **Base:** pnpm workspaces, TypeScript, tsdown, Vitest and oxlint, the same as [Graditar](https://github.com/parthgu/graditar).
 - **Docs and checks:** Fumadocs for the docs, without its own interface, so the site is built with this library. Playwright for screenshots and accessibility checks, and Changesets for versioning.
 - **Variants:** class-variance-authority, because shadcn's source already uses it.
-- **Releases:** checks and previews on pull requests, production and npm publish only on a version tag. Until v0.1 is out, production follows `main`. A release waits in npm's staging area until the owner approves it. [releasing.md](releasing.md) has the steps.
+- **Releases:** checks and previews on pull requests, production and npm publish only on a version tag. A release waits in npm's staging area until the owner approves it. [releasing.md](releasing.md) has the steps.
 - **License:** MIT, keeping shadcn's notice for any source adapted from it.
 
 ## Quality bar
