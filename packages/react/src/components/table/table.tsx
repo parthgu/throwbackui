@@ -45,6 +45,11 @@ function Table({
   );
 }
 
+// Browsers paint the background of a row once per cell. When the edges of the columns fall between
+// two pixels, thin lines show. This paints it again in one piece, below the line above the row.
+const onePiece =
+  "relative isolate before:absolute before:inset-0 before:top-px before:-z-1 before:bg-inherit before:content-['']";
+
 function TableHeader({ className, ...props }: React.ComponentProps<"thead">) {
   return (
     <thead
@@ -71,6 +76,7 @@ function TableFooter({ className, ...props }: React.ComponentProps<"tfoot">) {
     <tfoot
       data-slot="table-footer"
       className={cn(
+        onePiece,
         "border-t border-tb-line bg-tb-canvas font-medium [&_tr]:hover:bg-transparent [&>tr]:last:border-b-0",
         className,
       )}
@@ -85,6 +91,7 @@ function TableRow({ className, ...props }: React.ComponentProps<"tr">) {
     <tr
       data-slot="table-row"
       className={cn(
+        onePiece,
         "border-b border-tb-line transition-[background-color] duration-120 hover:bg-tb-track has-aria-expanded:bg-tb-track data-[state=selected]:bg-tb-soft motion-reduce:transition-none forced-colors:data-[state=selected]:outline-2 forced-colors:data-[state=selected]:-outline-offset-2 forced-colors:data-[state=selected]:outline-[Highlight]",
         className,
       )}

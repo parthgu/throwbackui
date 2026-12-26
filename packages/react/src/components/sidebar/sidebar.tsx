@@ -131,6 +131,9 @@ function SidebarProvider({
   );
 }
 
+// In a panel with round corners, the corners of the rows and the search field share their center.
+const nested = "[--tb-radius-field:calc(var(--tb-radius-tile)-0.5rem-1px)]";
+
 /** The panel. On phones it is a Drawer. */
 function Sidebar({
   side = "left",
@@ -175,7 +178,7 @@ function Sidebar({
           dir={dir}
           data-sidebar="sidebar"
           data-mobile="true"
-          className="data-[swipe-axis=x]:w-[min(18rem,85%)] [--inset:0px]"
+          className={cn("data-[swipe-axis=x]:w-[min(18rem,85%)] [--inset:0px] [--tb-radius-tile-lg:var(--tb-radius-tile)]", nested)}
         >
           <DrawerTitle className="sr-only">Sidebar</DrawerTitle>
           <DrawerDescription className="sr-only">Displays the mobile sidebar.</DrawerDescription>
@@ -225,7 +228,10 @@ function Sidebar({
           data-sidebar="sidebar"
           data-slot="sidebar-inner"
           // Hidden once it is off the screen, so the keyboard can't reach what is in it.
-          className="flex size-full flex-col border-tb-line bg-tb-surface transition-[visibility] duration-200 group-data-[collapsible=offcanvas]:invisible group-data-[variant=floating]:rounded-(--tb-radius-tile) group-data-[variant=floating]:border group-data-[variant=floating]:shadow-(--tb-shadow-high) group-data-[variant=inset]:border-transparent group-data-[variant=inset]:bg-tb-canvas group-data-[side=left]:border-r group-data-[side=right]:border-l"
+          className={cn(
+            variant === "floating" && nested,
+            "flex size-full flex-col border-tb-line bg-tb-surface transition-[visibility] duration-200 group-data-[collapsible=offcanvas]:invisible group-data-[variant=floating]:rounded-(--tb-radius-tile) group-data-[variant=floating]:border group-data-[variant=floating]:shadow-(--tb-shadow-high) group-data-[variant=inset]:border-transparent group-data-[variant=inset]:bg-tb-canvas group-data-[side=left]:border-r group-data-[side=right]:border-l",
+          )}
         >
           {children}
         </div>

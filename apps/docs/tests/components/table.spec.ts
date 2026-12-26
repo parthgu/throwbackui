@@ -54,3 +54,23 @@ test("lines up with the title of a card", async ({ page }) => {
     });
   expect(await left("Mina Sato")).toBeCloseTo(await left("Members"), 0);
 });
+
+test("the background of a row has no lines between the columns", async ({ browser, browserName }) => {
+  test.skip(browserName !== "chromium", "Safari has no screens of 1.5x, and Firefox never shows the lines.");
+  const page = await browser.newPage({ deviceScaleFactor: 1.5, viewport: { width: 520, height: 700 } });
+  await page.goto("/preview/table/selection", { waitUntil: "networkidle" });
+  const { x, y, width } = (await page.locator("tr[data-state=selected]").boundingBox())!;
+  // A strip above the text.
+  const strip = await page.screenshot({ clip: { x: x + 3, y: y + 4, width: width - 6, height: 2 } });
+  const colors = await page.evaluate(async (data) => {
+    const image = new Image();
+    image.src = `data:image/png;base64,${data}`;
+    await image.decode();
+    const context = new OffscreenCanvas(image.width, image.height).getContext("2d")!;
+    context.drawImage(image, 0, 0);
+    const pixels = context.getImageData(0, 0, image.width, image.height).data;
+    return new Set(Array.from({ length: pixels.length / 4 }, (_, at) => pixels.slice(at * 4, at * 4 + 3).join())).size;
+  }, strip.toString("base64"));
+  expect(colors).toBe(1);
+  await page.close();
+});

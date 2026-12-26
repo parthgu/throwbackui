@@ -96,3 +96,22 @@ test("the variants have room for the same content", async ({ page }) => {
     expect(await axe(page)).toEqual([]);
   }
 });
+
+test("the corners of the search field share their center with those of the panel", async ({ page }) => {
+  await page.goto("/preview/sidebar/variants");
+  const corner = (selector: string) =>
+    page.locator(selector).evaluate((el) => parseFloat(getComputedStyle(el).borderTopRightRadius));
+  const gap = async (panel: string) => {
+    const [outer, inner] = [(await page.locator(panel).boundingBox())!, (await page.locator("[data-slot=sidebar-input]").boundingBox())!];
+    return outer.x + outer.width - inner.x - inner.width;
+  };
+  // The drawer slides in first.
+  const check = (panel: string) =>
+    expect
+      .poll(async () => Math.abs((await corner(panel)) - (await gap(panel)) - (await corner("[data-slot=sidebar-input]"))))
+      .toBeLessThan(0.5);
+  await check("[data-slot=sidebar-inner]");
+  await page.setViewportSize(phone);
+  await trigger(page).click();
+  await check("[data-slot=drawer-popup]");
+});
