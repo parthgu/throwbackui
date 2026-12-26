@@ -205,6 +205,8 @@ The colors are grays, one blue and one red. The names are the same in both theme
 
 There is no green for success and no yellow for warnings. Use an icon and a short label instead. Color is never the only sign of a state.
 
+To tell a few categories apart, such as the parts of a usage bar, use `link`, `gel-low`, `ink` and `edge-strong`, in that order. Leave a small gap between the parts and label each one.
+
 Text has a contrast of at least 4.5:1 in both themes.
 
 ## Typography
