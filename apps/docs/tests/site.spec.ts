@@ -17,8 +17,10 @@ test.beforeEach(async ({ page }) => {
     if (message.text().includes("scroll-linked positioning effect")) return;
     if (message.type() === "error" || message.type() === "warning") errors.push(message.text());
   });
-  // Base UI connects labels and controls in the browser, so wait for the scripts.
   await page.goto("/");
+  // Base UI connects labels and controls in the browser. On a slow machine that is a while after the
+  // last file has loaded, so wait for a control to have its name.
+  await expect(page.getByRole("switch", { name: "Gift wrap" })).toBeAttached({ timeout: 15_000 });
 });
 test.afterEach(() => expect(errors).toEqual([]));
 
