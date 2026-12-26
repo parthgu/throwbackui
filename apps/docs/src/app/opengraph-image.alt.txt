@@ -1,1 +1,1 @@
-Throwback UI: React components in soft glass
+Throwback UI: Buttons that look like buttons

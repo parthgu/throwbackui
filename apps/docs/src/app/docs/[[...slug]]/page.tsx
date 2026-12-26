@@ -44,7 +44,7 @@ export default async function DocsPage(props: Props) {
         <div className="mb-7 md:hidden">
           <PagesMenu title={data.title} />
         </div>
-        <h1 className="text-4xl font-medium tracking-[-0.035em] text-balance md:text-5xl">{data.title}</h1>
+        <h1 className="font-display text-4xl font-medium tracking-[-0.04em] text-balance md:text-5xl">{data.title}</h1>
         <p className="mt-3 max-w-2xl text-lg leading-relaxed text-pretty text-tb-ink-muted">{data.description}</p>
         <div className="mt-5 flex flex-wrap gap-2">
           {component ? <CopyButton text={component.prompt} label="Copy prompt" /> : null}
@@ -71,7 +71,7 @@ export default async function DocsPage(props: Props) {
         </nav>
       </article>
       {data.wide || !toc.length ? null : (
-        <div className="sticky top-16 hidden max-h-[calc(100dvh-4rem)] self-start overflow-y-auto py-10 xl:block">
+        <div className="sticky top-19 hidden max-h-[calc(100dvh-4.75rem)] self-start overflow-y-auto py-10 xl:block">
           <Toc items={toc} />
         </div>
       )}

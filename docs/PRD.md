@@ -48,8 +48,8 @@ The rule: buttons are glossy, tiles are glass, large surfaces stay flat, and one
 
 | Element | Rule |
 | --- | --- |
-| Page | One flat canvas color. A faint dot grid is optional and sits only behind glass |
-| Type | The same tight tracking everywhere, two weights, and a font that can be swapped |
+| Page | One flat canvas color. A faint dot grid is optional and sits only behind glass. The home page may put glass on a panel of pale blue light, with the colors of the gel |
+| Type | The same tight tracking everywhere, two weights, and a font that can be swapped. The site uses Inter, and Figtree for its logo and page titles |
 | Glass | A pale see-through gradient with a light gray edge. The default for tiles, tracks and replies in a chat |
 | Gel | A solid gradient with a thin dark edge, a crisp white highlight along the top and light along the bottom. Blue is only for the one main action, silver is for every other button, and red is for deleting and for messages that failed. Outline, ghost and link buttons stay flat, and an outline button is only the thin dark edge |
 | Segmented control | Glass track with a raised white thumb |
@@ -200,7 +200,7 @@ Build the site with this library, so the docs prove the look. The structure foll
 6. Props table, generated from the TypeScript types
 7. Related components, plus links to the source and the Base UI page
 
-The All Components page is a filterable gallery of live thumbnails. The home page shows the components in real screens: a pricing section, a chat, a phone menu.
+The All Components page is a filterable gallery of live thumbnails. The home page opens with a board of glass tiles that all work, and shows the components in whole screens: a project, a team and a pricing section. On a wide screen the header is one floating bar of glass, with a menu for each part of the site.
 
 ## Repo and tooling
 

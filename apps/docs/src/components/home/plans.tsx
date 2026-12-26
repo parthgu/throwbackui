@@ -41,48 +41,53 @@ export function Plans() {
   const [paid, setPaid] = useState("month");
 
   return (
-    <div className="flex flex-col gap-6">
-      <SegmentedControl aria-label="Pay by the" value={paid} onValueChange={setPaid} className="w-56">
+    <div className="flex flex-col gap-4">
+      <SegmentedControl aria-label="Pay by the" value={paid} onValueChange={setPaid} className="mx-auto flex w-56">
         <SegmentedControlItem value="month">Monthly</SegmentedControlItem>
         <SegmentedControlItem value="year">Yearly</SegmentedControlItem>
       </SegmentedControl>
-      <div className="grid w-full gap-5 lg:grid-cols-3">
+      <div className="grid w-full gap-2 lg:grid-cols-3">
         {plans.map(({ name, description, month, features, popular }) => (
-          <Card key={name}>
-            <CardHeader>
-              <CardTitle>
-                <h3>{name}</h3>
-              </CardTitle>
-              <CardDescription>{description}</CardDescription>
-              {popular ? (
-                <CardAction>
-                  <Badge>Popular</Badge>
-                </CardAction>
-              ) : null}
-            </CardHeader>
-            <CardContent className="flex flex-1 flex-col gap-6">
-              <p className="flex flex-wrap items-baseline gap-x-1.5">
-                <span className="text-4xl font-medium tracking-[-0.03em] tabular-nums">
-                  ${paid === "year" ? month * 10 : month}
-                </span>
-                <span className="text-sm text-tb-ink-muted">a {paid} per person</span>
-              </p>
-              <ul className="flex flex-1 flex-col gap-2">
-                {features.map((feature) => (
-                  <li key={feature} className="flex items-start gap-2">
-                    <CheckIcon aria-hidden="true" className="mt-1 size-4 shrink-0 text-tb-link" />
-                    {feature}
-                  </li>
-                ))}
-              </ul>
-              <Button
-                variant={popular ? "default" : "secondary"}
-                onClick={() => toast.add({ title: `You picked ${name}`, description: "Nothing is for sale here." })}
-              >
-                Choose {name}
-              </Button>
-            </CardContent>
-          </Card>
+          <div
+            key={name}
+            className="tb-glass relative isolate flex rounded-(--tb-radius-tile-lg) p-2 [--tb-elevation:var(--tb-shadow-high)]"
+          >
+            <Card className="flex-1">
+              <CardHeader>
+                <CardTitle>
+                  <h3>{name}</h3>
+                </CardTitle>
+                <CardDescription>{description}</CardDescription>
+                {popular ? (
+                  <CardAction>
+                    <Badge>Popular</Badge>
+                  </CardAction>
+                ) : null}
+              </CardHeader>
+              <CardContent className="flex flex-1 flex-col gap-6">
+                <p className="flex flex-wrap items-baseline gap-x-1.5">
+                  <span className="text-4xl font-medium tracking-[-0.03em] tabular-nums">
+                    ${paid === "year" ? month * 10 : month}
+                  </span>
+                  <span className="text-sm text-tb-ink-muted">a {paid} per person</span>
+                </p>
+                <ul className="flex flex-1 flex-col gap-2">
+                  {features.map((feature) => (
+                    <li key={feature} className="flex items-start gap-2">
+                      <CheckIcon aria-hidden="true" className="mt-1 size-4 shrink-0 text-tb-link" />
+                      {feature}
+                    </li>
+                  ))}
+                </ul>
+                <Button
+                  variant={popular ? "default" : "secondary"}
+                  onClick={() => toast.add({ title: `You picked ${name}`, description: "Nothing is for sale here." })}
+                >
+                  Choose {name}
+                </Button>
+              </CardContent>
+            </Card>
+          </div>
         ))}
       </div>
     </div>

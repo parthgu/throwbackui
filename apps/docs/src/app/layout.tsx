@@ -1,10 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import { Inter } from "next/font/google";
+import { Figtree, Inter } from "next/font/google";
 import { installScript } from "@/components/docs/install-choice";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+/** Only for the logo and large headings. */
+const figtree = Figtree({ subsets: ["latin"], variable: "--font-figtree" });
 
 const title = "Throwback UI";
 const description = "Open source React components with a soft glass look.";
@@ -24,7 +26,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" data-install="shadcn" className={inter.variable} suppressHydrationWarning>
+    <html lang="en" data-install="shadcn" className={`${inter.variable} ${figtree.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: installScript }} />
       </head>
