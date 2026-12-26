@@ -157,9 +157,11 @@
 
   @media (forced-colors: active) {
     border-color: Canvas;
+  }
 
-    &:is([data-highlighted], [data-active]) {
-      /* The row may have colors of its own, such as the red of a delete item. */
+  /* The row may have colors of its own, such as the red of a delete item. */
+  &:is([data-highlighted], [data-active]) {
+    @media (forced-colors: active) {
       border-color: Highlight !important;
       background-color: Highlight !important;
       color: HighlightText !important;

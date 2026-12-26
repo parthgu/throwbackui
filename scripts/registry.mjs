@@ -26,10 +26,14 @@ function toObject(container) {
   for (const node of container.nodes ?? []) {
     if (node.type === "comment") continue;
     if (node.type === "decl") {
-      out[node.prop] = node.value.replace(/\s+/g, " ").trim();
+      out[node.prop] = node.value.replace(/\s+/g, " ").trim() + (node.important ? " !important" : "");
       continue;
     }
     const key = node.type === "atrule" ? `@${node.name} ${node.params}`.trim() : node.selector;
+    // The shadcn CLI writes the selector into the condition, and the project no longer builds.
+    if (node.type === "rule" && container.name === "media") {
+      throw new Error(`Put "@media ${container.params}" inside "${key}", not around it.`);
+    }
     if (key in out) throw new Error(`Write "${key}" once, not twice.`);
     out[key] = toObject(node);
   }
