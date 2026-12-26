@@ -21,7 +21,7 @@ export default function SkeletonLoading() {
           loading ? (
             <li key={name} className="flex h-11 items-center gap-3">
               <Skeleton className="size-10 shrink-0 rounded-full" />
-              <div className="grid min-w-0 flex-1 gap-1.5">
+              <div className="min-w-0 flex-1 space-y-1.5">
                 <Skeleton className="h-4.5 w-32 max-w-full" />
                 <Skeleton className="h-4 w-16" />
               </div>
