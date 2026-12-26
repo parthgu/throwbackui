@@ -10,7 +10,7 @@ Everything about a component lives in `packages/react/src/components/<name>/`. T
 | `<name>.test.tsx` | Unit tests for logic that is ours |
 | `apps/docs/tests/components/<name>.spec.ts` | Browser tests for what only this component does |
 
-The docs page, the Markdown for agents, the props table and the registry are generated from these files. Never edit generated files, and don't commit them. The exceptions are `registry.json` and the list of names in `THIRD_PARTY_LICENSES.md`. `pnpm registry` writes both, and they are committed.
+The docs page, the Markdown for agents, the answers of the MCP server, the props table and the registry are generated from these files. Never edit generated files, and don't commit them. The exceptions are `registry.json` and the list of names in `THIRD_PARTY_LICENSES.md`. `pnpm registry` writes both, and they are committed.
 
 ## Source
 
