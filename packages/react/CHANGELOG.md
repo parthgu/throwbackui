@@ -1,5 +1,11 @@
 # @throwbackui/react
 
+## 0.7.1
+
+### Patch Changes
+
+- ff62f00: Message Scroller keeps up with fast responses. When lines came in faster than the browser paints, it could fall a few lines behind and stop before the end. A picture that loads above while the user scrolls no longer moves the text either.
+
 ## 0.7.0
 
 ### Minor Changes
