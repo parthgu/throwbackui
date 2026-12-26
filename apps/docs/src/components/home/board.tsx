@@ -49,6 +49,7 @@ function Dates() {
           mode="range"
           aria-label="Your stay"
           defaultMonth={new Date(2027, 1)}
+          fixedWeeks
           selected={stay}
           onSelect={setStay}
           className="p-1"

@@ -410,7 +410,7 @@ When to use something else:
 
 ### Tile (`tile`)
 
-A large glass button or link, in three sizes.
+A large button or link, in three sizes.
 
 Use it when:
 

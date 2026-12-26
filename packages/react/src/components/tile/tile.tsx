@@ -11,7 +11,9 @@ const tileVariants = cva(
       /** Default is glass. Primary is blue, for the main action in a group. */
       variant: {
         default: "tb-glass text-tb-ink",
-        primary: "tb-gel",
+        // The highlight of a button is made for a pill, and would stick out of these corners.
+        primary:
+          "tb-gel before:inset-0 before:h-auto before:rounded-[inherit] before:bg-[linear-gradient(var(--tb-gel-gloss),transparent_min(46%,18px))]",
       },
       /** The shape. Pill is one line, default is a centered label, tall has room for `TileMedia`. */
       size: {

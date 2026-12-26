@@ -45,13 +45,14 @@
           "--tb-danger": "#b42318",
           "--tb-danger-soft": "#ffe9e6",
           "--tb-danger-soft-hover": "#ffdbd6",
-          "--tb-glass-top": "rgb(255 255 255 / 0.78)",
-          "--tb-glass-mid": "rgb(230 233 238 / 0.5)",
-          "--tb-glass-end": "rgb(253 253 254 / 0.62)",
-          "--tb-glass-hover": "rgb(255 255 255 / 0.7)",
-          "--tb-glass-press": "rgb(208 213 221 / 0.55)",
+          "--tb-glass-top": "#fdfdfd",
+          "--tb-glass-mid": "#edeff3",
+          "--tb-glass-end": "#fafafb",
+          "--tb-glass-hover": "#f4f5f8",
+          "--tb-glass-press": "#e0e3e9",
           "--tb-gloss": "rgb(255 255 255 / 0.95)",
           "--tb-shade": "rgb(24 32 48 / 0.13)",
+          "--tb-shade-soft": "rgb(24 32 48 / 0.055)",
           "--tb-lip": "rgb(255 255 255 / 0.75)",
           "--tb-gel-ink": "#0b1430",
           "--tb-gel-edge": "#1f3a93",
@@ -87,7 +88,7 @@
           "--tb-thumb-top": "#ffffff",
           "--tb-thumb-end": "#f1f2f5",
           "--tb-thumb-edge": "#b9bec7",
-          "--tb-track": "rgb(24 32 48 / 0.055)",
+          "--tb-track": "#eaecef",
           "--tb-shadow-low": "0 1px 2px rgb(24 32 48 / 0.08), 0 6px 16px rgb(24 32 48 / 0.12)",
           "--tb-shadow-high": "0 2px 4px rgb(24 32 48 / 0.04), 0 10px 24px rgb(24 32 48 / 0.1)",
           "--tb-radius-control": "999px",
@@ -100,8 +101,8 @@
         },
         "@utility tb-glass": {
           "border": "1px solid var(--tb-edge)",
-          "background-color": "transparent",
-          "background-image": "linear-gradient( var(--tb-glass-top), var(--tb-glass-mid) 42%, var(--tb-glass-end) )",
+          "background-color": "var(--tb-glass-mid)",
+          "background-image": "linear-gradient(var(--tb-glass-top), transparent 42%, var(--tb-glass-end))",
           "box-shadow": "var(--tb-elevation, var(--tb-shadow-low)), inset 0 -1px 0 var(--tb-lip), inset 0 -9px 8px -7px var(--tb-shade)",
           "&::before": {
             "content": "\"\"",
@@ -170,7 +171,7 @@
         "@utility tb-track": {
           "border": "1px solid var(--tb-edge)",
           "background-color": "var(--tb-track)",
-          "background-image": "linear-gradient(transparent, var(--tb-glass-end))",
+          "background-image": "linear-gradient(transparent, var(--tb-canvas))",
           "box-shadow": "inset 0 2px 4px var(--tb-shade), 0 1px 0 var(--tb-lip)"
         },
         "@utility tb-raised": {
@@ -669,7 +670,7 @@
       "name": "tile",
       "type": "registry:ui",
       "title": "Tile",
-      "description": "A large glass button or link, in three sizes.",
+      "description": "A large button or link, in three sizes.",
       "dependencies": [
         "@base-ui/react@^1.10.0",
         "class-variance-authority@^0.7.1",

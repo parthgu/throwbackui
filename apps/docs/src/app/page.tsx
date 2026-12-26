@@ -46,9 +46,9 @@ export default function Page() {
               components
             </Link>
           </h1>
-          <p className="mx-auto mt-6 max-w-xl px-2 text-lg leading-relaxed text-pretty text-tb-ink-muted md:text-xl">
-            Throwback UI is an open source library of {allComponents.length} components, built on Base UI and
-            Tailwind CSS. Install it from npm or with the shadcn CLI.
+          <p className="mx-auto mt-6 max-w-xl px-2 text-lg leading-relaxed text-balance text-tb-ink-muted md:text-xl">
+            Throwback UI is an open source library of {allComponents.length} components, built on Base&nbsp;UI and
+            Tailwind&nbsp;CSS. Install it from npm or with the shadcn CLI.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-2.5">
             <Link href="/docs/quick-start" className={buttonVariants({ size: "lg" })}>

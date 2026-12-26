@@ -13,7 +13,7 @@ import {
 const answers: Record<string, string> = {
   "Which button should I use?": "Use the default blue button for the main action, and secondary buttons for everything else.",
   "Does it use backdrop blur?":
-    "No. The glass is a semi-transparent gradient, so it renders quickly and looks the same in every browser.",
+    "No. Every surface is opaque, and the gloss is made of CSS gradients.",
 };
 const other = "This demo only has two answers. In your app, the reply comes from your own server.";
 
@@ -21,7 +21,7 @@ type Message = { id: number; mine: boolean; text: string };
 
 export function Chat() {
   const [messages, setMessages] = useState<Message[]>([
-    { id: 0, mine: true, text: "Which components is this chat using?" },
+    { id: 0, mine: true, text: "What is this chat built with?" },
     { id: 1, mine: false, text: "Bubble for the messages and Prompt Input for the text box." },
     { id: 2, mine: true, text: "Does it work on mobile?" },
     { id: 3, mine: false, text: "Yes. Try one of the questions below." },
@@ -52,9 +52,9 @@ export function Chat() {
   }
 
   return (
-    <div className="flex h-98 flex-col md:h-full md:min-h-98">
-      {/* The newest message stays in view, because the list starts from the bottom. */}
-      <div className="-mx-4 flex min-h-0 flex-1 flex-col-reverse overflow-y-auto px-4 pb-5">
+    <div className="flex h-122 flex-col md:h-full md:min-h-98">
+      {/* The newest message stays in view, because the list starts from the bottom. Older ones fade out at the top. */}
+      <div className="-mx-4 -mb-2 flex min-h-0 flex-1 flex-col-reverse overflow-y-auto mask-t-from-[calc(100%-1rem)] px-4 pb-7">
         <div role="log" aria-label="Example chat" aria-busy={status !== "ready"} className="flex flex-col gap-3">
           {messages.map(({ id, mine, text }) => (
             <Bubble key={id} align={mine ? "end" : "start"} variant={mine ? "default" : "secondary"}>

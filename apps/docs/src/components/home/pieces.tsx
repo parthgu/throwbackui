@@ -93,7 +93,7 @@ export function MenusPiece() {
       <div className="flex w-full flex-col gap-5 rounded-3xl border border-tb-line bg-tb-surface p-5 shadow-(--tb-shadow-high)">
         <div>
           <p className="text-lg font-medium">Discard changes?</p>
-          <p className="text-tb-ink-muted">Your unsaved changes will be lost.</p>
+          <p className="text-tb-ink-muted">Your edits will be lost.</p>
         </div>
         <div className="flex justify-end gap-2">
           <Button variant="secondary" size="sm" onClick={() => demo("changed")}>
@@ -163,7 +163,7 @@ export function DisplayPiece() {
     <div className="flex w-full max-w-72 flex-col gap-2">
       <Card size="sm">
         <CardHeader>
-          <CardTitle>Files</CardTitle>
+          <CardTitle className="leading-6">Files</CardTitle>
           <CardAction>
             <Badge>2 new</Badge>
           </CardAction>

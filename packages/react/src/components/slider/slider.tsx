@@ -76,7 +76,7 @@ function Slider<Value extends number | readonly number[]>({
         <SliderPrimitive.Track
           data-slot="slider-track"
           // The groove is a ::before, so the filled part can cover its edge.
-          className="before:tb-track relative isolate grow before:absolute before:inset-0 before:-z-10 before:rounded-(--tb-radius-control) before:[--tb-edge:var(--tb-edge-strong)] before:[--tb-shade:var(--tb-track)] group-aria-invalid/slider:before:[--tb-edge:var(--tb-danger)] data-[orientation=horizontal]:h-2 data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full data-[orientation=vertical]:w-2"
+          className="before:tb-track relative isolate grow before:absolute before:inset-0 before:-z-10 before:rounded-(--tb-radius-control) before:[--tb-edge:var(--tb-edge-strong)] before:[--tb-shade:var(--tb-shade-soft)] group-aria-invalid/slider:before:[--tb-edge:var(--tb-danger)] data-[orientation=horizontal]:h-2 data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full data-[orientation=vertical]:w-2"
         >
           <SliderPrimitive.Indicator
             data-slot="slider-range"

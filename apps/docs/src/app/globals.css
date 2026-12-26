@@ -9,12 +9,10 @@
   --font-display: var(--font-figtree), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 
-/* The header: glass that floats over a page that scrolls, so it is less see-through and a little blurred. */
+/* The header: a bar of glass with a line of light along the top. */
 @utility site-bar {
   border: 1px solid var(--tb-edge);
-  background-color: color-mix(in srgb, var(--tb-canvas) 80%, transparent);
   background-image: linear-gradient(var(--tb-glass-top), var(--tb-glass-mid) 42%, var(--tb-glass-end));
-  backdrop-filter: blur(14px) saturate(1.5);
   box-shadow:
     var(--tb-shadow-high),
     inset 0 1px 0 var(--tb-gloss),
@@ -27,7 +25,9 @@
   position: relative;
   isolation: isolate;
   display: inline-block;
-  padding: 0 0.36em 0.09em;
+  /* Room for the letters that hang below the line, in this word and in the one above. */
+  margin-top: 0.14em;
+  padding: 0 0.36em 0.14em;
   border: 0.018em solid var(--tb-gel-edge);
   border-radius: 999px;
   color: var(--tb-gel-ink);
@@ -46,7 +46,7 @@
     content: "";
     position: absolute;
     z-index: -1;
-    inset: 0.035em 0.24em auto;
+    inset: 0.035em 0.31em auto;
     height: 0.42em;
     border-radius: 999px;
     background-image: linear-gradient(var(--tb-gel-gloss), rgb(255 255 255 / 0.1));
@@ -105,8 +105,8 @@
 }
 
 /*
-  The only surface on the site that isn't flat: the light that glass is shown on. It has the
-  colors of the blue material in the same order, only paler, with dots for the glass to show.
+  The only page background on the site that isn't flat. It has the colors of the blue material in
+  the same order, only paler, with a dot grid.
 */
 @utility site-light {
   background-color: var(--tb-soft);

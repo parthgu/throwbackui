@@ -13,15 +13,15 @@ Add the class to an element that also has `relative isolate`. The highlight is a
 
 ```tsx
 <div className="tb-glass relative isolate rounded-(--tb-radius-tile) p-5">
-  Pale glass
+  Saved
 </div>
 ```
 
-Glass is semi-transparent, so it looks best on top of something. You can use the dot grid as a background:
+Every material is opaque, so it looks the same on any background. For a dot grid behind it, use `tb-dots`:
 
 ```tsx
 <div className="tb-dots p-8">
-  <div className="tb-glass relative isolate rounded-(--tb-radius-tile) p-5">Pale glass</div>
+  <div className="tb-glass relative isolate rounded-(--tb-radius-tile) p-5">Saved</div>
 </div>
 ```
 

@@ -134,7 +134,7 @@ function Entry({ href, title, text }: { href: string; title: string; text: strin
 function Picture({ href, title, text, art }: { href: string; title: string; text: string; art: ReactNode }) {
   return (
     <Tile size="tall" render={<NavigationMenu.Link closeOnClick render={<Link href={href} />} />}>
-      <TileMedia className="bg-tb-surface/55">{art}</TileMedia>
+      <TileMedia className="bg-tb-soft">{art}</TileMedia>
       <span>
         <TileTitle>{title}</TileTitle>
         <TileDescription>{text}</TileDescription>

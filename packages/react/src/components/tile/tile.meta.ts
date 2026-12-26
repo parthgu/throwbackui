@@ -3,7 +3,7 @@ import type { ComponentMeta } from "../../meta";
 export default {
   title: "Tile",
   group: "Layout",
-  description: "A large glass button or link, in three sizes.",
+  description: "A large button or link, in three sizes.",
   use: [
     "For a few large links or actions, such as on a home screen, a dashboard or a phone menu.",
     "When you need targets that are easy to tap.",
@@ -35,7 +35,7 @@ export default {
     { text: "A tile is as wide as its grid cell. Use grid classes to make one span several columns.", code: `<Tile className="col-span-2">Living room</Tile>` },
     { text: "Icons are 20 px. In `TileMedia`, give a drawing or a picture its own size.", code: `<TileMedia>\n  <img src="/garden.jpg" alt="" className="size-full object-cover" />\n</TileMedia>` },
     { text: "Style another element as a tile with `tileVariants`.", code: `<summary className={tileVariants({ size: "pill" })}>More</summary>` },
-    { text: "Change the corners and the glass of every tile with tokens.", code: `:root {\n  --tb-radius-tile: 16px;\n  --tb-radius-tile-lg: 24px;\n  --tb-glass-mid: rgb(220 226 236 / 0.6);\n}` },
+    { text: "Change the corners and the glass of every tile with tokens.", code: `:root {\n  --tb-radius-tile: 16px;\n  --tb-radius-tile-lg: 24px;\n  --tb-glass-mid: #dfe5ee;\n}` },
   ],
   keyboard: [["Enter", "Follows the link or presses the button."], ["Space", "Presses the button."]],
   accessibility: [
