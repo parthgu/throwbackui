@@ -1,6 +1,6 @@
 # Adding a component
 
-Everything about a component lives in `packages/react/src/components/<name>/`. There is no list to add it to: the build finds the folder. [Button](../packages/react/src/components/button) is the example to follow.
+Everything about a component lives in `packages/react/src/components/<name>/`. The build finds the folder. If another component imports it, add its path to `packages/react/tsconfig.json`. [Button](../packages/react/src/components/button) is the example to follow.
 
 | File | What it is |
 | --- | --- |

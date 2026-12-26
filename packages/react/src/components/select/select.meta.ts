@@ -5,12 +5,13 @@ export default {
   group: "Pickers",
   description: "Picks one option from a dropdown list.",
   use: [
-    "To pick one of about five or more known options, such as a role, a country or a time zone.",
+    "To pick one of about five to fifteen known options, such as a role, a status or a language.",
     "Next to inputs in a form. It has the same height, corners and border.",
     "Use the small size in toolbars and above tables.",
   ],
   avoid: [
     "For two to four short options, use Segmented Control, so all of them are visible.",
+    "For a long list that people search by typing, use Combobox.",
     "When each option needs a sentence of explanation, use Radio Group.",
     "To run an action from a list, such as rename or delete, use Dropdown Menu.",
     "To pick a date, use Date Picker.",
@@ -88,5 +89,5 @@ export default {
     ],
   },
   baseUi: "select",
-  related: ["radio-group", "segmented-control", "dropdown-menu", "field"],
+  related: ["combobox", "radio-group", "segmented-control", "dropdown-menu", "field"],
 } satisfies ComponentMeta;

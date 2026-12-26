@@ -66,5 +66,5 @@ export default {
     ],
   },
   baseUi: "toggle-group",
-  related: ["segmented-control", "radio-group", "button-group", "checkbox", "switch"],
+  related: ["toggle", "segmented-control", "toolbar", "radio-group", "button-group", "checkbox", "switch"],
 } satisfies ComponentMeta;

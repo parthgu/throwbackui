@@ -184,7 +184,7 @@ The colors are grays, one blue and one red. The names are the same in both theme
 | `sunken` | Avatars, badges and other gray areas |
 | `disabled` | Disabled fields |
 | `track` | The hover background of rows and menu items, and the groove of a segmented control |
-| `overlay` | Covers the page behind a dialog |
+| `overlay` | Covers the page behind a dialog or a drawer |
 | `line` | Dividers, and the borders of cards |
 | `edge` | The borders of tiles |
 | `dot` | An optional grid of dots behind tiles and controls |
@@ -197,13 +197,14 @@ The colors are grays, one blue and one red. The names are the same in both theme
 | `gel-*` | The glossy blue of the main action, active controls and the user's own chat messages |
 | `silver-*` | The glossy gray of the other buttons |
 | `red-*` | The glossy red of destructive buttons and failed messages |
-| `glass-*` | The pale gradient of tiles and chat replies |
+| `glass-*` | The pale gradient of tiles, chat replies, toolbars, menubars and title bars |
 | `thumb-*` | The raised thumb in a segmented control |
 | `knob-*` | The thumb of a switch |
+| `window-*` | The three dots in the title bar of a window, and nothing else |
 
 `primary` is the blue of the main button, as one flat color.
 
-There is no green for success and no yellow for warnings. Use an icon and a short label instead. Color is never the only sign of a state.
+There is no green for success and no yellow for warnings. The dots of a window don't show a state. Use an icon and a short label instead. Color is never the only sign of a state.
 
 To tell a few categories apart, such as the parts of a usage bar, use `link`, `gel-low`, `ink` and `edge-strong`, in that order. Leave a small gap between the parts and label each one.
 
@@ -239,7 +240,7 @@ There are two shadows.
 | Shadow | Use it for | Light | Dark |
 | --- | --- | --- | --- |
 | `--tb-shadow-low` | Buttons and chat bubbles | `{{shadow-low}}` | `{{shadow-low dark}}` |
-| `--tb-shadow-high` | Tiles, menus, popovers and dialogs | `{{shadow-high}}` | `{{shadow-high dark}}` |
+| `--tb-shadow-high` | Tiles, menus, popovers, dialogs and drawers | `{{shadow-high}}` | `{{shadow-high dark}}` |
 
 Cards and tables have no shadow. A border in `line` separates them from the page.
 
@@ -266,7 +267,7 @@ Corners are large and depend on the element, not on its size.
 | `control` | Buttons, switches and segmented controls |
 | `field` | Inputs, selects, text areas and tooltips |
 | `tile` | Cards, tiles, menus and popovers |
-| `tile-lg` | Dialogs and tall tiles |
+| `tile-lg` | Dialogs, drawers and tall tiles |
 | `bubble`, `bubble-tight` | Chat bubbles. The tight corner is at the bottom, on the side of the speaker |
 
 When one rounded element sits inside another, subtract the gap from the outer corner. A menu with 24 px corners and 6 px between its edge and its items has items with 18 px corners.
@@ -285,7 +286,9 @@ The `components` in the tokens use the light colors. For the dark theme, use the
 - **Selection:** a checked checkbox, a switch that is on and a selected day are blue gel. The selected part of a segmented control is a raised thumb in a gray groove. Larger selected areas, such as a range of days or a row, are flat in `soft`.
 - **Fields:** flat, with a border in `edge-strong`. An error adds a border in `danger` and a message below the field.
 - **Cards and tables:** flat, in `surface` with a border in `line`.
-- **Menus and dialogs:** flat, in `surface` with a border in `line` and the high shadow.
+- **Toolbars and menubars:** one row of small flat buttons on glass, or on `surface` in a dense screen. A button that stays on is flat in `soft`.
+- **Windows:** a frame for a screenshot, an editor or a demo. The title bar is glass and the content is flat, in `surface`.
+- **Menus, dialogs and drawers:** flat, in `surface` with a border in `line` and the high shadow.
 - **Focus:** a 2 px outline in `ring`, 3 px outside the element.
 - **Touch targets:** at least 24 by 24 px, and 40 px for the main controls.
 

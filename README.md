@@ -10,7 +10,7 @@
 <br>
 <br>
 
-An open source library of <!-- count -->29 React components, built on [Base UI](https://base-ui.com) and [Tailwind CSS](https://tailwindcss.com).<br>
+An open source library of <!-- count -->42 React components, built on [Base UI](https://base-ui.com) and [Tailwind CSS](https://tailwindcss.com).<br>
 Install the npm package, or copy the source into your project with the shadcn CLI.
 
 <a href="https://throwbackui.com/docs/quick-start"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/get-started-dark.webp"><img src="docs/images/get-started-light.webp" alt="Get started" height="56"></picture></a>
@@ -45,10 +45,12 @@ Select a name to see live examples and props.
       <!-- components: Buttons, Controls -->
       <a href="https://throwbackui.com/docs/components/button">Button</a>&nbsp;·
       <a href="https://throwbackui.com/docs/components/button-group">Button&nbsp;Group</a>&nbsp;·
+      <a href="https://throwbackui.com/docs/components/toggle">Toggle</a>&nbsp;·
       <a href="https://throwbackui.com/docs/components/toggle-group">Toggle&nbsp;Group</a>&nbsp;·
       <a href="https://throwbackui.com/docs/components/segmented-control">Segmented&nbsp;Control</a>&nbsp;·
       <a href="https://throwbackui.com/docs/components/slider">Slider</a>&nbsp;·
-      <a href="https://throwbackui.com/docs/components/switch">Switch</a>
+      <a href="https://throwbackui.com/docs/components/switch">Switch</a>&nbsp;·
+      <a href="https://throwbackui.com/docs/components/toolbar">Toolbar</a>
       <!-- /components --></p>
     </td>
     <td width="50%" valign="top">
@@ -61,6 +63,9 @@ Select a name to see live examples and props.
       <a href="https://throwbackui.com/docs/components/checkbox">Checkbox</a>&nbsp;·
       <a href="https://throwbackui.com/docs/components/field">Field</a>&nbsp;·
       <a href="https://throwbackui.com/docs/components/input">Input</a>&nbsp;·
+      <a href="https://throwbackui.com/docs/components/input-group">Input&nbsp;Group</a>&nbsp;·
+      <a href="https://throwbackui.com/docs/components/input-otp">Input&nbsp;OTP</a>&nbsp;·
+      <a href="https://throwbackui.com/docs/components/number-field">Number&nbsp;Field</a>&nbsp;·
       <a href="https://throwbackui.com/docs/components/radio-group">Radio&nbsp;Group</a>&nbsp;·
       <a href="https://throwbackui.com/docs/components/textarea">Textarea</a>
       <!-- /components --></p>
@@ -75,6 +80,7 @@ Select a name to see live examples and props.
       <p><b>Pickers</b><br>
       <!-- components: Pickers -->
       <a href="https://throwbackui.com/docs/components/calendar">Calendar</a>&nbsp;·
+      <a href="https://throwbackui.com/docs/components/combobox">Combobox</a>&nbsp;·
       <a href="https://throwbackui.com/docs/components/date-picker">Date&nbsp;Picker</a>&nbsp;·
       <a href="https://throwbackui.com/docs/components/select">Select</a>
       <!-- /components --></p>
@@ -86,11 +92,17 @@ Select a name to see live examples and props.
       </picture>
       <p><b>Menus and overlays</b><br>
       <!-- components: Overlays, Menus -->
+      <a href="https://throwbackui.com/docs/components/alert-dialog">Alert&nbsp;Dialog</a>&nbsp;·
       <a href="https://throwbackui.com/docs/components/dialog">Dialog</a>&nbsp;·
+      <a href="https://throwbackui.com/docs/components/drawer">Drawer</a>&nbsp;·
+      <a href="https://throwbackui.com/docs/components/hover-card">Hover&nbsp;Card</a>&nbsp;·
       <a href="https://throwbackui.com/docs/components/popover">Popover</a>&nbsp;·
       <a href="https://throwbackui.com/docs/components/toast">Toast</a>&nbsp;·
       <a href="https://throwbackui.com/docs/components/tooltip">Tooltip</a>&nbsp;·
-      <a href="https://throwbackui.com/docs/components/dropdown-menu">Dropdown&nbsp;Menu</a>
+      <a href="https://throwbackui.com/docs/components/command">Command</a>&nbsp;·
+      <a href="https://throwbackui.com/docs/components/context-menu">Context&nbsp;Menu</a>&nbsp;·
+      <a href="https://throwbackui.com/docs/components/dropdown-menu">Dropdown&nbsp;Menu</a>&nbsp;·
+      <a href="https://throwbackui.com/docs/components/menubar">Menubar</a>
       <!-- /components --></p>
     </td>
   </tr>
@@ -116,6 +128,7 @@ Select a name to see live examples and props.
       <!-- components: Layout, Feedback, Data display, AI -->
       <a href="https://throwbackui.com/docs/components/card">Card</a>&nbsp;·
       <a href="https://throwbackui.com/docs/components/tile">Tile</a>&nbsp;·
+      <a href="https://throwbackui.com/docs/components/window">Window</a>&nbsp;·
       <a href="https://throwbackui.com/docs/components/spinner">Spinner</a>&nbsp;·
       <a href="https://throwbackui.com/docs/components/avatar">Avatar</a>&nbsp;·
       <a href="https://throwbackui.com/docs/components/badge">Badge</a>&nbsp;·

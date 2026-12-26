@@ -3,14 +3,15 @@ import type { ComponentMeta } from "../../meta";
 export default {
   title: "Dialog",
   group: "Overlays",
-  description: "A modal window for a short task or a confirmation.",
+  description: "A modal window for a short task.",
   use: [
     "For a short task that has to be finished before going on, such as renaming a file.",
-    "To confirm a destructive action. Name the item in the title.",
     "Put the main action last in the footer, and label it with a verb, such as Delete project.",
   ],
   avoid: [
+    "To confirm a destructive action, use Alert Dialog. A click outside doesn't close it.",
     "For a few details next to a button, use Popover.",
+    "For a panel that slides in from an edge and can be swiped away, use Drawer.",
     "For a list of actions, use Dropdown Menu.",
     "To confirm that something worked, use Toast, which doesn't interrupt the user.",
     "For the main menu on a phone, use Mobile Menu.",
@@ -18,7 +19,6 @@ export default {
   ],
   examples: [
     { name: "basic", title: "Basic" },
-    { name: "confirm", title: "Confirmation", description: "Hide the close button in the corner so there are only two choices. Focus starts on the one that doesn't delete anything." },
     { name: "scrolling", title: "Long content", description: "Long content scrolls, while the header and footer stay in place." },
     { name: "from-menu", title: "From a menu", description: "Open the dialog with state, and render it next to the menu, not inside it. Focus returns to the menu button when it closes." },
     { name: "popups-inside", title: "Menus and popovers inside", description: "They open on top of the dialog. Escape closes one layer at a time." },
@@ -75,5 +75,5 @@ export default {
     ],
   },
   baseUi: "dialog",
-  related: ["popover", "dropdown-menu", "toast", "mobile-menu"],
+  related: ["alert-dialog", "drawer", "popover", "dropdown-menu", "toast", "mobile-menu"],
 } satisfies ComponentMeta;

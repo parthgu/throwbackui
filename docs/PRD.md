@@ -38,7 +38,7 @@ The rule: buttons are glossy, tiles are glass, large surfaces stay flat, and one
 
 ### What keeps it modern
 
-- **Almost no color.** Black text, grays and one blue, used for the main action, anything switched on and your own chat bubble. Red is only for deleting and for errors.
+- **Almost no color.** Black text, grays and one blue, used for the main action, anything switched on and your own chat bubble. Red is only for deleting and for errors. The three dots of a Window are the one exception: red, yellow and green.
 - **Two kinds of edge.** Tiles get a light gray outline. Buttons get a thin dark one, so they stand out from the tiles around them.
 - **Depth from light.** A thin highlight on top, shade along the bottom edge and one soft shadow.
 - **Big, plain shapes.** Corners of 24 to 32 px, 16 px labels and gaps of 4 to 6 px between tiles.
@@ -52,6 +52,8 @@ The rule: buttons are glossy, tiles are glass, large surfaces stay flat, and one
 | Type | The same tight tracking everywhere, two weights, and a font that can be swapped. The site uses Inter, and Figtree for its logo and page titles |
 | Glass | A pale, opaque gradient with a highlight along the top and a light gray edge. Nothing shows through it. The default for tiles and replies in a chat |
 | Gel | A solid gradient with a thin dark edge, a crisp white highlight along the top and light along the bottom. Blue is only for the one main action, silver is for every other button, and red is for deleting and for messages that failed. Outline, ghost and link buttons stay flat, and an outline button is only the thin dark edge |
+| Toolbar, menubar and title bar | Glass, because all of them are thin. The flat variant is for dense screens |
+| Window content | Flat, like a card |
 | Segmented control | An opaque gray track with a raised white thumb |
 | Chat bubble | Blue gel for the sender, glass for the reply. Tone is a prop, and one tighter corner shows who is speaking |
 | Mobile menu | A full screen grid filled with Tiles of mixed sizes |
@@ -124,7 +126,7 @@ The first release has 29 components, enough for a landing page and a simple app.
 | Data display | Badge, Avatar | Table, Kbd |
 | AI | Bubble, Prompt Input | Message Scroller, Voice Wave, Tool, Reasoning, Confirmation, Agent Cursor |
 
-Where shadcn has the same component, keep its name, parts and props, so installing ours is a drop-in swap. Six are new and carry the look: Tile, Mobile Menu, Segmented Control, Window, Voice Wave and Agent Cursor.
+Where shadcn has the same component, keep its name, parts and props, so installing ours is a drop-in swap. Input OTP has the same parts and main props, but runs on Base UI's OTP Field instead of the `input-otp` package. Each slot is a real input, and `pattern` checks one character at a time. Command has shadcn's parts, but runs on Base UI's Autocomplete instead of `cmdk`. It keeps the order of the items instead of ranking them. Number Field and Toolbar are not in shadcn, so they follow the parts of Base UI. Six are new and carry the look: Tile, Mobile Menu, Segmented Control, Window, Voice Wave and Agent Cursor.
 
 Mobile Menu is a Base UI [Dialog](https://base-ui.com/react/components/dialog) filled with Tiles, so keeping focus inside and locking page scroll come built in. Tiles have three sizes: a pill, a standard tile and a double-height one for media. The close button sits inside the panel, so someone using a screen reader on a phone can get out.
 

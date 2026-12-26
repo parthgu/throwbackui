@@ -90,6 +90,12 @@
           "--tb-link": "#0a4fc0",
           "--tb-soft": "#e3eeff",
           "--tb-soft-hover": "#d3e4ff",
+          "--tb-window-red": "#fb9c93",
+          "--tb-window-red-edge": "#98261f",
+          "--tb-window-yellow": "#f7cc6a",
+          "--tb-window-yellow-edge": "#80560b",
+          "--tb-window-green": "#8fd494",
+          "--tb-window-green-edge": "#23682f",
           "--tb-thumb-top": "#ffffff",
           "--tb-thumb-end": "#f1f2f5",
           "--tb-thumb-edge": "#b9bec7",
@@ -166,6 +172,12 @@
           "--tb-link": "#8ab8ff",
           "--tb-soft": "#1b3058",
           "--tb-soft-hover": "#223c6c",
+          "--tb-window-red": "#c94335",
+          "--tb-window-red-edge": "#ff9a8f",
+          "--tb-window-yellow": "#a97716",
+          "--tb-window-yellow-edge": "#f3cb6e",
+          "--tb-window-green": "#2f8445",
+          "--tb-window-green-edge": "#8bdc99",
           "--tb-thumb-top": "#565c67",
           "--tb-thumb-end": "#434852",
           "--tb-thumb-edge": "#6d7480",
@@ -287,6 +299,30 @@
       ]
     },
     {
+      "name": "use-early-text",
+      "type": "registry:hook",
+      "title": "useEarlyText",
+      "description": "Keeps text that was typed before the page was ready. Installed with the controls that keep their own text, such as Number Field and Combobox.",
+      "files": [
+        {
+          "path": "packages/react/src/hooks/use-early-text.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-dialog-viewport",
+      "type": "registry:hook",
+      "title": "useDialogViewport",
+      "description": "Keeps a dialog above the on-screen keyboard and picks what gets focus first. Installed with Dialog and Drawer.",
+      "files": [
+        {
+          "path": "packages/react/src/hooks/use-dialog-viewport.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
@@ -328,6 +364,26 @@
       ]
     },
     {
+      "name": "toggle",
+      "type": "registry:ui",
+      "title": "Toggle",
+      "description": "A button that stays pressed until you press it again.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "class-variance-authority@^0.7.1",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "parthgu/throwbackui/theme"
+      ],
+      "files": [
+        {
+          "path": "packages/react/src/components/toggle/toggle.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "toggle-group",
       "type": "registry:ui",
       "title": "Toggle Group",
@@ -338,7 +394,8 @@
         "cn@^0.5.2"
       ],
       "registryDependencies": [
-        "parthgu/throwbackui/theme"
+        "parthgu/throwbackui/theme",
+        "parthgu/throwbackui/toggle"
       ],
       "files": [
         {
@@ -403,6 +460,72 @@
       "files": [
         {
           "path": "packages/react/src/components/input/input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input-group",
+      "type": "registry:ui",
+      "title": "Input Group",
+      "description": "An input or textarea with icons, text or buttons inside the same box.",
+      "dependencies": [
+        "class-variance-authority@^0.7.1",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "parthgu/throwbackui/theme",
+        "parthgu/throwbackui/button",
+        "parthgu/throwbackui/input",
+        "parthgu/throwbackui/textarea"
+      ],
+      "files": [
+        {
+          "path": "packages/react/src/components/input-group/input-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input-otp",
+      "type": "registry:ui",
+      "title": "Input OTP",
+      "description": "An input for a one-time code, with a box for each character.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "parthgu/throwbackui/theme",
+        "parthgu/throwbackui/use-early-text",
+        "parthgu/throwbackui/use-form-reset"
+      ],
+      "files": [
+        {
+          "path": "packages/react/src/components/input-otp/input-otp.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "number-field",
+      "type": "registry:ui",
+      "title": "Number Field",
+      "description": "An input for a number, with buttons to change it step by step.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "parthgu/throwbackui/theme",
+        "parthgu/throwbackui/button",
+        "parthgu/throwbackui/button-group",
+        "parthgu/throwbackui/use-early-text",
+        "parthgu/throwbackui/use-form-reset"
+      ],
+      "files": [
+        {
+          "path": "packages/react/src/components/number-field/number-field.tsx",
           "type": "registry:ui"
         }
       ]
@@ -507,6 +630,28 @@
       ]
     },
     {
+      "name": "toolbar",
+      "type": "registry:ui",
+      "title": "Toolbar",
+      "description": "A bar of buttons, toggles and menus that act on the same content.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "class-variance-authority@^0.7.1",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "parthgu/throwbackui/theme",
+        "parthgu/throwbackui/button",
+        "parthgu/throwbackui/input"
+      ],
+      "files": [
+        {
+          "path": "packages/react/src/components/toolbar/toolbar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "calendar",
       "type": "registry:ui",
       "title": "Calendar",
@@ -522,6 +667,28 @@
       "files": [
         {
           "path": "packages/react/src/components/calendar/calendar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "combobox",
+      "type": "registry:ui",
+      "title": "Combobox",
+      "description": "An input that filters a list of options, to pick one or several.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "parthgu/throwbackui/theme",
+        "parthgu/throwbackui/input-group",
+        "parthgu/throwbackui/use-early-text",
+        "parthgu/throwbackui/use-form-reset"
+      ],
+      "files": [
+        {
+          "path": "packages/react/src/components/combobox/combobox.tsx",
           "type": "registry:ui"
         }
       ]
@@ -570,21 +737,83 @@
       ]
     },
     {
-      "name": "dialog",
+      "name": "alert-dialog",
       "type": "registry:ui",
-      "title": "Dialog",
-      "description": "A modal window for a short task or a confirmation.",
+      "title": "Alert Dialog",
+      "description": "A modal window that asks for a decision before anything else can be done.",
       "dependencies": [
         "@base-ui/react@^1.10.0",
         "cn@^0.5.2"
       ],
       "registryDependencies": [
         "parthgu/throwbackui/theme",
-        "parthgu/throwbackui/button"
+        "parthgu/throwbackui/button",
+        "parthgu/throwbackui/dialog"
+      ],
+      "files": [
+        {
+          "path": "packages/react/src/components/alert-dialog/alert-dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "A modal window for a short task.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "parthgu/throwbackui/theme",
+        "parthgu/throwbackui/button",
+        "parthgu/throwbackui/use-dialog-viewport"
       ],
       "files": [
         {
           "path": "packages/react/src/components/dialog/dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "drawer",
+      "type": "registry:ui",
+      "title": "Drawer",
+      "description": "A panel that slides in from an edge of the screen and can be swiped away.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "parthgu/throwbackui/theme",
+        "parthgu/throwbackui/dialog",
+        "parthgu/throwbackui/use-dialog-viewport"
+      ],
+      "files": [
+        {
+          "path": "packages/react/src/components/drawer/drawer.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "hover-card",
+      "type": "registry:ui",
+      "title": "Hover Card",
+      "description": "A preview of a link that appears on hover or keyboard focus.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "parthgu/throwbackui/theme"
+      ],
+      "files": [
+        {
+          "path": "packages/react/src/components/hover-card/hover-card.tsx",
           "type": "registry:ui"
         }
       ]
@@ -648,6 +877,48 @@
       ]
     },
     {
+      "name": "command",
+      "type": "registry:ui",
+      "title": "Command",
+      "description": "A search field with a list of commands that gets shorter as you type.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "parthgu/throwbackui/theme",
+        "parthgu/throwbackui/dialog",
+        "parthgu/throwbackui/input-group",
+        "parthgu/throwbackui/use-early-text"
+      ],
+      "files": [
+        {
+          "path": "packages/react/src/components/command/command.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "context-menu",
+      "type": "registry:ui",
+      "title": "Context Menu",
+      "description": "A menu of actions that opens with a right click or a long press.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "parthgu/throwbackui/theme",
+        "parthgu/throwbackui/dropdown-menu"
+      ],
+      "files": [
+        {
+          "path": "packages/react/src/components/context-menu/context-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "dropdown-menu",
       "type": "registry:ui",
       "title": "Dropdown Menu",
@@ -662,6 +933,28 @@
       "files": [
         {
           "path": "packages/react/src/components/dropdown-menu/dropdown-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "menubar",
+      "type": "registry:ui",
+      "title": "Menubar",
+      "description": "A row of menus with the commands of an app.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "class-variance-authority@^0.7.1",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "parthgu/throwbackui/theme",
+        "parthgu/throwbackui/button",
+        "parthgu/throwbackui/dropdown-menu"
+      ],
+      "files": [
+        {
+          "path": "packages/react/src/components/menubar/menubar.tsx",
           "type": "registry:ui"
         }
       ]
@@ -759,6 +1052,24 @@
       "files": [
         {
           "path": "packages/react/src/components/tile/tile.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "window",
+      "type": "registry:ui",
+      "title": "Window",
+      "description": "A panel with a title bar and optional red, yellow and green dots.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "parthgu/throwbackui/theme"
+      ],
+      "files": [
+        {
+          "path": "packages/react/src/components/window/window.tsx",
           "type": "registry:ui"
         }
       ]

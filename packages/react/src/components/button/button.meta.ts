@@ -41,5 +41,5 @@ export default {
   },
   shadcn: { page: "button", differences: ["Adds a `loading` prop."] },
   baseUi: "button",
-  related: ["button-group", "toggle-group", "segmented-control", "spinner"],
+  related: ["button-group", "toggle", "toggle-group", "segmented-control", "spinner"],
 } satisfies ComponentMeta;

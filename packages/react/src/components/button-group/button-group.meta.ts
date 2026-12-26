@@ -53,5 +53,5 @@ export default {
       "ButtonGroupSeparator comes from Base UI directly, so there is no Separator component to install.",
     ],
   },
-  related: ["button", "toggle-group", "segmented-control", "input", "select", "dropdown-menu"],
+  related: ["button", "toolbar", "input-group", "toggle-group", "segmented-control", "input", "select", "dropdown-menu"],
 } satisfies ComponentMeta;

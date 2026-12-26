@@ -1,6 +1,6 @@
 # Third-party licenses
 
-Accordion, Avatar, Badge, Bubble, Button, Button Group, Calendar, Card, Checkbox, Dialog, Dropdown Menu, Field, Input, Popover, Radio Group, Select, Slider, Spinner, Switch, Tabs, Textarea, Toast, Toggle Group and Tooltip are adapted from [shadcn/ui](https://github.com/shadcn-ui/ui), under this license:
+Accordion, Alert Dialog, Avatar, Badge, Bubble, Button, Button Group, Calendar, Card, Checkbox, Combobox, Command, Context Menu, Dialog, Drawer, Dropdown Menu, Field, Hover Card, Input, Input Group, Input OTP, Menubar, Popover, Radio Group, Select, Slider, Spinner, Switch, Tabs, Textarea, Toast, Toggle, Toggle Group and Tooltip are adapted from [shadcn/ui](https://github.com/shadcn-ui/ui), under this license:
 
 ```text
 MIT License

@@ -12,7 +12,7 @@ export default {
   avoid: [
     "For the links in a header on a wide screen, use plain links.",
     "For a short list of actions on one thing, use Dropdown Menu.",
-    "To ask a question or show a form on top of the page, use Dialog.",
+    "To ask a question or show a form on top of the page, use Dialog or Drawer.",
     "To switch between two to five views of the same page, use Tabs.",
   ],
   examples: [
@@ -65,5 +65,5 @@ export default {
     MobileMenuTile: [["render", "The link to use, such as `<a href=\"/hours\" />`. Without it, the tile is a button."]],
   },
   baseUi: "dialog",
-  related: ["tile", "button", "dropdown-menu", "dialog", "tabs"],
+  related: ["tile", "button", "dropdown-menu", "dialog", "drawer", "tabs"],
 } satisfies ComponentMeta;

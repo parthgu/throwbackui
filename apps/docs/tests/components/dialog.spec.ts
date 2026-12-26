@@ -43,16 +43,15 @@ test("a form inside submits with Enter and closes", async ({ page }) => {
   await expect(page.getByRole("textbox", { name: "Name" })).toHaveValue("Autumn launch");
 });
 
-test("a question starts on the safe answer, and a press outside closes it", async ({ page }) => {
-  await page.goto("/preview/dialog/confirm");
-  await button(page, "Delete project").click();
-  await expect(button(page, "Keep it")).toBeFocused();
+test("a press outside closes it", async ({ page }) => {
+  await page.goto("/preview/dialog/basic");
+  await button(page, "Rename project").click();
   await settled(page);
   await page.mouse.click(20, 20);
   await expect(page.getByRole("dialog")).toBeHidden();
 });
 
-for (const example of ["basic", "confirm", "scrolling", "popups-inside"]) {
+for (const example of ["basic", "scrolling", "popups-inside"]) {
   test(`${example} is accessible and readable when open`, async ({ page }) => {
     await page.setViewportSize(phone);
     await page.goto(`/preview/dialog/${example}`);
