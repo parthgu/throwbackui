@@ -4,8 +4,8 @@
 import { gzipSync } from "node:zlib";
 import { loadComponents, read } from "./lib/components.mjs";
 
-// Date Picker reads typed dates in every language.
-const budgets = { "date-picker": 6000 };
+// Date Picker reads typed dates in every language. Sidebar has 24 parts.
+const budgets = { "date-picker": 6000, sidebar: 5000 };
 const budgetFor = (name) => budgets[name] ?? 3000;
 const sizes = (await loadComponents()).map(({ name }) => ({
   name,

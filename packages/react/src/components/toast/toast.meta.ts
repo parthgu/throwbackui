@@ -11,6 +11,7 @@ export default {
   ],
   avoid: [
     "For form errors, show the message next to the field. A toast may disappear before the user has fixed the problem.",
+    "For a message that has to stay on the page, use Alert.",
     "For something that needs a decision, use Dialog.",
     "When the result is already visible on the page, show nothing.",
     "Don't put the only way to do something in a toast, because it disappears.",
@@ -77,5 +78,5 @@ export default {
     ],
   },
   baseUi: "toast",
-  related: ["dialog", "button"],
+  related: ["alert", "dialog", "button"],
 } satisfies ComponentMeta;

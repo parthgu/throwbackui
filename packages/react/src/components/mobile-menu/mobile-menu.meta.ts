@@ -10,6 +10,7 @@ export default {
     "Show it on small screens only. Add `md:hidden` to the trigger and show normal links on larger screens.",
   ],
   avoid: [
+    "For the navigation of an app that also has a sidebar on a wide screen, use Sidebar. On phones it opens as a drawer.",
     "For the links in a header on a wide screen, use plain links.",
     "For a short list of actions on one thing, use Dropdown Menu.",
     "To ask a question or show a form on top of the page, use Dialog or Drawer.",
@@ -65,5 +66,5 @@ export default {
     MobileMenuTile: [["render", "The link to use, such as `<a href=\"/hours\" />`. Without it, the tile is a button."]],
   },
   baseUi: "dialog",
-  related: ["tile", "button", "dropdown-menu", "dialog", "drawer", "tabs"],
+  related: ["tile", "button", "dropdown-menu", "dialog", "drawer", "sidebar", "tabs"],
 } satisfies ComponentMeta;

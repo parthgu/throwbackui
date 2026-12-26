@@ -14,6 +14,7 @@ export default {
     "To start an action or switch a filter on, use Button. A badge doesn't look clickable.",
     "For a sentence, write normal text. A badge holds one to three words.",
     "To pick one of a few options, use Segmented Control.",
+    "To show a key or a shortcut, use Kbd.",
   ],
   examples: [
     { name: "basic", title: "Basic" },
@@ -41,5 +42,5 @@ export default {
     page: "badge",
     differences: ["The default is pale blue with blue text, not a solid color, because solid blue means a button here."],
   },
-  related: ["button", "card", "avatar", "spinner"],
+  related: ["button", "card", "avatar", "kbd", "spinner"],
 } satisfies ComponentMeta;

@@ -11,7 +11,8 @@ export default {
   ],
   avoid: [
     "For a loading button, use the `loading` prop of Button. It shows the same spinner.",
-    "If you know the progress, show it, for example \"3 of 10 files\".",
+    "If you know how much is done, use Progress.",
+    "For a page or a list whose layout you know, use Skeleton.",
     "For something nearly instant, show nothing. A spinner that only flashes makes it feel slower.",
   ],
   examples: [
@@ -41,5 +42,5 @@ export default {
     page: "spinner",
     differences: ["Inside a Button or a Badge it uses their icon size automatically."],
   },
-  related: ["button", "badge"],
+  related: ["progress", "skeleton", "button", "badge"],
 } satisfies ComponentMeta;

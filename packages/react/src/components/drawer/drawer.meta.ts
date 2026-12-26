@@ -12,7 +12,7 @@ export default {
   avoid: [
     "To confirm that something should be deleted, use Alert Dialog.",
     "For a short form on a wide screen, use Dialog.",
-    "For the main menu on a phone, use Mobile Menu.",
+    "For the main menu on a phone, use Mobile Menu, or Sidebar for an app that shows it beside the page on a wide screen.",
     "For a list of actions, use Dropdown Menu.",
     "For a long form with several steps, use a page with its own URL.",
   ],
@@ -83,5 +83,5 @@ export default {
     ],
   },
   baseUi: "drawer",
-  related: ["dialog", "alert-dialog", "mobile-menu", "popover"],
+  related: ["dialog", "alert-dialog", "mobile-menu", "sidebar", "popover"],
 } satisfies ComponentMeta;

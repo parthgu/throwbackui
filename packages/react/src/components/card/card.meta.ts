@@ -13,7 +13,7 @@ export default {
     "If the whole thing is one link or button, use Tile. A Card isn't clickable.",
     "For a grid of features or a menu, use Tile.",
     "For something that opens on top of the page, use Popover or Dialog.",
-    "Don't put a Card inside a Card. Use a divider or spacing instead.",
+    "Don't put a Card inside a Card. Use a Separator or spacing instead.",
   ],
   examples: [
     { name: "basic", title: "Basic" },
@@ -51,5 +51,5 @@ export default {
       "In a very narrow card the `CardAction` goes under the title.",
     ],
   },
-  related: ["tile", "window", "badge", "button"],
+  related: ["tile", "window", "separator", "badge", "button"],
 } satisfies ComponentMeta;

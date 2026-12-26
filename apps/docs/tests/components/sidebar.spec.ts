@@ -1,0 +1,98 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test, type Page } from "../test";
+import { expectFocusRing } from "../focus-ring";
+import { lowTextContrast } from "../contrast";
+
+const phone = { width: 390, height: 844 };
+const trigger = (page: Page) => page.locator("[data-slot=sidebar-trigger]");
+const link = (page: Page, name: string) => page.getByRole("link", { name });
+const axe = async (page: Page) =>
+  (await new AxeBuilder({ page }).exclude("[data-base-ui-focus-guard]").analyze()).violations;
+
+test("closes and opens with the button and the shortcut", async ({ page }) => {
+  await page.goto("/preview/sidebar/basic");
+  await expect(link(page, "Inbox")).toHaveAttribute("aria-current", "page");
+  await expectFocusRing(link(page, "Sent"));
+  const inset = page.locator("[data-slot=sidebar-inset]");
+  const width = async () => Math.round((await inset.boundingBox())!.width);
+  const before = await width();
+
+  await trigger(page).click();
+  // Hidden, so the keyboard skips it too.
+  await expect(link(page, "Inbox")).toBeHidden();
+  await expect.poll(width).toBe(before + 256);
+  expect(await page.evaluate(() => document.cookie)).toContain("sidebar_state=false");
+  expect(await axe(page)).toEqual([]);
+
+  await page.keyboard.press("Control+b");
+  await expect(link(page, "Inbox")).toBeVisible();
+  await expect.poll(width).toBe(before);
+  expect(await page.evaluate(() => document.cookie)).toContain("sidebar_state=true");
+});
+
+test("keeps its icons, with a tooltip for each", async ({ page }) => {
+  await page.goto("/preview/sidebar/icons");
+  const panel = page.locator("[data-slot=sidebar-container]");
+  const width = async () => Math.round((await panel.boundingBox())!.width);
+  const tooltip = page.locator("[data-slot=tooltip-content]");
+  expect(await width()).toBe(57);
+  await link(page, "Guests").focus();
+  await expect(tooltip).toHaveText("Guests");
+  const { width: row, height } = (await link(page, "Guests").boundingBox())!;
+  expect([row, height]).toEqual([40, 40]);
+
+  await page.locator("[data-slot=sidebar-rail]").click({ position: { x: 12, y: 200 } });
+  await expect.poll(width).toBe(256);
+  await link(page, "Reports").focus();
+  await page.waitForTimeout(600);
+  await expect(tooltip).toHaveCount(0);
+});
+
+test("rows open a submenu, and show their menu button on hover", async ({ page }) => {
+  await page.goto("/preview/sidebar/submenu");
+  const billing = page.getByRole("button", { name: "Billing" });
+  await billing.focus();
+  await page.keyboard.press("Enter");
+  await expect(billing).toHaveAttribute("aria-expanded", "true");
+  await expect(link(page, "Invoices")).toBeVisible();
+
+  const actions = page.getByRole("button", { name: "Actions for Website redesign" });
+  await expect(actions).toHaveCSS("opacity", "0");
+  await page.mouse.move(5, 5);
+  await link(page, "Website redesign").hover();
+  await expect(actions).toHaveCSS("opacity", "1");
+  await actions.click();
+  await expect(page.getByRole("menuitem", { name: "Rename" })).toBeVisible();
+});
+
+test("opens as a drawer on a phone", async ({ page }) => {
+  await page.setViewportSize(phone);
+  await page.goto("/preview/sidebar/basic");
+  const drawer = page.getByRole("dialog", { name: "Sidebar" });
+  await expect(link(page, "Inbox")).toHaveCount(0);
+  await trigger(page).focus();
+  await page.keyboard.press("Enter");
+  await expect(drawer).toBeVisible();
+  await expect.poll(async () => (await page.locator("[data-slot=drawer-popup]").boundingBox())!.x).toBe(0);
+  expect(await axe(page)).toEqual([]);
+  expect(await lowTextContrast(page)).toEqual([]);
+
+  await page.keyboard.press("Escape");
+  await expect(drawer).toBeHidden();
+  await expect(trigger(page)).toBeFocused();
+
+  await trigger(page).click();
+  await link(page, "Drafts").click();
+  await expect(drawer).toBeHidden();
+  await expect(page).toHaveURL(/#drafts$/);
+});
+
+test("the variants have room for the same content", async ({ page }) => {
+  await page.goto("/preview/sidebar/variants");
+  for (const variant of ["Sidebar", "Floating", "Inset"]) {
+    await page.getByRole("radio", { name: variant }).click();
+    await expect(page.locator("[data-slot=sidebar]")).toHaveAttribute("data-variant", variant.toLowerCase());
+    await expect(link(page, "Garden plan")).toBeInViewport({ ratio: 1 });
+    expect(await axe(page)).toEqual([]);
+  }
+});

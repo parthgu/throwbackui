@@ -144,3 +144,14 @@
   background-image: radial-gradient(var(--tb-dot) 1px, transparent 1.4px);
   background-size: 28px 28px;
 }
+
+/* The moving piece of a progress bar without a value. It is 40% as wide as the track. */
+@keyframes tb-slide {
+  from {
+    translate: -100%;
+  }
+
+  to {
+    translate: 250%;
+  }
+}
