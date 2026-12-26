@@ -648,6 +648,24 @@
       ]
     },
     {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "A flat white surface that keeps one subject together: text, a form, a picture or a number.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "parthgu/throwbackui/theme"
+      ],
+      "files": [
+        {
+          "path": "packages/react/src/components/card/card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "tile",
       "type": "registry:ui",
       "title": "Tile",

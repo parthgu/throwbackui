@@ -391,6 +391,23 @@ Use something else:
 
 ## Layout
 
+### Card (`card`)
+
+A flat white surface that keeps one subject together: text, a form, a picture or a number.
+
+Use it when:
+
+- Content about one thing needs an edge around it, such as a plan, an invoice or a group of settings.
+- Several of the same kind sit next to each other in a grid, such as stats, products or articles.
+- Use the footer for the actions that belong to everything in the card.
+
+Use something else:
+
+- If the whole thing is one link or button, use Tile. A Tile is small, made of glass and pressed. A Card is flat, holds content and is never pressed itself.
+- For a grid of features or a menu, use Tile.
+- For something that opens on top of the page, use Popover or Dialog.
+- Don't put a Card inside a Card. Use a line or some space instead.
+
 ### Tile (`tile`)
 
 A large glass link or button in three sizes: pill, default and tall.
