@@ -1,6 +1,6 @@
 <div align="center">
 
-<h1><img src="apps/docs/src/app/icon.svg" alt="" width="30" height="30" align="center">&nbsp; Throwback UI</h1>
+<h1><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/logo-dark.webp"><img src="docs/images/logo-light.webp" alt="Throwback UI" height="40"></picture></h1>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/hero-dark.webp">
@@ -43,11 +43,11 @@ Select a name to see live examples and props.
       </picture>
       <p><b>Buttons and controls</b><br>
       <!-- components: Buttons, Controls -->
-      <a href="https://throwbackui.com/docs/components/button">Button</a> ·
-      <a href="https://throwbackui.com/docs/components/button-group">Button&nbsp;Group</a> ·
-      <a href="https://throwbackui.com/docs/components/toggle-group">Toggle&nbsp;Group</a> ·
-      <a href="https://throwbackui.com/docs/components/segmented-control">Segmented&nbsp;Control</a> ·
-      <a href="https://throwbackui.com/docs/components/slider">Slider</a> ·
+      <a href="https://throwbackui.com/docs/components/button">Button</a>&nbsp;·
+      <a href="https://throwbackui.com/docs/components/button-group">Button&nbsp;Group</a>&nbsp;·
+      <a href="https://throwbackui.com/docs/components/toggle-group">Toggle&nbsp;Group</a>&nbsp;·
+      <a href="https://throwbackui.com/docs/components/segmented-control">Segmented&nbsp;Control</a>&nbsp;·
+      <a href="https://throwbackui.com/docs/components/slider">Slider</a>&nbsp;·
       <a href="https://throwbackui.com/docs/components/switch">Switch</a>
       <!-- /components --></p>
     </td>
@@ -58,10 +58,10 @@ Select a name to see live examples and props.
       </picture>
       <p><b>Forms</b><br>
       <!-- components: Forms -->
-      <a href="https://throwbackui.com/docs/components/checkbox">Checkbox</a> ·
-      <a href="https://throwbackui.com/docs/components/field">Field</a> ·
-      <a href="https://throwbackui.com/docs/components/input">Input</a> ·
-      <a href="https://throwbackui.com/docs/components/radio-group">Radio&nbsp;Group</a> ·
+      <a href="https://throwbackui.com/docs/components/checkbox">Checkbox</a>&nbsp;·
+      <a href="https://throwbackui.com/docs/components/field">Field</a>&nbsp;·
+      <a href="https://throwbackui.com/docs/components/input">Input</a>&nbsp;·
+      <a href="https://throwbackui.com/docs/components/radio-group">Radio&nbsp;Group</a>&nbsp;·
       <a href="https://throwbackui.com/docs/components/textarea">Textarea</a>
       <!-- /components --></p>
     </td>
@@ -74,8 +74,8 @@ Select a name to see live examples and props.
       </picture>
       <p><b>Pickers</b><br>
       <!-- components: Pickers -->
-      <a href="https://throwbackui.com/docs/components/calendar">Calendar</a> ·
-      <a href="https://throwbackui.com/docs/components/date-picker">Date&nbsp;Picker</a> ·
+      <a href="https://throwbackui.com/docs/components/calendar">Calendar</a>&nbsp;·
+      <a href="https://throwbackui.com/docs/components/date-picker">Date&nbsp;Picker</a>&nbsp;·
       <a href="https://throwbackui.com/docs/components/select">Select</a>
       <!-- /components --></p>
     </td>
@@ -86,10 +86,10 @@ Select a name to see live examples and props.
       </picture>
       <p><b>Menus and overlays</b><br>
       <!-- components: Overlays, Menus -->
-      <a href="https://throwbackui.com/docs/components/dialog">Dialog</a> ·
-      <a href="https://throwbackui.com/docs/components/popover">Popover</a> ·
-      <a href="https://throwbackui.com/docs/components/toast">Toast</a> ·
-      <a href="https://throwbackui.com/docs/components/tooltip">Tooltip</a> ·
+      <a href="https://throwbackui.com/docs/components/dialog">Dialog</a>&nbsp;·
+      <a href="https://throwbackui.com/docs/components/popover">Popover</a>&nbsp;·
+      <a href="https://throwbackui.com/docs/components/toast">Toast</a>&nbsp;·
+      <a href="https://throwbackui.com/docs/components/tooltip">Tooltip</a>&nbsp;·
       <a href="https://throwbackui.com/docs/components/dropdown-menu">Dropdown&nbsp;Menu</a>
       <!-- /components --></p>
     </td>
@@ -102,8 +102,8 @@ Select a name to see live examples and props.
       </picture>
       <p><b>Navigation</b><br>
       <!-- components: Navigation -->
-      <a href="https://throwbackui.com/docs/components/accordion">Accordion</a> ·
-      <a href="https://throwbackui.com/docs/components/mobile-menu">Mobile&nbsp;Menu</a> ·
+      <a href="https://throwbackui.com/docs/components/accordion">Accordion</a>&nbsp;·
+      <a href="https://throwbackui.com/docs/components/mobile-menu">Mobile&nbsp;Menu</a>&nbsp;·
       <a href="https://throwbackui.com/docs/components/tabs">Tabs</a>
       <!-- /components --></p>
     </td>
@@ -114,12 +114,12 @@ Select a name to see live examples and props.
       </picture>
       <p><b>Layout, status and chat</b><br>
       <!-- components: Layout, Feedback, Data display, AI -->
-      <a href="https://throwbackui.com/docs/components/card">Card</a> ·
-      <a href="https://throwbackui.com/docs/components/tile">Tile</a> ·
-      <a href="https://throwbackui.com/docs/components/spinner">Spinner</a> ·
-      <a href="https://throwbackui.com/docs/components/avatar">Avatar</a> ·
-      <a href="https://throwbackui.com/docs/components/badge">Badge</a> ·
-      <a href="https://throwbackui.com/docs/components/bubble">Bubble</a> ·
+      <a href="https://throwbackui.com/docs/components/card">Card</a>&nbsp;·
+      <a href="https://throwbackui.com/docs/components/tile">Tile</a>&nbsp;·
+      <a href="https://throwbackui.com/docs/components/spinner">Spinner</a>&nbsp;·
+      <a href="https://throwbackui.com/docs/components/avatar">Avatar</a>&nbsp;·
+      <a href="https://throwbackui.com/docs/components/badge">Badge</a>&nbsp;·
+      <a href="https://throwbackui.com/docs/components/bubble">Bubble</a>&nbsp;·
       <a href="https://throwbackui.com/docs/components/prompt-input">Prompt&nbsp;Input</a>
       <!-- /components --></p>
     </td>
