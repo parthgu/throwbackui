@@ -34,7 +34,7 @@ Throwback UI is an open source, retro-style React component library: pale tiles,
 
 ## Design language
 
-The rule: buttons are glossy, tiles are glass, large surfaces stay flat, and one blue marks the main action.
+The rule: buttons are glossy, tiles are glass, small things that show a state are satin, large surfaces stay flat, and one blue marks the main action.
 
 ### What keeps it modern
 
@@ -52,11 +52,14 @@ The rule: buttons are glossy, tiles are glass, large surfaces stay flat, and one
 | Type | The same tight tracking everywhere, two weights, and a font that can be swapped. The site uses Inter, and Figtree for its logo and page titles |
 | Glass | A pale, opaque gradient with a highlight along the top and a light gray edge. Nothing shows through it. The default for tiles and replies in a chat |
 | Gel | A solid gradient with a thin dark edge, a crisp white highlight along the top and light along the bottom. Blue is only for the one main action, silver is for every other button, and red is for deleting and for messages that failed. Outline, ghost and link buttons stay flat, and an outline button is only the thin dark edge |
+| Satin | A quiet version of gel: a flat color with a thin edge in the color of its text, a little light along the top and a little shade along the bottom. For badges, alerts, the highlighted row of a menu or a list, and the open page in a sidebar. It has no shadow, so it doesn't look like a button |
+| Menu, list and popup | Flat, with the light gray edge of a tile. Only the highlighted row is satin |
+| Alert | Satin, white or pale red |
 | Toolbar, menubar and title bar | Glass, because all of them are thin. The flat variant is for dense screens |
 | Window content | Flat, like a card |
 | Progress | A blue gel bar in a gray groove. The flat variant is a thin line, for tables |
 | Table | Flat, with a light gray border. The plain variant has no border, for a table inside a card or a window |
-| Sidebar | Flat. The open page is a pale blue row |
+| Sidebar | Flat. The open page is a pale blue satin row |
 | Segmented control | An opaque gray track with a raised white thumb |
 | Chat bubble | Blue gel for the sender, glass for the reply. Tone is a prop, and one tighter corner shows who is speaking |
 | Tool and reasoning | A thin glass bar with a small gel light for the state: blue while it runs, silver when it is done, red when it failed. What opens below it is flat |
@@ -159,7 +162,7 @@ npx shadcn@latest add parthgu/throwbackui/button
 
 - **npm.** One package with an import path per component, such as `@throwbackui/react/button`. It needs React 19 and Tailwind CSS 4.
 - **shadcn.** `shadcn build` turns the same files into registry items hosted on the docs site. A `registry.json` at the repo root also makes [GitHub installs](https://ui.shadcn.com/docs/registry/github) work.
-- **Theme first.** One `theme` item installs the tokens and the glass and gel materials as Tailwind utilities. Every component item depends on it.
+- **Theme first.** One `theme` item installs the tokens and the glass, gel and satin materials as Tailwind utilities. Every component item depends on it.
 - **One import style.** Source files import each other through the `@/registry` path [shadcn expects](https://ui.shadcn.com/docs/registry/getting-started). The npm build resolves the same path.
 - **Parity check.** CI installs each component both ways into a new Vite app, checks the types and compares screenshots of every example.
 - **Directory listing.** Submit to the shadcn directory after v0.1. It [requires](https://ui.shadcn.com/docs/registry/registry-index) an open source, flat registry with no file contents in the index.
@@ -226,7 +229,7 @@ packages/react/
   src/hooks/                  shared by several components, installed with them
   src/styles/
     tokens.css                colors, corners, shadows, type
-    materials.css             glass and gel
+    materials.css             glass, gel and satin
 skills/                       the agent skill
 scripts/                      writes the docs, the registry and the skill from the components
 registry.json                 lets shadcn install from GitHub

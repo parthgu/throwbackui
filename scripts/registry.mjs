@@ -26,10 +26,15 @@ function toObject(container) {
   for (const node of container.nodes ?? []) {
     if (node.type === "comment") continue;
     if (node.type === "decl") {
-      out[node.prop] = node.value.replace(/\s+/g, " ").trim();
+      out[node.prop] = node.value.replace(/\s+/g, " ").trim() + (node.important ? " !important" : "");
       continue;
     }
     const key = node.type === "atrule" ? `@${node.name} ${node.params}`.trim() : node.selector;
+    // The shadcn CLI loses one of the two, and the styles apply to every element or don't build.
+    const pair = [container, node];
+    if (pair.some(({ name }) => name === "media") && pair.some(({ type }) => type === "rule")) {
+      throw new Error(`Write "${key}" without nesting it in or around a media query.`);
+    }
     if (key in out) throw new Error(`Write "${key}" once, not twice.`);
     out[key] = toObject(node);
   }

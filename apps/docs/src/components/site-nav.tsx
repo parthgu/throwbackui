@@ -90,7 +90,7 @@ export function SiteNav() {
           collisionPadding={20}
           className="z-40 h-(--positioner-height) w-(--positioner-width) max-w-(--available-width) transition-[top,left,right,bottom] duration-300 ease-[cubic-bezier(0.2,0.9,0.3,1)] data-instant:transition-none motion-reduce:transition-none before:absolute before:inset-x-0 before:-top-6 before:h-6"
         >
-          <NavigationMenu.Popup className="h-(--popup-height) w-(--popup-width) origin-(--transform-origin) rounded-[28px] border border-tb-line bg-tb-surface tracking-(--tb-tracking) text-tb-ink shadow-(--tb-shadow-high) outline-none transition-[opacity,scale,width,height] duration-300 ease-[cubic-bezier(0.2,0.9,0.3,1)] data-ending-style:scale-98 data-ending-style:opacity-0 data-ending-style:duration-150 data-starting-style:scale-98 data-starting-style:opacity-0 motion-reduce:transition-none">
+          <NavigationMenu.Popup className="h-(--popup-height) w-(--popup-width) origin-(--transform-origin) rounded-[28px] border border-tb-edge bg-tb-surface tracking-(--tb-tracking) text-tb-ink shadow-(--tb-shadow-high) outline-none transition-[opacity,scale,width,height] duration-300 ease-[cubic-bezier(0.2,0.9,0.3,1)] data-ending-style:scale-98 data-ending-style:opacity-0 data-ending-style:duration-150 data-starting-style:scale-98 data-starting-style:opacity-0 motion-reduce:transition-none">
             <NavigationMenu.Viewport className="relative size-full overflow-hidden rounded-[inherit]" />
           </NavigationMenu.Popup>
         </NavigationMenu.Positioner>

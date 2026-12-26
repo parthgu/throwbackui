@@ -1,6 +1,6 @@
 ---
 title: Materials
-description: The glass, gel and popup styles as Tailwind utilities.
+description: The glass, gel, satin and popup styles as Tailwind utilities.
 ---
 
 A material combines a border, a gradient, a highlight and a shadow in one class. Materials are pure CSS, so they work at any size.
@@ -9,12 +9,18 @@ A material combines a border, a gradient, a highlight and a shadow in one class.
 
 ## Use a material
 
-Add the class to an element that also has `relative isolate`. The highlight is a pseudo-element between the background and the content, so it needs both.
+Gel and glass need `relative isolate` on the same element. The highlight is a pseudo-element between the background and the content, so it needs both.
 
 ```tsx
 <div className="tb-glass relative isolate rounded-(--tb-radius-tile) p-5">
   Saved
 </div>
+```
+
+`tb-satin` uses the background color and the text color of the element, and needs a `border`:
+
+```tsx
+<span className="tb-satin rounded-md border bg-tb-soft px-2 text-tb-link">New</span>
 ```
 
 Every material is opaque, so it looks the same on any background. For a dot grid behind it, use `tb-dots`:
@@ -33,6 +39,8 @@ Every material is opaque, so it looks the same on any background. For a dot grid
 | `tb-gel tb-gel-silver` | Secondary buttons |
 | `tb-gel tb-gel-red` | Destructive buttons |
 | `tb-glass` | Tiles and chat replies |
+| `tb-satin` | Badges, alerts, highlighted rows and the open page in a sidebar |
+| `tb-row` | Rows in menus, lists and sidebars. For the highlighted row, add `data-highlighted:tb-satin` and `data-highlighted:tb-row-on` |
 | `tb-track` | The track of a switch or segmented control |
 | `tb-raised` | The raised thumb inside a track |
 | `tb-popup` | Menus, popovers and dialogs |

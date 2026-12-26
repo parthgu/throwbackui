@@ -120,7 +120,7 @@ function Command({
         <div
           data-slot="command"
           className={cn(
-            "flex max-h-full min-h-0 w-full flex-col overflow-hidden rounded-(--tb-radius-tile) border border-tb-line bg-tb-surface text-base tracking-(--tb-tracking) text-tb-ink",
+            "flex max-h-full min-h-0 w-full flex-col overflow-hidden rounded-(--tb-radius-tile) border border-tb-edge bg-tb-surface text-base tracking-(--tb-tracking) text-tb-ink",
             className,
           )}
           {...props}
@@ -353,7 +353,7 @@ function CommandItem({
         onSelect?.(own);
       }}
       className={cn(
-        "group/row flex min-h-10 cursor-default items-center gap-2.5 rounded-[calc(var(--tb-radius-tile)-6px)] px-3 py-1.5 wrap-anywhere outline-none select-none data-disabled:pointer-events-none data-disabled:opacity-50 data-highlighted:bg-tb-track forced-colors:data-highlighted:bg-[Highlight] forced-colors:data-highlighted:text-[HighlightText] forced-colors:data-highlighted:forced-color-adjust-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "tb-row group/row flex min-h-10 cursor-default items-center gap-2.5 rounded-[calc(var(--tb-radius-tile)-6px)] px-[11px] py-1.5 wrap-anywhere outline-none select-none data-disabled:pointer-events-none data-disabled:opacity-50 data-highlighted:tb-satin data-highlighted:tb-row-on [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className,
       )}
       {...props}

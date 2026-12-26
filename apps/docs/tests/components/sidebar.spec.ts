@@ -115,3 +115,23 @@ test("the corners of the search field share their center with those of the panel
   await trigger(page).click();
   await check("[data-slot=drawer-popup]");
 });
+
+test("the open page has the system colors in high contrast mode", async ({ page, browserName }) => {
+  test.skip(browserName === "webkit", "Safari has no high contrast mode.");
+  await page.emulateMedia({ forcedColors: "active" });
+  await page.goto("/preview/sidebar/basic");
+  const styles = (name: RegExp) =>
+    page.getByRole("link", { name }).evaluate((el) => {
+      const probe = document.createElement("i");
+      probe.style.cssText = "forced-color-adjust: none; background: Highlight; color: HighlightText";
+      document.body.append(probe);
+      const pick = ({ backgroundColor, color, backgroundImage }: CSSStyleDeclaration) => ({ backgroundColor, color, backgroundImage });
+      const found = [pick(getComputedStyle(el)), pick(getComputedStyle(probe))];
+      probe.remove();
+      return found;
+    });
+  const [open, system] = await styles(/Inbox/);
+  expect(open).toEqual(system);
+  const [other] = await styles(/Sent/);
+  expect(other!.backgroundColor).not.toBe(system!.backgroundColor);
+});

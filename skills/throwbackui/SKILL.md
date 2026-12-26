@@ -60,7 +60,7 @@ Don't guess a prop from memory. If a component is missing from the list, build i
 
 ## 4. Follow the design rules
 
-Controls are glossy. Everything else is flat.
+Controls are glossy. Badges, alerts and highlighted rows have a weak gradient called satin, which the components already include. Everything else is flat.
 
 - **One blue button per view.** `<Button>` is the main action. Every other button is `variant="secondary"` or `"outline"`, and `"ghost"` in dense layouts. `"destructive"` is only for deleting.
 - **Cards, tables, text and the page stay flat.** Don't put gloss or glass on a large surface.
