@@ -12,6 +12,11 @@
 - e1be67d: Date Picker reads a date as soon as it is completely typed, instead of when the input loses focus. Before, an error in the form went away while the submit button was being pressed. The button moved, and the click was lost.
   
   `onValueChange` is now called while typing, once the date is complete. A date that more digits could still change, such as `12/25/20`, is read when the input loses focus.
+- d18526d: The included docs explain how to connect a coding agent to the new MCP server at `https://throwbackui.com/mcp`.
+- 1d81e13: The included docs list the tokens that were missing from the Colors and Theming pages: `--tb-danger-soft`, `--tb-danger-soft-hover` and `--tb-tracking`.
+- 3af2af3: The components have their styles in projects that use Yarn's default Plug'n'Play mode. Before, Tailwind couldn't read the package there, so the classes were missing.
+  
+  The included docs list the install commands for pnpm, Yarn and Bun as well.
 
 ## 0.1.0
 
