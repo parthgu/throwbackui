@@ -37,12 +37,10 @@ export async function loadComponents() {
   }
 
   const known = new Set(names);
-  for (const component of components) {
-    const { name, group, related } = component;
+  for (const { name, group, related } of components) {
     if (!groups.includes(group)) throw new Error(`${name} is in an unknown group: ${group}.`);
     const missing = related.filter((other) => !known.has(other));
-    if (missing.length) console.warn(`${name} links to components that don't exist yet: ${missing}.`);
-    component.related = related.filter((other) => known.has(other));
+    if (missing.length) throw new Error(`${name} links to components that don't exist: ${missing}.`);
   }
   return components.sort(
     (a, b) =>

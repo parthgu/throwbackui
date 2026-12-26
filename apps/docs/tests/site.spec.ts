@@ -1,0 +1,150 @@
+// The home page, the menu, the search box and what every page shares. The docs pages are in docs.spec.ts.
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test, type Page } from "./test";
+import { lowTextContrast } from "./contrast";
+
+const phone = { width: 390, height: 844 };
+// Base UI puts unnamed buttons around an open popup in Safari, to keep VoiceOver inside.
+const problems = async (page: Page) =>
+  (await new AxeBuilder({ page }).exclude("[data-base-ui-focus-guard]").analyze()).violations;
+
+const errors: string[] = [];
+test.beforeEach(async ({ page }) => {
+  errors.length = 0;
+  page.on("pageerror", (error) => errors.push(String(error)));
+  page.on("console", (message) => {
+    if (message.type() === "error" || message.type() === "warning") errors.push(message.text());
+  });
+  // Base UI connects labels and controls in the browser, so wait for the scripts.
+  await page.goto("/");
+});
+test.afterEach(() => expect(errors).toEqual([]));
+
+test("home page is accessible, readable and never scrolls sideways", async ({ page }) => {
+  expect(await problems(page)).toEqual([]);
+  for (const width of [320, 390, 768, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth),
+      `at ${width}px`,
+    ).toBe(0);
+  }
+  expect(await lowTextContrast(page)).toEqual([]);
+});
+
+test("the menu goes to a page and closes", async ({ page }) => {
+  await page.setViewportSize(phone);
+  await page.getByRole("button", { name: "Open menu" }).click();
+  const menu = page.getByRole("dialog", { name: "Throwback UI" });
+  await expect(menu.locator("[data-slot=mobile-menu-row]").last()).toHaveCSS("opacity", "1");
+  expect(await problems(page)).toEqual([]);
+  await menu.getByRole("link", { name: "Bubble" }).click();
+  await expect(page).toHaveURL(/\/docs\/components\/bubble$/);
+  await expect(menu).toBeHidden();
+  await expect(page.getByRole("heading", { level: 1, name: "Bubble" })).toBeVisible();
+});
+
+test("search opens with a shortcut, and works by keyboard", async ({ page }) => {
+  await page.keyboard.press("ControlOrMeta+k");
+  const search = page.getByRole("dialog", { name: "Search the docs" });
+  const box = search.getByRole("combobox", { name: "Search the docs" });
+  await expect(box).toBeFocused();
+  await expect(search).toHaveCSS("opacity", "1");
+  expect(await problems(page)).toEqual([]);
+  const top = (await search.boundingBox())!.y;
+
+  await box.fill("switch");
+  await expect(search.getByRole("option").first()).toContainText("Switch");
+  // A shorter list must not move the box.
+  expect((await search.boundingBox())!.y).toBeCloseTo(top, 0);
+
+  await box.fill("qwerty");
+  await expect(search.getByText("Nothing found")).toBeVisible();
+
+  await box.fill("date pick");
+  await expect(search.getByRole("option").first()).toContainText("Date Picker");
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/\/docs\/components\/date-picker$/);
+  await expect(search).toBeHidden();
+});
+
+test("search closes with Escape and gives focus back", async ({ page }) => {
+  await page.setViewportSize(phone);
+  const button = page.getByRole("button", { name: "Search" });
+  await button.click();
+  await expect(page.getByRole("combobox")).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toBeHidden();
+  await expect(button).toBeFocused();
+});
+
+test("the chat answers", async ({ page }) => {
+  const log = page.getByRole("log", { name: "Example chat" });
+  await page.getByRole("textbox", { name: "Message" }).fill("Hello");
+  await page.keyboard.press("Enter");
+  await expect(log).toHaveAttribute("aria-busy", "true");
+  await expect(log).toContainText("comes from your own server.");
+  await expect(log).toHaveAttribute("aria-busy", "false");
+});
+
+test("the booking form asks for dates, and then goes through", async ({ page }) => {
+  const form = page.getByRole("form", { name: "Find a place to stay" });
+  await form.getByRole("button", { name: "Show places" }).click();
+  await expect(form.getByText("Pick your dates.")).toBeVisible();
+  const [from, to] = [form.getByRole("textbox").nth(0), form.getByRole("textbox").nth(1)];
+  await expect(from).toBeFocused();
+  await from.fill("1/12/2027");
+  await to.fill("1/15/2027");
+  await form.getByRole("button", { name: "Show places" }).click();
+  await expect(page.getByText("There are no real places to book here.")).toBeVisible();
+});
+
+test("a person can be removed from the team and brought back, or invited", async ({ page }) => {
+  const people = page.getByRole("listitem").filter({ hasText: "@example.com" });
+  await expect(people).toHaveCount(3);
+  await page.getByRole("button", { name: "Options for Omar Haddad" }).click();
+  await page.getByRole("menuitem", { name: "Remove" }).click();
+  await expect(people).toHaveCount(2);
+  await expect(page.getByRole("button", { name: "Invite someone" })).toBeFocused();
+  await page.getByRole("button", { name: "Undo" }).click();
+  await expect(people).toHaveCount(3);
+  await expect(page.getByRole("dialog", { name: "Omar Haddad was removed" })).toBeHidden();
+
+  await page.getByRole("button", { name: "Invite someone" }).click();
+  const dialog = page.getByRole("dialog", { name: "Invite someone" });
+  const email = dialog.getByRole("textbox", { name: "Email" });
+  await email.fill("omar@example.com");
+  await page.keyboard.press("Enter");
+  await expect(dialog.getByText("This person is already on the team.")).toBeVisible();
+  await email.fill("sam@example.com");
+  await page.keyboard.press("Enter");
+  await expect(dialog).toBeHidden();
+  await expect(people).toHaveCount(4);
+});
+
+test("the switch above the prices changes them", async ({ page }) => {
+  await page.getByRole("radio", { name: "Yearly" }).click();
+  await expect(page.getByText("$120")).toBeVisible();
+});
+
+test("the first Tab offers to skip the navigation", async ({ page, browserName }) => {
+  test.skip(browserName === "webkit", "Safari only tabs to links when a system setting is on.");
+  await page.goto("/docs/components/field");
+  await page.keyboard.press("Tab");
+  const skip = page.getByRole("link", { name: "Skip to content" });
+  await expect(skip).toBeFocused();
+  await expect(skip).toBeInViewport();
+  await page.keyboard.press("Enter");
+  await page.keyboard.press("Tab");
+  expect(await page.evaluate(() => Boolean(document.activeElement?.closest("main")))).toBe(true);
+});
+
+test("a page that doesn't exist has a way back", async ({ page }) => {
+  const answer = await page.goto("/docs/nothing-here");
+  expect(answer!.status()).toBe(404);
+  expect(await problems(page)).toEqual([]);
+  // The browser logs the 404 itself.
+  errors.length = 0;
+  await page.getByRole("link", { name: "Go to the home page" }).click();
+  await expect(page).toHaveURL("/");
+});

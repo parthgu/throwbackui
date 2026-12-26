@@ -1,27 +1,39 @@
 import type { ReactNode } from "react";
-import { Field } from "@base-ui/react/field";
-import { Bubble, BubbleContent } from "@throwbackui/react/bubble";
 import { Button, buttonVariants } from "@throwbackui/react/button";
-import { Input } from "@throwbackui/react/input";
+import { Card, CardContent, CardHeader, CardTitle } from "@throwbackui/react/card";
 import { SegmentedControl, SegmentedControlItem } from "@throwbackui/react/segmented-control";
-import { Tile, TileDescription, TileMedia, TileTitle } from "@throwbackui/react/tile";
-import { Chat } from "@/components/chat";
-import { FeedbackForm } from "@/components/feedback-form";
-import { CalendarExamples, DatePickerExamples } from "@/components/date-examples";
-import { ArrowIcon, DownloadIcon, PlanIcon, PlusIcon } from "@/components/icons";
-import { LoadingButton } from "@/components/loading-button";
-import { PLAN, REPO } from "@/components/site";
+import { Switch } from "@throwbackui/react/switch";
+import { Toaster } from "@throwbackui/react/toast";
+import Link from "next/link";
+import { Code } from "@/components/docs/code";
+import { Install } from "@/components/docs/install";
+import { Chat } from "@/components/home/chat";
+import { Plans } from "@/components/home/plans";
+import { Settings } from "@/components/home/settings";
+import { Stay } from "@/components/home/stay";
+import { Team } from "@/components/home/team";
+import { REPO } from "@/components/site";
 import { SiteHeader } from "@/components/site-header";
-import { MenuPicture, SiteMenu } from "@/components/site-menu";
+import { MenuPicture } from "@/components/site-menu";
+import release from "@/generated/release.json";
+import { allComponents } from "@/lib/components";
 
 export const metadata = { alternates: { canonical: "/" } };
 
+const usage = `import { Button } from "@throwbackui/react/button";
+
 export default function Page() {
+  return <Button>Save changes</Button>;
+}`;
+
+export default function Page() {
+  const groups = [...new Set(allComponents.map(({ group }) => group))];
+
   return (
     <>
       <SiteHeader />
 
-      <main id="top">
+      <main id="content">
         <section className="mx-auto max-w-6xl px-5 pt-16 pb-14 md:pt-24 md:pb-20">
           <h1 className="max-w-3xl text-5xl leading-[1.04] font-medium tracking-[-0.04em] text-balance md:text-7xl">
             React components in soft glass
@@ -31,285 +43,190 @@ export default function Page() {
             for the main action.
           </p>
           <div className="mt-8 flex flex-wrap gap-2.5">
-            <a href="#components" className={buttonVariants()}>
-              See the components
-            </a>
-            <a href={REPO} className={buttonVariants({ variant: "secondary" })}>
-              View on GitHub
-            </a>
+            <Link href="/docs/quick-start" className={buttonVariants()}>
+              Get started
+            </Link>
+            <Link href="/docs/components" className={buttonVariants({ variant: "secondary" })}>
+              See all components
+            </Link>
           </div>
         </section>
 
-        <section aria-label="In use" className="mx-auto grid max-w-6xl gap-5 px-5 md:grid-cols-2 lg:grid-cols-[360px_1fr_1fr]">
-          <div className="hidden justify-center md:flex md:max-lg:row-span-2">
+        <section aria-label="Example screens" className="mx-auto grid max-w-6xl gap-5 px-5 md:grid-cols-2 lg:grid-cols-3">
+          <div className="hidden justify-center md:flex">
             <MenuPicture />
           </div>
-          <Card title="A short chat">
+          <Screen title="A short chat">
             <Chat />
-          </Card>
-          <Card title="Send feedback" id="feedback">
-            <FeedbackForm />
-          </Card>
+          </Screen>
+          <Screen title="Find a place to stay">
+            <Stay />
+          </Screen>
+          <Screen title="Your team" className="lg:col-span-2">
+            <Team />
+          </Screen>
+          <Screen title="Notifications" className="max-lg:md:col-span-2">
+            <Settings />
+          </Screen>
         </section>
 
-        <div id="components" className="mx-auto mt-20 max-w-6xl px-5 md:mt-28">
-          <h2 className="mb-10 text-4xl font-medium tracking-[-0.035em] md:text-5xl">Eight components</h2>
+        <Section title="A pricing page" text="Only an example. Throwback UI is free and open source.">
+          <Plans />
+        </Section>
 
-          <Section
-            id="button"
-            title="Button"
-            description="Blue is the main action, silver is any other, and red deletes. Flat ones are for quiet or crowded places."
-          >
-            <Row label="Variants">
-              <Button>Default</Button>
-              <Button variant="secondary">Secondary</Button>
-              <Button variant="outline">Outline</Button>
-              <Button variant="ghost">Ghost</Button>
-              <Button variant="destructive">Destructive</Button>
-              <Button variant="link">Link</Button>
-            </Row>
-            <Row label="Sizes">
-              <Button variant="secondary" size="xs">Extra small</Button>
-              <Button variant="secondary" size="sm">Small</Button>
-              <Button variant="secondary">Default</Button>
-              <Button variant="secondary" size="lg">Large</Button>
-            </Row>
-            <Row label="Icons, loading and disabled">
-              <Button variant="secondary">
-                Next
-                <ArrowIcon />
-              </Button>
-              <Button variant="secondary" size="icon" aria-label="Add">
-                <PlusIcon />
-              </Button>
-              <LoadingButton />
-              <Button loading>Saving</Button>
-              <Button disabled>Disabled</Button>
-            </Row>
-          </Section>
-
-          <Section
-            id="input"
-            title="Input"
-            description="Flat and white, with an edge you can always see."
-          >
-            <div className="grid grid-cols-[repeat(auto-fit,minmax(210px,1fr))] gap-6">
-              <Field.Root className="flex flex-col gap-1.5">
-                <Field.Label className="w-fit font-medium">Project name</Field.Label>
-                <Input placeholder="My app" autoComplete="off" />
-                <Field.Description className="text-sm text-tb-ink-muted">
-                  You can change this later.
-                </Field.Description>
-              </Field.Root>
-              <Field.Root invalid className="flex flex-col gap-1.5">
-                <Field.Label className="w-fit font-medium">Package name</Field.Label>
-                <Input defaultValue="My App" autoComplete="off" />
-                <Field.Error match className="text-sm text-tb-danger">
-                  Use lowercase letters and no spaces.
-                </Field.Error>
-              </Field.Root>
-              <Field.Root disabled className="flex flex-col gap-1.5">
-                <Field.Label className="w-fit font-medium">License</Field.Label>
-                <Input defaultValue="MIT" />
-                <Field.Description className="text-sm text-tb-ink-muted">
-                  Set by the project.
-                </Field.Description>
-              </Field.Root>
-            </div>
-          </Section>
-
-          <Section
-            id="segmented-control"
-            title="Segmented Control"
-            description="One choice out of a few. The white thumb slides to it, and arrow keys work."
-          >
-            <Row>
-              <SegmentedControl defaultValue="week" aria-label="Range">
-                <SegmentedControlItem value="day">Day</SegmentedControlItem>
-                <SegmentedControlItem value="week">Week</SegmentedControlItem>
-                <SegmentedControlItem value="month">Month</SegmentedControlItem>
-              </SegmentedControl>
-              <SegmentedControl defaultValue="npm" aria-label="Install with" disabled>
-                <SegmentedControlItem value="npm">npm</SegmentedControlItem>
-                <SegmentedControlItem value="shadcn">shadcn</SegmentedControlItem>
-              </SegmentedControl>
-            </Row>
-          </Section>
-
-          <Section
-            id="tile"
-            title="Tile"
-            description="A big link or button. Pill, default and tall, made to sit close together."
-          >
-            <div className="tb-dots grid max-w-xl grid-cols-2 gap-1.5 rounded-[40px] border border-tb-line p-5 sm:grid-cols-3">
-              <Tile size="tall" render={<a href="#bubble" />}>
-                <TileMedia className="bg-tb-soft p-3">
-                  <span aria-hidden="true" className="tb-gel relative isolate h-9 w-20 rounded-[18px] rounded-ee-md" />
-                </TileMedia>
-                <span>
-                  <TileTitle>Tall</TileTitle>
-                  <TileDescription>With media</TileDescription>
-                </span>
-              </Tile>
-              <div className="grid gap-1.5">
-                <Tile size="pill" render={<a href="#install" />}>
-                  <DownloadIcon />
-                  Pill
-                </Tile>
-                <Tile size="pill" render={<a href={PLAN} />}>
-                  <PlanIcon />
-                  Pill
-                </Tile>
-                <Tile size="pill" disabled>
-                  Disabled
-                </Tile>
+        <Section title="Three rules" text="They keep a screen calm, however much is on it.">
+          <div className="grid gap-x-4 gap-y-10 md:grid-cols-3 lg:gap-x-5">
+            <Rule
+              title="Glass is for small controls"
+              text="Anything you press or switch has a highlight, a thin edge and a soft shadow."
+            >
+              <div className="flex flex-col items-center gap-4">
+                <SegmentedControl defaultValue="week" aria-label="Range">
+                  <SegmentedControlItem value="day">Day</SegmentedControlItem>
+                  <SegmentedControlItem value="week">Week</SegmentedControlItem>
+                  <SegmentedControlItem value="month">Month</SegmentedControlItem>
+                </SegmentedControl>
+                <div className="flex gap-4">
+                  <Switch defaultChecked aria-label="First switch" />
+                  <Switch aria-label="Second switch" />
+                </div>
               </div>
-              <div className="col-span-2 grid grid-cols-2 gap-1.5 sm:col-span-1 sm:grid-cols-1">
-                <Tile render={<a href="#button" />}>Default</Tile>
-                <Tile render={<a href="#input" />}>Default</Tile>
+            </Rule>
+            <Rule
+              title="Large things stay flat"
+              text="Pages, cards and text never shine, so the controls are easy to find."
+            >
+              <Card size="sm" className="w-full max-w-50 lg:max-w-60">
+                <CardHeader>
+                  <CardTitle>Storage</CardTitle>
+                </CardHeader>
+                <CardContent className="text-sm text-tb-ink-muted">41 of 100 GB is in use.</CardContent>
+              </Card>
+            </Rule>
+            <Rule title="One blue button at a time" text="It marks the main action. Everything next to it is silver or flat.">
+              <div className="flex gap-2.5">
+                <Button variant="secondary">Cancel</Button>
+                <Button>Publish</Button>
               </div>
+            </Rule>
+          </div>
+          <Link href="/docs/design-principles" className={buttonVariants({ variant: "outline", className: "mt-10" })}>
+            Read the design principles
+          </Link>
+        </Section>
+
+        <Section
+          id="install"
+          title="Two ways to install"
+          text="Copy the source into your project with shadcn, or add the npm package. You get the same components."
+        >
+          <div className="grid gap-5 lg:grid-cols-2">
+            <div className="flex min-w-0 flex-col gap-3">
+              <Install name="button" />
+              <Code code={usage} />
             </div>
-          </Section>
+            <Card>
+              <CardHeader>
+                <CardTitle>
+                  <h3>Working with a coding agent?</h3>
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="flex flex-1 flex-col gap-4">
+                <p className="leading-relaxed text-tb-ink-muted">
+                  This skill teaches it which component to use when, and how the parts fit together.
+                </p>
+                <Code lang="bash" code="npx skills add parthgu/throwbackui" />
+                <p className="mt-auto leading-relaxed text-tb-ink-muted">
+                  Every page also has a plain text version. Start with <A href="/llms.txt">llms.txt</A>, or
+                  set up the <A href="/docs/agents/mcp">MCP server</A>.
+                </p>
+              </CardContent>
+            </Card>
+          </div>
+        </Section>
 
-          <Section
-            id="mobile-menu"
-            title="Mobile Menu"
-            description="A full screen menu made of tiles. Escape closes it, and focus goes back to the button that opened it."
-          >
-            <Row>
-              <SiteMenu trigger={<Button variant="secondary">Open the menu</Button>} />
-            </Row>
-          </Section>
-
-          <Section
-            id="bubble"
-            title="Bubble"
-            description="Blue for your side, glass for the reply. The tighter corner shows who is speaking."
-          >
-            <div className="flex max-w-xl flex-col gap-3">
-              <Bubble align="end">
-                <BubbleContent>Default, on the end side</BubbleContent>
-              </Bubble>
-              <Bubble variant="secondary">
-                <BubbleContent>
-                  Secondary, on the start side. A longer reply wraps at 80% of the width, and the
-                  light along the edges stays the same however tall it gets.
-                </BubbleContent>
-              </Bubble>
-              <Bubble variant="tinted" align="end">
-                <BubbleContent>Tinted</BubbleContent>
-              </Bubble>
-              <Bubble variant="muted">
-                <BubbleContent>Muted</BubbleContent>
-              </Bubble>
-              <Bubble variant="outline">
-                <BubbleContent>Outline</BubbleContent>
-              </Bubble>
-              <Bubble variant="destructive">
-                <BubbleContent>Destructive, for a message that failed</BubbleContent>
-              </Bubble>
-              <Bubble variant="ghost">
-                <BubbleContent>Ghost, for long replies with no frame</BubbleContent>
-              </Bubble>
-            </div>
-          </Section>
-
-          <Section
-            id="calendar"
-            title="Calendar"
-            description="One day or a range. The days stay flat, and only the picked ones are blue. A dot marks today."
-          >
-            <CalendarExamples />
-          </Section>
-
-          <Section
-            id="date-picker"
-            title="Date Picker"
-            description="Type the date the way you write it, or pick it from the calendar. A range has a box for each end."
-          >
-            <DatePickerExamples />
-          </Section>
-
-          <Section
-            id="install"
-            title="Install"
-            description="Add one component at a time with shadcn. The code lands in your project, so you can change it. An npm package comes with v0.1."
-          >
-            <Command name="shadcn">npx shadcn@latest add parthgu/throwbackui/button</Command>
-            <p className="max-w-xl leading-relaxed text-tb-ink-muted">
-              You need React 19, Tailwind CSS 4 and a project where{" "}
-              <code className="font-mono text-sm tracking-normal">shadcn init</code> has run. It adds a
-              Button of its own, so say yes when shadcn asks to replace it.
-            </p>
-          </Section>
-        </div>
+        <Section
+          id="components"
+          title={`${allComponents.length} components`}
+          text="Where shadcn/ui has the same component, the name, parts and props match."
+        >
+          <div className="columns-2 gap-5 md:columns-4">
+            {groups.map((group) => (
+              <div key={group} className="mb-8 break-inside-avoid">
+                <h3 className="mb-3 text-tb-ink-muted">{group}</h3>
+                <ul className="flex flex-col items-start gap-2 text-lg">
+                  {allComponents
+                    .filter((component) => component.group === group)
+                    .map(({ name, title }) => (
+                      <li key={name}>
+                        <Link
+                          href={`/docs/components/${name}`}
+                          className="rounded-md font-medium underline-offset-4 outline-tb-ring hover:underline focus-visible:outline-2 focus-visible:outline-offset-3"
+                        >
+                          {title}
+                        </Link>
+                      </li>
+                    ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </Section>
       </main>
 
-      <footer className="mx-auto mt-10 max-w-6xl px-5 text-sm text-tb-ink-muted">
+      <footer className="mx-auto mt-24 max-w-6xl px-5 text-sm text-tb-ink-muted md:mt-32">
         <div className="flex flex-wrap justify-between gap-x-8 gap-y-2 border-t border-tb-line py-8">
-          <span>Throwback UI is MIT licensed.</span>
-          <span>Early preview. Everything here can still change.</span>
+          <span>
+            Throwback UI is MIT licensed. {release.unreleased ? "It is an early preview, so things can still change." : ""}
+          </span>
+          <A href={REPO}>GitHub</A>
         </div>
       </footer>
+      <Toaster />
     </>
   );
 }
 
-function Card({ title, id, children }: { title: string; id?: string; children: ReactNode }) {
+function A({ href, children }: { href: string; children: ReactNode }) {
   return (
-    <div id={id} className="flex flex-col gap-6 rounded-3xl border border-tb-line bg-tb-surface p-6">
-      <h2 className="text-xl font-medium">{title}</h2>
-      <div className="flex-1">{children}</div>
-    </div>
+    <a
+      href={href}
+      className="rounded-sm text-tb-link underline underline-offset-4 outline-tb-ring focus-visible:outline-2 focus-visible:outline-offset-3"
+    >
+      {children}
+    </a>
   );
 }
 
-function Section({
-  id,
-  title,
-  description,
-  children,
-}: {
-  id: string;
-  title: string;
-  description: string;
-  children: ReactNode;
-}) {
+function Screen({ title, className, children }: { title: string; className?: string; children: ReactNode }) {
   return (
-    <section
-      id={id}
-      aria-labelledby={`${id}-title`}
-      className="grid gap-x-10 gap-y-7 border-t border-tb-line py-10 md:grid-cols-[260px_1fr] md:py-14"
-    >
-      <div>
-        <h3 id={`${id}-title`} className="text-2xl font-medium">
-          {title}
-        </h3>
-        <p className="mt-2 max-w-sm leading-relaxed text-pretty text-tb-ink-muted">{description}</p>
-      </div>
-      <div className="flex min-w-0 flex-col gap-8">{children}</div>
+    <Card className={className}>
+      <CardHeader>
+        <CardTitle>
+          <h2>{title}</h2>
+        </CardTitle>
+      </CardHeader>
+      <CardContent className="flex-1">{children}</CardContent>
+    </Card>
+  );
+}
+
+function Section({ id, title, text, children }: { id?: string; title: string; text: string; children: ReactNode }) {
+  return (
+    <section id={id} className="mx-auto mt-24 max-w-6xl px-5 md:mt-32">
+      <h2 className="text-4xl font-medium tracking-[-0.035em] md:text-5xl">{title}</h2>
+      <p className="mt-3 mb-10 max-w-xl text-lg leading-relaxed text-pretty text-tb-ink-muted">{text}</p>
+      {children}
     </section>
   );
 }
 
-function Row({ label, children }: { label?: string; children: ReactNode }) {
+function Rule({ title, text, children }: { title: string; text: string; children: ReactNode }) {
   return (
     <div>
-      {label ? <h4 className="mb-3 text-sm text-tb-ink-muted">{label}</h4> : null}
-      <div className="flex flex-wrap items-center gap-3">{children}</div>
-    </div>
-  );
-}
-
-function Command({ name, children }: { name: string; children: string }) {
-  return (
-    <div className="min-w-0">
-      <h4 className="mb-2 font-medium">{name}</h4>
-      <pre
-        className="rounded-xl border border-tb-line bg-tb-surface px-4 py-3 font-mono text-sm tracking-normal wrap-anywhere whitespace-pre-wrap"
-      >
-        {children}
-      </pre>
+      <div className="tb-dots flex h-52 items-center justify-center rounded-3xl border border-tb-line px-2">{children}</div>
+      <h3 className="mt-5 text-xl font-medium">{title}</h3>
+      <p className="mt-1.5 max-w-sm leading-relaxed text-pretty text-tb-ink-muted">{text}</p>
     </div>
   );
 }
