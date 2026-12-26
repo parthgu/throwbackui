@@ -283,6 +283,23 @@ Use something else:
 - For a long form, or a decision that has to be made before going on, use Dialog.
 - For a date, use Date Picker. It is a Popover with a Calendar already inside.
 
+### Toast (`toast`)
+
+A short message about something that just happened, which goes away by itself.
+
+Use it when:
+
+- Confirm something that is not visible on the page, such as a copied link or a sent invitation.
+- Offer Undo right after an action, instead of asking for confirmation before it.
+- Follow a task in the background from start to finish with `toast.promise`.
+
+Use something else:
+
+- For a mistake in a form, show the text next to the field. A toast is gone before it is fixed.
+- For something that needs an answer, use Dialog.
+- When the result is already visible on the page, show nothing.
+- Don't put the only way to do something in a toast, because it disappears.
+
 ### Tooltip (`tooltip`)
 
 A small label that appears when you point at a control or move to it with the keyboard.
