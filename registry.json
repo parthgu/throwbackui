@@ -511,6 +511,25 @@
       ]
     },
     {
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "Accordion",
+      "description": "A list of headings that open to show the text under them.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "parthgu/throwbackui/theme"
+      ],
+      "files": [
+        {
+          "path": "packages/react/src/components/accordion/accordion.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "mobile-menu",
       "type": "registry:ui",
       "title": "Mobile Menu",

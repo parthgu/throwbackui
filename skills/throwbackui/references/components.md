@@ -267,6 +267,23 @@ Use something else:
 
 ## Navigation
 
+### Accordion (`accordion`)
+
+A list of headings that open to show the text under them.
+
+Use it when:
+
+- A list of questions and answers, where most people need one or two of the answers.
+- Extra details that would make a page too long, such as delivery and returns on a product page.
+- Groups of settings or filters in a narrow column.
+
+Use something else:
+
+- When most people need all of the text, show it under normal headings.
+- When the parts are equally important and only one is needed at a time, use Tabs.
+- For a list of actions, use Dropdown Menu.
+- Don't put an accordion inside another one. Give the part its own page.
+
 ### Mobile Menu (`mobile-menu`)
 
 A full screen phone menu made of tiles.
