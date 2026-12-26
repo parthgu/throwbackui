@@ -11,7 +11,7 @@ const problems = async (page: Page) =>
 const errors: string[] = [];
 test.beforeEach(async ({ page }) => {
   errors.length = 0;
-  page.on("pageerror", (error) => errors.push(String(error)));
+  page.on("pageerror", (error) => errors.push(`${error}\n${error.stack}`));
   page.on("console", (message) => {
     // Firefox gives this advice whenever a popup follows its button while the page scrolls.
     if (message.text().includes("scroll-linked positioning effect")) return;
@@ -65,6 +65,32 @@ test("the main menu opens, works by keyboard and closes on the way to a page", a
   await link.click();
   await expect(page).toHaveURL(/\/docs\/components\/date-picker$/);
   await expect(components).toHaveAttribute("aria-expanded", "false");
+});
+
+test("a link to another page opens it at the top", async ({ page }) => {
+  const header = page.getByRole("banner");
+  // How far down the page is while it settles. It can start at the top and then scroll away.
+  const furthest = () =>
+    page.evaluate(async () => {
+      let y = 0;
+      for (let frame = 0; frame < 30; frame++) {
+        await new Promise(requestAnimationFrame);
+        y = Math.max(y, scrollY);
+      }
+      return y;
+    });
+  for (const start of [0, 900]) {
+    await page.goto("/docs/components/button");
+    await page.evaluate((top) => scrollTo({ top, behavior: "instant" }), start);
+    await header.getByRole("link", { name: "Throwback UI" }).click();
+    await expect(page.getByRole("heading", { level: 1, name: "Glossy React components" })).toBeAttached();
+    expect(await furthest(), `home page, from ${start}px down`).toBe(0);
+
+    await page.evaluate((top) => scrollTo({ top, behavior: "instant" }), start);
+    await page.getByRole("main").getByRole("link", { name: "Get started" }).first().dispatchEvent("click");
+    await expect(page.getByRole("heading", { level: 1, name: "Quick start" })).toBeAttached();
+    expect(await furthest(), `docs page, from ${start}px down`).toBe(0);
+  }
 });
 
 test("the tiles at the top work", async ({ page }) => {

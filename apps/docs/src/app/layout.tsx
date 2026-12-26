@@ -26,7 +26,14 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" data-install="shadcn" className={`${inter.variable} ${figtree.variable}`} suppressHydrationWarning>
+    <html
+      lang="en"
+      data-install="shadcn"
+      // Links inside a page scroll smoothly. This tells Next.js to open a new page at the top right away.
+      data-scroll-behavior="smooth"
+      className={`${inter.variable} ${figtree.variable}`}
+      suppressHydrationWarning
+    >
       <head>
         <script dangerouslySetInnerHTML={{ __html: installScript }} />
       </head>
