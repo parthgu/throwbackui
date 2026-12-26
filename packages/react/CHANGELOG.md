@@ -1,5 +1,45 @@
 # @throwbackui/react
 
+## 0.6.0
+
+### Minor Changes
+
+- f4c47d9: There are ten new components, with the parts and props of shadcn/ui:
+  
+  - Breadcrumb: links to the levels above the current page.
+  - Pagination: links to the pages of a list. A link without an `href` is disabled.
+  - Sidebar: the navigation of an app. It closes completely or down to its icons, and opens as a drawer on phones.
+  - Separator: a line between two pieces of content.
+  - Scroll Area: a scrolling container with the same scroll bars in every browser.
+  - Alert: a message on the page, with an optional button.
+  - Progress: a bar for a task, also without a known length. It has a flat variant for tables.
+  - Skeleton: a placeholder for content that is still loading.
+  - Table: rows and columns of data. The plain variant goes inside a Card or a Window.
+  - Kbd: a key or a keyboard shortcut.
+- 2558c7c: There are seven new components, with the parts and main props of shadcn/ui:
+  
+  - Alert Dialog: a question the user has to answer first. A click outside doesn't close it.
+  - Drawer: a panel that slides in from an edge of the screen and can be swiped away. It can stop at several heights.
+  - Hover Card: a preview of a link on hover or keyboard focus.
+  - Context Menu: a menu that opens with a right click or a long press.
+  - Menubar: a row of menus for the commands of an app.
+  - Command: a search field with a list of commands, also in a dialog. It runs on Base UI and doesn't need the `cmdk` package.
+  - Combobox: an input that filters a list of options, to pick one or several.
+- 1de730a: There are six new components:
+  
+  - Window: a frame with a title bar, for a screenshot, an editor or a demo.
+  - Toggle: a button that stays pressed. It has the variants and sizes of Toggle Group.
+  - Input Group: an input or a text area with an icon, text or buttons inside its border.
+  - Number Field: a number input with buttons to change the value.
+  - Input OTP: one box for each character of a code. It has the parts and main props of shadcn/ui and doesn't need the `input-otp` package.
+  - Toolbar: a row of controls that takes one Tab stop. The arrow keys move between the controls.
+  
+  The new `--tb-window-*` tokens are the colors of the three dots in the title bar of a Window.
+
+### Patch Changes
+
+- 6229a6e: The blue of buttons and selected days is slightly darker in the dark theme, so the text keeps a contrast of 4.5:1 while the pointer is on them.
+
 ## 0.5.0
 
 ### Minor Changes
