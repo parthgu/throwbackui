@@ -116,10 +116,24 @@ if (!credited.includes(`${adapted.at(-1)} are adapted from [shadcn/ui]`)) {
   throw new Error(`${licenses} has lost its line about shadcn/ui.`);
 }
 
+// The README links to every component, under the picture of its group.
+const readme = "README.md";
+const listed = read(readme)
+  .replace(/(<!-- components: (.+?) -->)[^]*?( *<!-- \/components -->)/g, (_, open, names, close) => {
+    const links = components
+      .filter(({ group }) => names.split(", ").includes(group))
+      .map(({ name, title }) => `      <a href="https://throwbackui.com/docs/components/${name}">${title}</a>`);
+    return `${open}\n${links.join(" ·\n")}\n${close}`;
+  })
+  .replace(/(<!-- count -->)\d+/, `$1${components.length}`);
+const unlisted = components.filter(({ name }) => !listed.includes(`/docs/components/${name}"`));
+if (unlisted.length) throw new Error(`${readme} has no place for the group of ${unlisted.map(({ title }) => title)}.`);
+
 if (mode === "--check") {
   const old = [
     ["registry.json", github],
     [licenses, credited],
+    [readme, listed],
   ].filter(([path, content]) => read(path) !== content);
   if (old.length) {
     console.error(`${old.map(([path]) => path).join(" and ")} out of date. Run \`pnpm registry\`.`);
@@ -141,4 +155,5 @@ if (mode === "--check") {
 } else {
   writeFileSync(join(root, "registry.json"), github);
   writeFileSync(join(root, licenses), credited);
+  writeFileSync(join(root, readme), listed);
 }
