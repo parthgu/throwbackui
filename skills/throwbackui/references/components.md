@@ -265,6 +265,25 @@ Use something else:
 - For a long form, or a decision that has to be made before going on, use Dialog.
 - For a date, use Date Picker. It is a Popover with a Calendar already inside.
 
+## Menus
+
+### Dropdown Menu (`dropdown-menu`)
+
+A list of actions or settings that opens from a button.
+
+Use it when:
+
+- Keep actions that are used less often out of sight, behind a button with an icon or a name.
+- Collect the links of an account: profile, billing and signing out.
+- Let people turn settings of a view on and off without leaving it.
+
+Use something else:
+
+- To pick a value in a form, use Select.
+- For two to five choices that fit on the page, use Segmented Control or Radio Group.
+- For text, fields or anything else that is not a list of actions, use Popover.
+- Don't hide the main action of a page in a menu. Use Button.
+
 ## Navigation
 
 ### Accordion (`accordion`)
