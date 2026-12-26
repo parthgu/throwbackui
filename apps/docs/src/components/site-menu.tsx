@@ -13,19 +13,20 @@ import {
   MobileMenuTrigger,
 } from "@throwbackui/react/mobile-menu";
 import { Tile, TileDescription, TileMedia, TileTitle, type TileProps } from "@throwbackui/react/tile";
-import { CloseIcon, DownloadIcon, FeedbackIcon, PlanIcon } from "./icons";
-import { PLAN, REPO } from "./site";
+import { BotIcon, DownloadIcon, LayoutGridIcon, XIcon } from "lucide-react";
+import Link from "next/link";
+import { REPO } from "./site";
 
 type RowComponent = ComponentType<ComponentProps<"div">>;
 
 /** The rows are shared by the real menu and the picture of it on wide screens. */
 function MenuRows({ Row, Item }: { Row: RowComponent; Item: ComponentType<TileProps> }) {
-  const link = (href: string) => <a href={href} />;
+  const page = (name: string) => <Link href={`/docs/${name}`} />;
 
   return (
     <>
       <Row>
-        <Item size="tall" render={link("#calendar")}>
+        <Item size="tall" render={page("components/calendar")}>
           <TileMedia className="bg-tb-soft">
             <MonthArt />
           </TileMedia>
@@ -35,31 +36,31 @@ function MenuRows({ Row, Item }: { Row: RowComponent; Item: ComponentType<TilePr
           </span>
         </Item>
         <div className="grid gap-1.5">
-          <Item size="pill" render={link("#install")}>
+          <Item size="pill" render={page("quick-start")}>
             <DownloadIcon />
-            Install
+            Get started
           </Item>
-          <Item size="pill" render={link(PLAN)}>
-            <PlanIcon />
-            Plan
+          <Item size="pill" render={page("components")}>
+            <LayoutGridIcon />
+            Browse all
           </Item>
-          <Item size="pill" render={link("#feedback")}>
-            <FeedbackIcon />
-            Feedback
+          <Item size="pill" render={page("agents/skill")}>
+            <BotIcon />
+            For agents
           </Item>
         </div>
       </Row>
       <Row>
-        <Item render={link("#button")}>Button</Item>
-        <Item render={link("#segmented-control")}>Segmented</Item>
+        <Item render={page("components/button")}>Button</Item>
+        <Item render={page("components/dialog")}>Dialog</Item>
       </Row>
       <Row>
-        <Item render={link("#input")}>Input</Item>
-        <Item render={link("#bubble")}>Bubble</Item>
-        <Item render={link("#tile")}>Tile</Item>
+        <Item render={page("components/input")}>Input</Item>
+        <Item render={page("components/bubble")}>Bubble</Item>
+        <Item render={page("components/tile")}>Tile</Item>
       </Row>
       <Row>
-        <Item variant="primary" size="pill" className="justify-center" render={link(REPO)}>
+        <Item size="pill" className="justify-center" render={<a href={REPO} />}>
           View on GitHub
         </Item>
       </Row>
@@ -90,7 +91,7 @@ export function SiteMenu({ trigger }: { trigger: ReactElement }) {
         <MobileMenuHeader>
           <MobileMenuTitle>Throwback UI</MobileMenuTitle>
           <MobileMenuClose render={<Button variant="secondary" size="icon" aria-label="Close menu" />}>
-            <CloseIcon />
+            <XIcon />
           </MobileMenuClose>
         </MobileMenuHeader>
         <MenuRows Row={MobileMenuRow} Item={MobileMenuTile} />
@@ -109,12 +110,12 @@ export function MenuPicture() {
     <div
       inert
       aria-hidden="true"
-      className="tb-dots flex w-full max-w-90 flex-col self-start gap-1.5 rounded-[40px] border border-tb-line bg-tb-canvas p-5"
+      className="tb-dots flex w-full max-w-90 flex-col gap-1.5 rounded-[40px] border border-tb-line bg-tb-canvas p-5"
     >
       <div className="mb-1.5 flex items-center justify-between pl-1">
         <span className="text-lg font-medium">Throwback UI</span>
         <Button variant="secondary" size="icon" tabIndex={-1}>
-          <CloseIcon />
+          <XIcon />
         </Button>
       </div>
       <MenuRows Row={StillRow} Item={Tile} />
