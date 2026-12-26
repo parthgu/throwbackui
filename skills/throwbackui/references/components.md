@@ -498,3 +498,19 @@ Use something else:
 - For news that comes and goes, such as "Saved", use Toast.
 - For a note about a control, use Tooltip.
 - For content that nobody said, use Card.
+
+### Prompt Input (`prompt-input`)
+
+The box where someone writes to an assistant, with a send button that also stops the answer.
+
+Use it when:
+
+- Someone writes to an AI assistant or in a chat, where Enter sends and the text can be long.
+- Pass `status` and `onStop` while an answer is being written, so it can be stopped.
+- Put a few quiet buttons in the footer, such as attaching a file or picking a model. Use the ghost variant for them, so the blue one stays the main action.
+
+Use something else:
+
+- For a search or a single line in a form, use Input.
+- For long text in a form, where Enter should make a new line, use Textarea.
+- For the messages themselves, use Bubble.

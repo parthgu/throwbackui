@@ -761,6 +761,26 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "prompt-input",
+      "type": "registry:ui",
+      "title": "Prompt Input",
+      "description": "The box where someone writes to an assistant, with a send button that also stops the answer.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "parthgu/throwbackui/theme",
+        "parthgu/throwbackui/button"
+      ],
+      "files": [
+        {
+          "path": "packages/react/src/components/prompt-input/prompt-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }
