@@ -90,6 +90,12 @@
           "--tb-link": "#0a4fc0",
           "--tb-soft": "#e3eeff",
           "--tb-soft-hover": "#d3e4ff",
+          "--tb-window-red": "#fb9c93",
+          "--tb-window-red-edge": "#98261f",
+          "--tb-window-yellow": "#f7cc6a",
+          "--tb-window-yellow-edge": "#80560b",
+          "--tb-window-green": "#8fd494",
+          "--tb-window-green-edge": "#23682f",
           "--tb-thumb-top": "#ffffff",
           "--tb-thumb-end": "#f1f2f5",
           "--tb-thumb-edge": "#b9bec7",
@@ -166,6 +172,12 @@
           "--tb-link": "#8ab8ff",
           "--tb-soft": "#1b3058",
           "--tb-soft-hover": "#223c6c",
+          "--tb-window-red": "#c94335",
+          "--tb-window-red-edge": "#ff9a8f",
+          "--tb-window-yellow": "#a97716",
+          "--tb-window-yellow-edge": "#f3cb6e",
+          "--tb-window-green": "#2f8445",
+          "--tb-window-green-edge": "#8bdc99",
           "--tb-thumb-top": "#565c67",
           "--tb-thumb-end": "#434852",
           "--tb-thumb-edge": "#6d7480",
@@ -287,6 +299,18 @@
       ]
     },
     {
+      "name": "use-early-text",
+      "type": "registry:hook",
+      "title": "useEarlyText",
+      "description": "Keeps text that was typed before the page was ready. Installed with Number Field and Input OTP.",
+      "files": [
+        {
+          "path": "packages/react/src/hooks/use-early-text.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
@@ -328,6 +352,26 @@
       ]
     },
     {
+      "name": "toggle",
+      "type": "registry:ui",
+      "title": "Toggle",
+      "description": "A button that stays pressed until you press it again.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "class-variance-authority@^0.7.1",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "parthgu/throwbackui/theme"
+      ],
+      "files": [
+        {
+          "path": "packages/react/src/components/toggle/toggle.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "toggle-group",
       "type": "registry:ui",
       "title": "Toggle Group",
@@ -338,7 +382,8 @@
         "cn@^0.5.2"
       ],
       "registryDependencies": [
-        "parthgu/throwbackui/theme"
+        "parthgu/throwbackui/theme",
+        "parthgu/throwbackui/toggle"
       ],
       "files": [
         {
@@ -403,6 +448,72 @@
       "files": [
         {
           "path": "packages/react/src/components/input/input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input-group",
+      "type": "registry:ui",
+      "title": "Input Group",
+      "description": "An input or textarea with icons, text or buttons inside the same box.",
+      "dependencies": [
+        "class-variance-authority@^0.7.1",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "parthgu/throwbackui/theme",
+        "parthgu/throwbackui/button",
+        "parthgu/throwbackui/input",
+        "parthgu/throwbackui/textarea"
+      ],
+      "files": [
+        {
+          "path": "packages/react/src/components/input-group/input-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input-otp",
+      "type": "registry:ui",
+      "title": "Input OTP",
+      "description": "An input for a one-time code, with a box for each character.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "parthgu/throwbackui/theme",
+        "parthgu/throwbackui/use-early-text",
+        "parthgu/throwbackui/use-form-reset"
+      ],
+      "files": [
+        {
+          "path": "packages/react/src/components/input-otp/input-otp.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "number-field",
+      "type": "registry:ui",
+      "title": "Number Field",
+      "description": "An input for a number, with buttons to change it step by step.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "parthgu/throwbackui/theme",
+        "parthgu/throwbackui/button",
+        "parthgu/throwbackui/button-group",
+        "parthgu/throwbackui/use-early-text",
+        "parthgu/throwbackui/use-form-reset"
+      ],
+      "files": [
+        {
+          "path": "packages/react/src/components/number-field/number-field.tsx",
           "type": "registry:ui"
         }
       ]
@@ -502,6 +613,28 @@
       "files": [
         {
           "path": "packages/react/src/components/switch/switch.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toolbar",
+      "type": "registry:ui",
+      "title": "Toolbar",
+      "description": "A bar of buttons, toggles and menus that act on the same content.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "class-variance-authority@^0.7.1",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "parthgu/throwbackui/theme",
+        "parthgu/throwbackui/button",
+        "parthgu/throwbackui/input"
+      ],
+      "files": [
+        {
+          "path": "packages/react/src/components/toolbar/toolbar.tsx",
           "type": "registry:ui"
         }
       ]
@@ -759,6 +892,24 @@
       "files": [
         {
           "path": "packages/react/src/components/tile/tile.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "window",
+      "type": "registry:ui",
+      "title": "Window",
+      "description": "A panel with a title bar and optional red, yellow and green dots.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "parthgu/throwbackui/theme"
+      ],
+      "files": [
+        {
+          "path": "packages/react/src/components/window/window.tsx",
           "type": "registry:ui"
         }
       ]

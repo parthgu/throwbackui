@@ -51,5 +51,5 @@ export default {
       "In a very narrow card the `CardAction` goes under the title.",
     ],
   },
-  related: ["tile", "badge", "button"],
+  related: ["tile", "window", "badge", "button"],
 } satisfies ComponentMeta;

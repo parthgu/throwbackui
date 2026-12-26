@@ -34,5 +34,5 @@ export default {
   props: { Textarea: [["rows", "The minimum height, in lines of text."]] },
   shadcn: { page: "textarea", differences: ["`rows` sets the minimum height, also in browsers that support auto-growing. The default is 3.", "Focus is shown as an outline instead of a ring. Inside shadcn's Input Group, which draws its own, add `focus-visible:outline-none`."] },
   baseUi: "field",
-  related: ["field", "input", "prompt-input"],
+  related: ["field", "input", "input-group", "prompt-input"],
 } satisfies ComponentMeta;

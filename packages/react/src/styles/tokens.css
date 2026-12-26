@@ -76,6 +76,14 @@
   --tb-soft: #e3eeff;
   --tb-soft-hover: #d3e4ff;
 
+  /* Window controls: the three dots in a title bar */
+  --tb-window-red: #fb9c93;
+  --tb-window-red-edge: #98261f;
+  --tb-window-yellow: #f7cc6a;
+  --tb-window-yellow-edge: #80560b;
+  --tb-window-green: #8fd494;
+  --tb-window-green-edge: #23682f;
+
   /* Raised thumb */
   --tb-thumb-top: #ffffff;
   --tb-thumb-end: #f1f2f5;
@@ -183,6 +191,14 @@
   --tb-link: #8ab8ff;
   --tb-soft: #1b3058;
   --tb-soft-hover: #223c6c;
+
+  /* Window controls */
+  --tb-window-red: #c94335;
+  --tb-window-red-edge: #ff9a8f;
+  --tb-window-yellow: #a97716;
+  --tb-window-yellow-edge: #f3cb6e;
+  --tb-window-green: #2f8445;
+  --tb-window-green-edge: #8bdc99;
 
   /* Raised thumb */
   --tb-thumb-top: #565c67;

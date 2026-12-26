@@ -72,6 +72,13 @@ function registry(address) {
         description: "Resets a control to its default value when its form is reset. Installed with the form controls.",
         files: [{ path: "packages/react/src/hooks/use-form-reset.ts", type: "registry:hook" }],
       },
+      {
+        name: "use-early-text",
+        type: "registry:hook",
+        title: "useEarlyText",
+        description: "Keeps text that was typed before the page was ready. Installed with Number Field and Input OTP.",
+        files: [{ path: "packages/react/src/hooks/use-early-text.ts", type: "registry:hook" }],
+      },
       ...components.map(({ name, title, description, path, source }) => {
         // The shadcn CLI drops comments above the first import, and this one has to survive.
         if (/^\/\/ Adapted from[^]*^import /m.test(source)) {

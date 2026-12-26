@@ -27,7 +27,10 @@
       "@/registry/throwbackui/ui/dropdown-menu": ["./src/components/dropdown-menu/dropdown-menu.tsx"],
       "@/registry/throwbackui/ui/field": ["./src/components/field/field.tsx"],
       "@/registry/throwbackui/ui/input": ["./src/components/input/input.tsx"],
+      "@/registry/throwbackui/ui/input-group": ["./src/components/input-group/input-group.tsx"],
+      "@/registry/throwbackui/ui/input-otp": ["./src/components/input-otp/input-otp.tsx"],
       "@/registry/throwbackui/ui/mobile-menu": ["./src/components/mobile-menu/mobile-menu.tsx"],
+      "@/registry/throwbackui/ui/number-field": ["./src/components/number-field/number-field.tsx"],
       "@/registry/throwbackui/ui/popover": ["./src/components/popover/popover.tsx"],
       "@/registry/throwbackui/ui/prompt-input": ["./src/components/prompt-input/prompt-input.tsx"],
       "@/registry/throwbackui/ui/radio-group": ["./src/components/radio-group/radio-group.tsx"],
@@ -40,8 +43,11 @@
       "@/registry/throwbackui/ui/textarea": ["./src/components/textarea/textarea.tsx"],
       "@/registry/throwbackui/ui/tile": ["./src/components/tile/tile.tsx"],
       "@/registry/throwbackui/ui/toast": ["./src/components/toast/toast.tsx"],
+      "@/registry/throwbackui/ui/toggle": ["./src/components/toggle/toggle.tsx"],
       "@/registry/throwbackui/ui/toggle-group": ["./src/components/toggle-group/toggle-group.tsx"],
-      "@/registry/throwbackui/ui/tooltip": ["./src/components/tooltip/tooltip.tsx"]
+      "@/registry/throwbackui/ui/toolbar": ["./src/components/toolbar/toolbar.tsx"],
+      "@/registry/throwbackui/ui/tooltip": ["./src/components/tooltip/tooltip.tsx"],
+      "@/registry/throwbackui/ui/window": ["./src/components/window/window.tsx"]
     }
   },
   "include": ["src"]

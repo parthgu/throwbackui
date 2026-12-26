@@ -41,6 +41,22 @@ When to use something else:
 - For unrelated actions, such as Cancel and Save, use separate buttons with a gap.
 - For more than four actions, use Dropdown Menu. The group stays on one line, so a long one doesn't fit on a phone.
 
+### Toggle (`toggle`)
+
+A button that stays pressed until you press it again.
+
+Use it when:
+
+- For one option that is on or off and applies right away, such as bold, mute, pin or favorite.
+- In a toolbar, where an icon has to show whether something is on.
+
+When to use something else:
+
+- For several related toggles, such as bold, italic and underline, use Toggle Group.
+- For a setting with a label beside it, such as email notifications, use Switch.
+- In a form that is submitted later, use Checkbox. A Toggle doesn't submit a value.
+- For a button that does something once, use Button.
+
 ### Toggle Group (`toggle-group`)
 
 A set of buttons that can be toggled on and off.
@@ -110,6 +126,56 @@ When to use something else:
 - For a fixed list of options, use Select, Radio Group or Segmented Control.
 - For a date, use Date Picker. People can type in it too.
 - For a message to a chat or an assistant, use Prompt Input.
+
+### Input Group (`input-group`)
+
+An input or textarea with icons, text or buttons inside the same box.
+
+Use it when:
+
+- To put an icon in an input, such as a magnifying glass in a search field.
+- To show a unit, a currency or part of a web address next to what the user types.
+- For a small action on the value, such as showing a password, clearing a search or applying a code.
+- For a textarea with a row of buttons or a character counter under it.
+
+When to use something else:
+
+- To join a full-size button to an input, such as an email field and Subscribe, use Button Group.
+- For a number with minus and plus buttons, use Number Field.
+- For a message to a chat or an assistant, use Prompt Input.
+- For an input with nothing in it but text, use Input.
+
+### Input OTP (`input-otp`)
+
+An input for a one-time code, with a box for each character.
+
+Use it when:
+
+- For a code from a text message, an email or an authenticator app.
+- For a short PIN or an invite code with a fixed length.
+
+When to use something else:
+
+- For a password, or a code whose length varies, use Input.
+- For an amount, use Number Field.
+- For more than eight characters, use Input. Separate boxes make a long code harder to check.
+
+### Number Field (`number-field`)
+
+An input for a number, with buttons to change it step by step.
+
+Use it when:
+
+- For an amount that people often change by a little, such as guests, copies or seats.
+- For a price, a percentage or a measurement. It formats the number for the user's language.
+- In settings and design tools, where dragging a label to change a number is quicker than typing.
+
+When to use something else:
+
+- For digits that aren't an amount, such as a phone number, a card number or a postcode, use Input with `inputMode="numeric"`.
+- For a one-time code, use Input OTP.
+- When the exact number doesn't matter, such as volume, use Slider.
+- For a choice between a few fixed numbers, use Segmented Control or Select.
 
 ### Radio Group (`radio-group`)
 
@@ -192,6 +258,23 @@ When to use something else:
 - To agree to terms, or to pick several items from a list, use Checkbox.
 - To choose between two named options, such as monthly and yearly, use Segmented Control.
 - To start an action, use Button.
+
+### Toolbar (`toolbar`)
+
+A bar of buttons, toggles and menus that act on the same content.
+
+Use it when:
+
+- For the actions of an editor, a canvas, a file list or a message.
+- To combine different controls, such as toggles, a select and buttons, in one bar with one tab stop.
+- Use the flat variant inside a Card or a Window, and in dense screens.
+
+When to use something else:
+
+- For two to four buttons that belong together, use Button Group.
+- For links to the pages of a site, use a `<nav>` with links.
+- To switch between views of the same content, use Tabs or Segmented Control.
+- For a list of actions that opens from one button, use Dropdown Menu.
 
 ## Pickers
 
@@ -425,6 +508,23 @@ When to use something else:
 - For text, forms or anything longer than two lines, use Card.
 - For a full screen menu on a phone, use Mobile Menu. Its tiles also close the menu.
 - To pick one of a few options, use Segmented Control or Radio Group.
+
+### Window (`window`)
+
+A panel with a title bar and optional red, yellow and green dots.
+
+Use it when:
+
+- To frame something that works like a small app, such as an editor, a chat, a preview or a file list.
+- On a landing page, to give plans, screenshots or code samples a retro frame.
+- For a panel on the page that the user can close or minimize. Add `onClose` or `onMinimize`.
+
+When to use something else:
+
+- For plain content, such as a form or a stat, use Card.
+- For something that opens on top of the page and needs an answer, use Dialog. A Window doesn't move focus or block the page.
+- In settings and tables, use the flat variant or a Card.
+- Don't put a Window inside a Window.
 
 ## Feedback
 
