@@ -270,6 +270,25 @@
       ]
     },
     {
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Textarea",
+      "description": "A text field for more than one line. It grows with what is written in it.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "parthgu/throwbackui/theme"
+      ],
+      "files": [
+        {
+          "path": "packages/react/src/components/textarea/textarea.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "segmented-control",
       "type": "registry:ui",
       "title": "Segmented Control",

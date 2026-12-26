@@ -59,6 +59,20 @@ Use something else:
 - For a date, use Date Picker. People can type in it too.
 - For a message to a chat or an assistant, use Prompt Input.
 
+### Textarea (`textarea`)
+
+A text field for more than one line. It grows with what is written in it.
+
+Use it when:
+
+- The answer can be longer than one line: a comment, a description or an address.
+- Set `rows` to the number of lines you expect, because the size of the box tells people how much to write.
+
+Use something else:
+
+- For a short answer such as a name or an email address, use Input.
+- For a message to an AI assistant, use Prompt Input.
+
 ## Controls
 
 ### Segmented Control (`segmented-control`)
