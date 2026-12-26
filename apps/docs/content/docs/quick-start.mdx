@@ -3,11 +3,11 @@ title: Quick Start
 description: Install Throwback UI and add your first component.
 ---
 
-You need a project with React 19 and Tailwind CSS 4. If you don't have one, run `npx shadcn@latest init` to create one.
+You need a project with React 19 and Tailwind CSS 4. If you don't have one, `shadcn init` creates one. The command is [below](#install-with-shadcn).
 
 ## Choose an install method
 
-| | shadcn | npm |
+| | shadcn | npm package |
 | --- | --- | --- |
 | How it works | Copies the source into your project | Adds a dependency to `package.json` |
 | Best for | Editing the components yourself | Using the same version in several apps |
@@ -32,7 +32,7 @@ This also adds the theme variables to your main CSS file.
 
 To pin a version, add its tag, such as `parthgu/throwbackui/button#v0.1.0`.
 
-## Install with npm
+## Install the npm package
 
 <Unreleased />
 
@@ -48,6 +48,19 @@ Then import the styles in your main CSS file, after Tailwind:
 ```
 
 Each component has its own import path, so your bundle only includes the ones you use.
+
+## Package managers
+
+You can use npm, pnpm, Yarn or Bun. On this site, the buttons above a command switch every command to the one you choose.
+
+| | Add a package | Run a command |
+| --- | --- | --- |
+| npm | `npm install` | `npx` |
+| pnpm | `pnpm add` | `pnpm dlx` |
+| Yarn | `yarn add` | `yarn dlx` |
+| Bun | `bun add` | `bunx --bun` |
+
+Yarn 1 doesn't have `yarn dlx`. Use `npx` instead.
 
 ## Use a component
 

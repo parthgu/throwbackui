@@ -145,9 +145,13 @@
   --light-edge: color-mix(in oklab, var(--tb-gel-mid) 45%, var(--tb-canvas));
 }
 
-/* Shows the import path and command for the chosen way to install. */
+/* Shows the import path and commands for the chosen way to install and package manager. */
 html[data-install="shadcn"] [data-install-only="npm"],
-html[data-install="npm"] [data-install-only="shadcn"] {
+html[data-install="npm"] [data-install-only="shadcn"],
+html[data-manager="npm"] [data-manager-only]:not([data-manager-only="npm"]),
+html[data-manager="pnpm"] [data-manager-only]:not([data-manager-only="pnpm"]),
+html[data-manager="yarn"] [data-manager-only]:not([data-manager-only="yarn"]),
+html[data-manager="bun"] [data-manager-only]:not([data-manager-only="bun"]) {
   display: none;
 }
 
