@@ -40,7 +40,7 @@ Glossy means "press me" or "switched on". Everything else stays flat.
 
 The materials need `relative isolate` on the same element. `--tb-elevation` changes the shadow of one, for example `[--tb-elevation:0_0_transparent]` inside a container that already has a shadow.
 
-- **Colors, corners and shadows** come from the tokens in `packages/react/src/styles/tokens.css`. Nothing is hard-coded. A new token needs a reason that no existing one covers. For a corner that no token fits, write the size, such as `rounded-[8px]`. The build rejects `rounded-lg` and the like, because shadcn changes their size in the projects it sets up.
+- **Colors, corners and shadows** come from the tokens in `packages/react/src/styles/tokens.css`. Nothing is hard-coded. A new token needs a reason that no existing one covers, and a line in `apps/docs/content/design.md` that says what it is for. For a corner that no token fits, write the size, such as `rounded-[8px]`. The build rejects `rounded-lg` and the like, because shadcn changes their size in the projects it sets up.
 - **Both themes.** `tokens.css` has a light and a dark value for every color. A component never uses `dark:`. Look at screenshots of both.
 - **Form controls** are 40 px high with `rounded-(--tb-radius-field)`, `border-tb-edge-strong` and `bg-tb-surface`. Their states match Input: focus, `aria-invalid`, disabled and placeholder.
 - **Rows in a menu or a list** are `min-h-10`, with `px-3`, `text-base` and corners of `calc(var(--tb-radius-tile) - 6px)` inside a popup that has `p-[5px]` and `rounded-(--tb-radius-tile)`, so both curves share one center. The highlighted row is `bg-tb-track`. The chosen row has a check mark.

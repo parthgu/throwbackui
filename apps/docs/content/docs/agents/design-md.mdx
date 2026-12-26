@@ -1,0 +1,42 @@
+---
+title: DESIGN.md
+description: The colors, type, spacing and design rules in one file, for coding agents and design tools.
+---
+
+`DESIGN.md` is an [open format](https://github.com/google-labs-code/design.md) for describing a design system to an agent. It lists the tokens as YAML and explains the rules as text. The format is still in alpha.
+
+The [skill](/docs/agents/skill) and the [MCP server](/docs/agents/mcp) cover the components. `DESIGN.md` covers the rest of the screen, such as layouts and parts that Throwback UI has no component for. You can also use it in a design tool, without installing the library.
+
+## Download
+
+Run this in the root of your project:
+
+```bash
+curl -o DESIGN.md https://throwbackui.com/DESIGN.md
+```
+
+You can also [read the file](https://throwbackui.com/DESIGN.md) first. The npm package includes a copy for the version you installed:
+
+```text
+node_modules/@throwbackui/react/dist/docs/DESIGN.md
+```
+
+## Usage
+
+If your agent doesn't read the file by itself, add a line to your `AGENTS.md` or `CLAUDE.md`:
+
+```text
+Read DESIGN.md before you build or change a screen.
+```
+
+## Edit the file
+
+If you [change the theme](/docs/handbook/theming), change the same values in `DESIGN.md`. You can also add your own rules, such as how your app writes dates.
+
+Then check the file:
+
+```bash
+npx @google/design.md lint DESIGN.md
+```
+
+The checker reports errors, such as a reference to a color that doesn't exist. It also shows a warning for every color that no component in the file uses. You can ignore those.

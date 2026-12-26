@@ -40,6 +40,12 @@ for (const url of pages) {
   });
 }
 
+test("DESIGN.md opens as Markdown", async ({ request }) => {
+  const response = await request.get("/DESIGN.md");
+  expect(response.headers()["content-type"]).toContain("text/markdown");
+  expect(await response.text()).toMatch(/^---\nversion: alpha\nname: Throwback UI\n/);
+});
+
 for (const [component, examples] of Object.entries(previews)) {
   test(`${component} examples`, async ({ page, browserName }) => {
     test.slow();
