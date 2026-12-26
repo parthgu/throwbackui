@@ -3,10 +3,11 @@
 import * as React from "react";
 import { Dialog } from "@base-ui/react/dialog";
 import { cn } from "cn";
-import { Tile, type TileProps } from "@/registry/throwbackui/ui/tile";
+import { Tile } from "@/registry/throwbackui/ui/tile";
 
 const CloseContext = React.createContext<() => void>(() => {});
 
+/** Holds the menu and whether it is open. */
 function MobileMenu({ actionsRef, ...props }: Dialog.Root.Props) {
   const ownRef = React.useRef<Dialog.Root.Actions | null>(null);
   const actions = actionsRef ?? ownRef;
@@ -19,10 +20,12 @@ function MobileMenu({ actionsRef, ...props }: Dialog.Root.Props) {
   );
 }
 
+/** The button that opens the menu. It has no style of its own, so pass `render={<Button />}`. */
 function MobileMenuTrigger(props: Dialog.Trigger.Props) {
   return <Dialog.Trigger data-slot="mobile-menu-trigger" {...props} />;
 }
 
+/** The full screen panel. */
 function MobileMenuContent({
   className,
   children,
@@ -39,7 +42,7 @@ function MobileMenuContent({
         )}
         {...props}
       >
-        <div className="mx-auto flex min-h-full max-w-md flex-col gap-1.5 px-5 pb-[max(1.75rem,env(safe-area-inset-bottom))]">
+        <div className="mx-auto flex min-h-full max-w-md flex-col gap-1.5 px-5 pt-[env(safe-area-inset-top)] pb-[max(1.75rem,env(safe-area-inset-bottom))]">
           {children}
         </div>
       </Dialog.Popup>
@@ -72,6 +75,10 @@ function MobileMenuTitle({
   );
 }
 
+/**
+ * Closes the menu. Every menu needs one, because a phone has no Escape key. It has no style of
+ * its own, so pass `render={<Button />}`.
+ */
 function MobileMenuClose(props: Dialog.Close.Props) {
   return <Dialog.Close data-slot="mobile-menu-close" {...props} />;
 }
@@ -90,8 +97,8 @@ function MobileMenuRow({ className, ...props }: React.ComponentProps<"div">) {
   );
 }
 
-/** A Tile that closes the menu when it is pressed. */
-function MobileMenuTile({ onClick, ...props }: TileProps) {
+/** A Tile that closes the menu when it is pressed. Use a plain `Tile` for one that shouldn't. */
+function MobileMenuTile({ onClick, ...props }: React.ComponentProps<typeof Tile>) {
   const close = React.use(CloseContext);
   return (
     <Tile
