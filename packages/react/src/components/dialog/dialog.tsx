@@ -24,7 +24,7 @@ function DialogClose(props: DialogPrimitive.Close.Props) {
   return <DialogPrimitive.Close data-slot="dialog-close" {...props} />;
 }
 
-/** The dark layer over the page. DialogContent already has one. */
+/** The dark overlay over the page. DialogContent already includes one. */
 function DialogOverlay({
   className,
   ...props
@@ -98,7 +98,7 @@ function DialogContent({
   );
 }
 
-/** Holds the title and description. It stays in place while the content scrolls. */
+/** Contains the title and description. It stays in place while the content scrolls. */
 function DialogHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -112,7 +112,7 @@ function DialogHeader({ className, ...props }: React.ComponentProps<"div">) {
   );
 }
 
-/** Holds the buttons, the main one last. It stays in place while the content scrolls. */
+/** Contains the buttons, with the main one last. It stays in place while the content scrolls. */
 function DialogFooter({
   className,
   showCloseButton = false,

@@ -7,7 +7,7 @@
       "name": "theme",
       "type": "registry:theme",
       "title": "Throwback UI theme",
-      "description": "The colors, corners and shadows, plus the glass and gel materials. Every component needs it.",
+      "description": "The theme variables and material classes that every component uses.",
       "cssVars": {
         "theme": {
           "color-tb-canvas": "var(--tb-canvas)",
@@ -200,7 +200,7 @@
       "name": "use-form-reset",
       "type": "registry:hook",
       "title": "useFormReset",
-      "description": "Puts a control back to its default value when its form is reset. Comes along with the form controls.",
+      "description": "Resets a control to its default value when its form is reset. Installed with the form controls.",
       "files": [
         {
           "path": "packages/react/src/hooks/use-form-reset.ts",
@@ -212,7 +212,7 @@
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
-      "description": "Starts an action. The default is the one glossy blue button for the main action.",
+      "description": "Runs an action. The default variant is glossy blue, for the main action on a page.",
       "dependencies": [
         "@base-ui/react@^1.10.0",
         "class-variance-authority@^0.7.1",
@@ -233,7 +233,7 @@
       "name": "button-group",
       "type": "registry:ui",
       "title": "Button Group",
-      "description": "Joins buttons, inputs and selects that belong together into one shape.",
+      "description": "Groups related buttons, inputs and selects into one connected control.",
       "dependencies": [
         "@base-ui/react@^1.10.0",
         "class-variance-authority@^0.7.1",
@@ -253,7 +253,7 @@
       "name": "toggle-group",
       "type": "registry:ui",
       "title": "Toggle Group",
-      "description": "A set of buttons that stay pressed in. Any number of them can be on, or none.",
+      "description": "A set of buttons that can be toggled on and off.",
       "dependencies": [
         "@base-ui/react@^1.10.0",
         "class-variance-authority@^0.7.1",
@@ -273,7 +273,7 @@
       "name": "checkbox",
       "type": "registry:ui",
       "title": "Checkbox",
-      "description": "Says yes or no to one thing, or picks any number of things from a list.",
+      "description": "Turns an option on or off, or picks several options from a list.",
       "dependencies": [
         "@base-ui/react@^1.10.0",
         "cn@^0.5.2"
@@ -293,7 +293,7 @@
       "name": "field",
       "type": "registry:ui",
       "title": "Field",
-      "description": "Puts a label, help text and an error message around one form control, and links them to it.",
+      "description": "Groups a form control with its label, help text and error message.",
       "dependencies": [
         "@base-ui/react@^1.10.0",
         "class-variance-authority@^0.7.1",
@@ -314,7 +314,7 @@
       "name": "input",
       "type": "registry:ui",
       "title": "Input",
-      "description": "A flat, white text field with a clear edge.",
+      "description": "A single-line text field.",
       "dependencies": [
         "@base-ui/react@^1.10.0",
         "cn@^0.5.2"
@@ -333,7 +333,7 @@
       "name": "radio-group",
       "type": "registry:ui",
       "title": "Radio Group",
-      "description": "Picks exactly one option from a short list that is always visible.",
+      "description": "Picks one option from a short list.",
       "dependencies": [
         "@base-ui/react@^1.10.0",
         "cn@^0.5.2"
@@ -353,7 +353,7 @@
       "name": "textarea",
       "type": "registry:ui",
       "title": "Textarea",
-      "description": "A text field for more than one line. It grows with what is written in it.",
+      "description": "A multi-line text field that grows as you type.",
       "dependencies": [
         "@base-ui/react@^1.10.0",
         "cn@^0.5.2"
@@ -372,7 +372,7 @@
       "name": "segmented-control",
       "type": "registry:ui",
       "title": "Segmented Control",
-      "description": "Picks one of a few options with a sliding white thumb.",
+      "description": "Switches between a few options, with a sliding thumb.",
       "dependencies": [
         "@base-ui/react@^1.10.0",
         "cn@^0.5.2"
@@ -392,7 +392,7 @@
       "name": "slider",
       "type": "registry:ui",
       "title": "Slider",
-      "description": "Picks a number, or a range, by dragging a silver handle along a groove.",
+      "description": "Picks a number or a range by dragging.",
       "dependencies": [
         "@base-ui/react@^1.10.0",
         "cn@^0.5.2"
@@ -412,7 +412,7 @@
       "name": "switch",
       "type": "registry:ui",
       "title": "Switch",
-      "description": "Turns one thing on or off. The groove fills with glossy blue when it is on.",
+      "description": "Turns a setting on or off.",
       "dependencies": [
         "@base-ui/react@^1.10.0",
         "cn@^0.5.2"
@@ -432,7 +432,7 @@
       "name": "calendar",
       "type": "registry:ui",
       "title": "Calendar",
-      "description": "A month of days for picking one date, several or a range.",
+      "description": "A month view for picking one date, several dates or a range.",
       "dependencies": [
         "cn@^0.5.2",
         "react-day-picker@^10.0.3"
@@ -452,7 +452,7 @@
       "name": "date-picker",
       "type": "registry:ui",
       "title": "Date Picker",
-      "description": "A text box for a date or a range, with a calendar to pick from.",
+      "description": "A date input with a calendar popup, for a single date or a range.",
       "dependencies": [
         "@base-ui/react@^1.10.0",
         "cn@^0.5.2",
@@ -475,7 +475,7 @@
       "name": "select",
       "type": "registry:ui",
       "title": "Select",
-      "description": "Picks one option from a list that opens from a field. The button looks like an Input.",
+      "description": "Picks one option from a dropdown list.",
       "dependencies": [
         "@base-ui/react@^1.10.0",
         "cn@^0.5.2"
@@ -495,7 +495,7 @@
       "name": "dialog",
       "type": "registry:ui",
       "title": "Dialog",
-      "description": "A flat white panel over the page, for one short task or question.",
+      "description": "A modal window for a short task or a confirmation.",
       "dependencies": [
         "@base-ui/react@^1.10.0",
         "cn@^0.5.2"
@@ -515,7 +515,7 @@
       "name": "popover",
       "type": "registry:ui",
       "title": "Popover",
-      "description": "A flat panel that opens next to a button.",
+      "description": "A small panel that opens next to a button.",
       "dependencies": [
         "@base-ui/react@^1.10.0",
         "cn@^0.5.2"
@@ -534,7 +534,7 @@
       "name": "toast",
       "type": "registry:ui",
       "title": "Toast",
-      "description": "A short message about something that just happened, which goes away by itself.",
+      "description": "A short notification that disappears by itself.",
       "dependencies": [
         "@base-ui/react@^1.10.0",
         "cn@^0.5.2"
@@ -554,7 +554,7 @@
       "name": "tooltip",
       "type": "registry:ui",
       "title": "Tooltip",
-      "description": "A small label that appears when you point at a control or move to it with the keyboard.",
+      "description": "A small label that appears on hover or keyboard focus.",
       "dependencies": [
         "@base-ui/react@^1.10.0",
         "cn@^0.5.2"
@@ -573,7 +573,7 @@
       "name": "dropdown-menu",
       "type": "registry:ui",
       "title": "Dropdown Menu",
-      "description": "A list of actions or settings that opens from a button.",
+      "description": "A menu of actions or settings that opens from a button.",
       "dependencies": [
         "@base-ui/react@^1.10.0",
         "cn@^0.5.2"
@@ -592,7 +592,7 @@
       "name": "accordion",
       "type": "registry:ui",
       "title": "Accordion",
-      "description": "A list of headings that open to show the text under them.",
+      "description": "A list of headings that expand to show their content.",
       "dependencies": [
         "@base-ui/react@^1.10.0",
         "cn@^0.5.2"
@@ -611,7 +611,7 @@
       "name": "mobile-menu",
       "type": "registry:ui",
       "title": "Mobile Menu",
-      "description": "A full screen phone menu made of tiles.",
+      "description": "A full-screen navigation menu for phones, built from tiles.",
       "dependencies": [
         "@base-ui/react@^1.10.0",
         "cn@^0.5.2"
@@ -631,7 +631,7 @@
       "name": "tabs",
       "type": "registry:ui",
       "title": "Tabs",
-      "description": "Shows one part of a page at a time, with a row of labels to switch between the parts.",
+      "description": "Switches between sections of content in the same place.",
       "dependencies": [
         "@base-ui/react@^1.10.0",
         "class-variance-authority@^0.7.1",
@@ -651,7 +651,7 @@
       "name": "card",
       "type": "registry:ui",
       "title": "Card",
-      "description": "A flat white surface that keeps one subject together: text, a form, a picture or a number.",
+      "description": "A container for related content, such as text, a form, an image or a stat.",
       "dependencies": [
         "cn@^0.5.2"
       ],
@@ -669,7 +669,7 @@
       "name": "tile",
       "type": "registry:ui",
       "title": "Tile",
-      "description": "A large glass link or button in three sizes: pill, default and tall.",
+      "description": "A large glass button or link, in three sizes.",
       "dependencies": [
         "@base-ui/react@^1.10.0",
         "class-variance-authority@^0.7.1",
@@ -689,7 +689,7 @@
       "name": "spinner",
       "type": "registry:ui",
       "title": "Spinner",
-      "description": "Shows that something is loading when there is no way to tell how long it takes.",
+      "description": "Shows that something is loading.",
       "dependencies": [
         "cn@^0.5.2"
       ],
@@ -707,7 +707,7 @@
       "name": "avatar",
       "type": "registry:ui",
       "title": "Avatar",
-      "description": "A round picture of a person or a team, with initials when there is no picture.",
+      "description": "A round profile picture for a person or team, with initials as a fallback.",
       "dependencies": [
         "@base-ui/react@^1.10.0",
         "cn@^0.5.2"
@@ -726,7 +726,7 @@
       "name": "badge",
       "type": "registry:ui",
       "title": "Badge",
-      "description": "A short, flat label for a status, a count or a category.",
+      "description": "A small label for a status, count or category.",
       "dependencies": [
         "@base-ui/react@^1.10.0",
         "class-variance-authority@^0.7.1",
@@ -746,7 +746,7 @@
       "name": "bubble",
       "type": "registry:ui",
       "title": "Bubble",
-      "description": "A chat message. Blue for the sender, glass for the reply.",
+      "description": "A chat message bubble, with variants for sent and received messages.",
       "dependencies": [
         "@base-ui/react@^1.10.0",
         "class-variance-authority@^0.7.1",
@@ -766,7 +766,7 @@
       "name": "prompt-input",
       "type": "registry:ui",
       "title": "Prompt Input",
-      "description": "The box where someone writes to an assistant, with a send button that also stops the answer.",
+      "description": "A text box for chat and AI apps, with a button to send a message or stop the response.",
       "dependencies": [
         "@base-ui/react@^1.10.0",
         "cn@^0.5.2"

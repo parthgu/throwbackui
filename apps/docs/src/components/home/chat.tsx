@@ -11,20 +11,20 @@ import {
 } from "@throwbackui/react/prompt-input";
 
 const answers: Record<string, string> = {
-  "Which button saves?": "The blue one. It marks the main action, so there is only one of it on a screen.",
-  "Is it blurred?":
-    "No. It is a see-through gradient with a light edge, so it looks the same in every browser and costs nothing to draw.",
+  "Which button should I use?": "Use the default blue button for the main action, and secondary buttons for everything else.",
+  "Does it use backdrop blur?":
+    "No. The glass is a semi-transparent gradient, so it renders quickly and looks the same in every browser.",
 };
-const other = "This chat only knows two answers. In your app, the reply comes from your own server.";
+const other = "This demo only has two answers. In your app, the reply comes from your own server.";
 
 type Message = { id: number; mine: boolean; text: string };
 
 export function Chat() {
   const [messages, setMessages] = useState<Message[]>([
-    { id: 0, mine: true, text: "What is this made of?" },
-    { id: 1, mine: false, text: "Bubble and Prompt Input. They work together." },
-    { id: 2, mine: true, text: "And it works on a phone?" },
-    { id: 3, mine: false, text: "Yes. Ask me something else." },
+    { id: 0, mine: true, text: "Which components is this chat using?" },
+    { id: 1, mine: false, text: "Bubble for the messages and Prompt Input for the text box." },
+    { id: 2, mine: true, text: "Does it work on mobile?" },
+    { id: 3, mine: false, text: "Yes. Try one of the questions below." },
   ]);
   const [status, setStatus] = useState<"ready" | "submitted" | "streaming">("ready");
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);

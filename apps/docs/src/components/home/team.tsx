@@ -124,7 +124,7 @@ function Invite({
       <DialogContent>
         <DialogHeader>
           <DialogTitle>Invite someone</DialogTitle>
-          <DialogDescription>They can view everything. You can change that later.</DialogDescription>
+          <DialogDescription>They will join as a viewer. You can change their role later.</DialogDescription>
         </DialogHeader>
         <Form
           className="flex flex-col gap-5"
@@ -139,8 +139,8 @@ function Invite({
           >
             <FieldLabel>Email</FieldLabel>
             <Input required type="email" placeholder="sam@example.com" autoComplete="off" />
-            <FieldError match="valueMissing">Write an email address.</FieldError>
-            <FieldError match="typeMismatch">This address isn’t complete.</FieldError>
+            <FieldError match="valueMissing">Enter an email address.</FieldError>
+            <FieldError match="typeMismatch">Enter a valid email address.</FieldError>
             <FieldError match="customError" />
           </Field>
           <DialogFooter>

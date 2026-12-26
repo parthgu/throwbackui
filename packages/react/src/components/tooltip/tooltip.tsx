@@ -6,7 +6,7 @@ import { cn } from "cn";
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
 // https://github.com/shadcn-ui/ui/blob/main/LICENSE.md
 
-/** Shares one delay between the tooltips inside it. Put it around the whole app. */
+/** Sets a shared delay for the tooltips inside it. Put it around the whole app. */
 function TooltipProvider({ delay = 400, ...props }: TooltipPrimitive.Provider.Props) {
   return <TooltipPrimitive.Provider delay={delay} {...props} />;
 }

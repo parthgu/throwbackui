@@ -7,7 +7,7 @@ import { Tile } from "@/registry/throwbackui/ui/tile";
 
 const CloseContext = React.createContext<() => void>(() => {});
 
-/** Holds the menu and whether it is open. */
+/** Contains the menu and manages its open state. */
 function MobileMenu({ actionsRef, ...props }: Dialog.Root.Props) {
   const ownRef = React.useRef<Dialog.Root.Actions | null>(null);
   const actions = actionsRef ?? ownRef;
@@ -25,7 +25,7 @@ function MobileMenuTrigger(props: Dialog.Trigger.Props) {
   return <Dialog.Trigger data-slot="mobile-menu-trigger" {...props} />;
 }
 
-/** The full screen panel. */
+/** The full-screen panel. */
 function MobileMenuContent({
   className,
   children,
@@ -50,7 +50,7 @@ function MobileMenuContent({
   );
 }
 
-/** Holds the title and the close button. Same height as a 64 px site header. */
+/** Contains the title and the close button. It is as tall as a 64 px site header. */
 function MobileMenuHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -83,7 +83,7 @@ function MobileMenuClose(props: Dialog.Close.Props) {
   return <Dialog.Close data-slot="mobile-menu-close" {...props} />;
 }
 
-/** A row of tiles. Rows rise in one after another when the menu opens. */
+/** A row of tiles. Rows animate in one after another when the menu opens. */
 function MobileMenuRow({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -97,7 +97,7 @@ function MobileMenuRow({ className, ...props }: React.ComponentProps<"div">) {
   );
 }
 
-/** A Tile that closes the menu when it is pressed. Use a plain `Tile` for one that shouldn't. */
+/** A Tile that closes the menu when clicked. Use a plain `Tile` for one that shouldn't. */
 function MobileMenuTile({ onClick, ...props }: React.ComponentProps<typeof Tile>) {
   const close = React.use(CloseContext);
   return (

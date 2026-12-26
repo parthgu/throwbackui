@@ -11,7 +11,7 @@ const row =
   "group/row relative flex min-h-10 cursor-default items-center gap-2.5 rounded-[calc(var(--tb-radius-tile)-6px)] px-3 py-1.5 text-base no-underline outline-none select-none data-disabled:pointer-events-none data-disabled:opacity-50 data-highlighted:bg-tb-track data-inset:ps-9.5 forced-colors:data-highlighted:bg-[Highlight] forced-colors:data-highlighted:text-[HighlightText] forced-colors:data-highlighted:forced-color-adjust-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4";
 
 type InsetProps = {
-  /** Lines the text up with rows that start with an icon. */
+  /** Aligns the text with items that start with an icon. */
   inset?: boolean;
 };
 
@@ -61,7 +61,7 @@ function DropdownMenuContent({
   );
 }
 
-/** Rows that belong together. A label has to be inside one. */
+/** Groups related items. A label has to be inside a group. */
 function DropdownMenuGroup(props: MenuPrimitive.Group.Props) {
   return <MenuPrimitive.Group data-slot="dropdown-menu-group" {...props} />;
 }
@@ -90,7 +90,7 @@ function DropdownMenuItem({
 }: Omit<MenuPrimitive.Item.Props, "className"> &
   InsetProps & {
     className?: string;
-    /** Red is for deleting. Give a red row an icon too, so color is not the only sign. */
+    /** Use `destructive` for deleting. Add an icon too, so it doesn't rely on color alone. */
     variant?: "default" | "destructive";
   }) {
   return (
@@ -104,7 +104,7 @@ function DropdownMenuItem({
   );
 }
 
-/** A row that opens another menu. It holds a DropdownMenuSubTrigger and a DropdownMenuSubContent. */
+/** An item that opens another menu. It contains a DropdownMenuSubTrigger and a DropdownMenuSubContent. */
 function DropdownMenuSub(props: MenuPrimitive.SubmenuRoot.Props) {
   return <MenuPrimitive.SubmenuRoot {...props} />;
 }
@@ -148,7 +148,7 @@ function DropdownMenuSubContent({
   );
 }
 
-/** A setting that is on or off. The menu stays open when it is pressed. */
+/** A setting that is on or off. The menu stays open when it is clicked. */
 function DropdownMenuCheckboxItem({
   className,
   children,
@@ -177,7 +177,7 @@ function DropdownMenuRadioGroup(props: MenuPrimitive.RadioGroup.Props) {
   return <MenuPrimitive.RadioGroup data-slot="dropdown-menu-radio-group" {...props} />;
 }
 
-/** One choice out of a few. The menu stays open when it is pressed. */
+/** One option in a radio group. The menu stays open when it is clicked. */
 function DropdownMenuRadioItem({
   className,
   children,
@@ -215,7 +215,7 @@ function DropdownMenuSeparator({
   );
 }
 
-/** Shows the keys for a row. It doesn't listen for them. */
+/** Displays a keyboard shortcut. It doesn't handle the key press. */
 function DropdownMenuShortcut({ className, ...props }: React.ComponentProps<"span">) {
   return (
     <span

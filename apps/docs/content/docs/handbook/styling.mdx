@@ -1,17 +1,17 @@
 ---
 title: Styling
-description: Change one component with Tailwind classes.
+description: Customize components with Tailwind classes and data attributes.
 ---
 
-Every part takes a `className`. Your classes win over the built-in ones, so you only write what is different:
+Every part accepts a `className`. Your classes override the built-in ones:
 
 ```tsx
 <Button className="w-full rounded-xl">Continue</Button>
 ```
 
-There is no need for `!important`. If two classes set the same thing, the later one is kept and the other is dropped.
+You don't need `!important`. When classes conflict, yours take priority.
 
-Glass and gloss are gradients, which cover a background color. Take the gradient away with `bg-none` to see your own:
+Glossy and glass components have a gradient that covers the background color. Remove it with `bg-none` to use a flat color:
 
 ```tsx
 <Button className="bg-tb-soft bg-none">Continue</Button>
@@ -19,9 +19,9 @@ Glass and gloss are gradients, which cover a background color. Take the gradient
 
 To keep the gloss and change its color, use the [gel tokens](/docs/handbook/materials).
 
-## Style a state
+## Style states
 
-Parts say what state they are in with data attributes, and Tailwind can read those directly:
+Parts expose their state as data attributes, which you can use as Tailwind variants:
 
 ```tsx
 <SegmentedControlItem value="week" className="data-checked:font-semibold">
@@ -31,9 +31,9 @@ Parts say what state they are in with data attributes, and Tailwind can read tho
 
 Common ones are `data-checked`, `data-disabled`, `data-highlighted`, `data-popup-open` and `data-invalid`. The [Base UI docs](https://base-ui.com/react/handbook/styling) list them for each part.
 
-## Style a part from outside
+## Style nested parts
 
-Each part also has a `data-slot` with its name. Use it to change something inside a component you can't put a class on:
+Every part has a `data-slot` attribute. Use it to style a part that you can't pass a class to:
 
 ```tsx
 <div className="**:data-[slot=bubble-content]:max-w-md">
@@ -41,9 +41,9 @@ Each part also has a `data-slot` with its name. Use it to change something insid
 </div>
 ```
 
-## Make your own version
+## Create your own variant
 
-If you use the same change more than once, wrap it. Pass the other props through, so it still works like the original:
+If you reuse the same styles, wrap the component and pass the other props through:
 
 ```tsx
 import type { ComponentProps } from "react";
@@ -54,11 +54,11 @@ export function SubmitButton(props: ComponentProps<typeof Button>) {
 }
 ```
 
-If you installed with shadcn, you can also edit the component itself. It is your file.
+If you installed with shadcn, you can also edit the component file directly.
 
-## The look of a button on something else
+## Use button styles on other elements
 
-`buttonVariants` returns the classes, for a link or any other element:
+`buttonVariants` returns the button classes for a link or any other element:
 
 ```tsx
 import { buttonVariants } from "@throwbackui/react/button";
@@ -68,4 +68,4 @@ import { buttonVariants } from "@throwbackui/react/button";
 
 ## Icons
 
-Any icon set works, and none is installed for you. An icon inside a Button or a menu item sizes itself. Give it a class such as `size-5` to choose your own size. The examples in these docs use Lucide.
+You can use any icon library. The examples in these docs use Lucide. Icons inside a Button or a menu item are sized automatically. To change the size, add a class such as `size-5`.

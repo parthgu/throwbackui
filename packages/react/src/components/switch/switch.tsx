@@ -8,8 +8,7 @@ import { useFormReset } from "@/registry/throwbackui/hooks/use-form-reset";
 // https://github.com/shadcn-ui/ui/blob/main/LICENSE.md
 
 /**
- * Turns one thing on or off, right away. Name it with a `<label>` around it, a Field, or an
- * `aria-label`.
+ * Turns a setting on or off. Name it with a `<label>` around it, a Field, or an `aria-label`.
  */
 function Switch({
   className,
@@ -18,7 +17,7 @@ function Switch({
   ...props
 }: Omit<SwitchPrimitive.Root.Props, "className"> & {
   className?: string;
-  /** The height: 28 px, or 20 px for crowded places. Both can be pressed well outside their edge. */
+  /** The height: 28 px, or 20 px for dense layouts. The clickable area is larger than the switch. */
   size?: "sm" | "default";
 }) {
   const [key, resetRef] = useFormReset(ref);

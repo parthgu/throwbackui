@@ -29,8 +29,7 @@ function Avatar({
 }
 
 /**
- * The picture is in the page from the start and lies on top of the fallback, so one that is
- * already in the browser's cache shows at once.
+ * The image is rendered on top of the fallback from the start, so a cached image shows right away.
  */
 function AvatarImage({
   className,
@@ -95,7 +94,7 @@ function AvatarGroup({ className, ...props }: React.ComponentProps<"div">) {
   );
 }
 
-/** How many more there are. It takes the size of the avatars in the group. */
+/** The number of people who aren't shown. Matches the size of the avatars in the group. */
 function AvatarGroupCount({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div

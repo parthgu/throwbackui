@@ -1,42 +1,45 @@
 ---
 title: Design Principles
-description: The few rules behind the look, so your own screens match it.
+description: How to use color, gloss, borders and motion in the Throwback UI style.
 ---
 
-One rule covers most of it: **glossy means "press me" or "switched on". Everything else is flat.**
+The main rule is that **controls are glossy and content is flat**. The components already follow these principles. Use them for the screens you design yourself.
 
-## One blue button
+## Use one blue button per view
 
-Blue is the main action, and there is one per view. Every other button is silver, outlined or flat. When two buttons are both blue, neither of them is the main one.
+The default Button is for the main action. Use `secondary`, `outline` or `ghost` for the others.
 
 <Example name="button/variants" />
 
-## Two colors, and gray
+## Use blue and red only
 
-Blue is for the main action, for anything switched on, and for your own side of a chat. Red is for deleting and for errors. There is no green for success and no yellow for warnings. An icon and a few clear words say it better, and they also work for people who can't tell the colors apart.
+- Blue is for the main action, active controls and the current user's messages in a chat.
+- Red is for destructive actions and errors.
 
-## Large surfaces stay flat
+There are no success or warning colors. Use an icon and a short label instead, which also works for people who are color blind.
 
-The page, cards, tables and text never shine. Gloss on a big area is tiring to look at and makes the small glossy things harder to find.
+## Keep large surfaces flat
 
-## Depth comes from light
+Don't add gloss or glass to pages, cards, tables or text. It makes the controls harder to find.
 
-Things look raised because of a thin highlight on top, some shade along the bottom edge and one soft shadow. There are only two shadows in the whole library: a low one for buttons and tiles, and a high one for whatever opens on top of the page.
+## Use the two shadows
 
-## Edges say what something is
+The low shadow is for buttons and tiles. The high shadow is for popups, such as menus and dialogs. Don't add other shadows.
 
-- A button has a thin dark edge.
-- A tile has a light gray one.
-- An input has a darker one, because an empty box has nothing else to show where it is.
+## Match the border to the element
 
-## Corners fit inside each other
+- Buttons have a thin, dark border.
+- Tiles have a light gray border.
+- Inputs have a darker gray border, because an empty input has nothing else to show where it is.
 
-A curve inside a curve shares its center. If a menu has 24 px corners and 6 px between its edge and a row, the row has 18 px corners.
+## Nest corners correctly
 
-## Quiet on crowded screens
+When one rounded element sits inside another, subtract the gap from the outer radius. If a menu has 24 px corners and 6 px of padding, its items have 18 px corners.
 
-In a table, a toolbar or a settings page, use the flat versions: `ghost` and `outline` buttons, and the `line` style of Tabs.
+## Use flat variants in dense layouts
 
-## Motion is short
+In tables, toolbars and settings pages, use `ghost` and `outline` buttons and the `line` variant of Tabs.
 
-Things fade and scale a little in 120 to 200 milliseconds, and nothing bounces. It all stops for people who ask their system for less motion.
+## Keep animations short
+
+Transitions take 120 to 200 ms and only fade, scale or slide slightly. They are disabled when the user prefers reduced motion.

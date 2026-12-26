@@ -5,9 +5,9 @@ import { Button } from "@throwbackui/react/button";
 import { SegmentedControl, SegmentedControlItem } from "@throwbackui/react/segmented-control";
 
 const tones = {
-  Blue: { variant: "default", label: "Publish", use: "Blue marks the main action, so there is one on a screen." },
-  Silver: { variant: "secondary", label: "Cancel", use: "Silver is for every other button." },
-  Red: { variant: "destructive", label: "Delete", use: "Red is for deleting, and for messages that failed." },
+  Blue: { variant: "default", label: "Publish", use: "Blue is for the main action. Use it once per screen." },
+  Silver: { variant: "secondary", label: "Cancel", use: "Silver is for secondary actions." },
+  Red: { variant: "destructive", label: "Delete", use: "Red is for destructive actions, such as deleting." },
 } as const;
 
 /** One real button, six times as large, with a line to each part of the material. */
@@ -23,14 +23,14 @@ export function Anatomy() {
             {label}
           </Button>
           <ul className="mt-12 grid grid-cols-2 gap-x-5 gap-y-4 md:contents">
-            <Note title="A highlight" text="Crisp and white, along the top" className="md:bottom-[84%] md:left-[22%] md:items-start md:pb-14 md:after:bottom-0" />
-            <Note title="A thin edge" text="Dark, so it stands out from tiles" className="md:bottom-[97%] md:left-[80%] md:items-start md:pb-10 md:after:bottom-0" />
-            <Note title="A deeper band" text="Low down, with light under it" className="md:top-[80%] md:left-[12%] md:justify-end md:pt-18 md:after:top-0" />
-            <Note title="One shadow" text="Soft, and the same for them all" className="md:top-[108%] md:left-[70%] md:justify-end md:pt-10 md:after:top-0" />
+            <Note title="Highlight" text="A white reflection at the top" className="md:bottom-[84%] md:left-[22%] md:items-start md:pb-14 md:after:bottom-0" />
+            <Note title="Border" text="A thin, dark outline" className="md:bottom-[97%] md:left-[80%] md:items-start md:pb-10 md:after:bottom-0" />
+            <Note title="Gradient" text="Darkest near the bottom" className="md:top-[80%] md:left-[12%] md:justify-end md:pt-18 md:after:top-0" />
+            <Note title="Shadow" text="The same for every color" className="md:top-[108%] md:left-[70%] md:justify-end md:pt-10 md:after:top-0" />
           </ul>
         </div>
       </div>
-      <SegmentedControl aria-label="Color of the button" value={tone} onValueChange={setTone} className="flex w-full max-w-72">
+      <SegmentedControl aria-label="Button color" value={tone} onValueChange={setTone} className="flex w-full max-w-72">
         {(Object.keys(tones) as (keyof typeof tones)[]).map((name) => (
           <SegmentedControlItem key={name} value={name}>
             {name}

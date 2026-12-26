@@ -35,19 +35,19 @@ export function FormsPiece() {
         <FieldLabel>Email</FieldLabel>
         <Input type="email" placeholder="sam@example.com" autoComplete="off" />
       </Field>
-      <RadioGroup aria-label="How often" defaultValue="week" className="gap-3">
+      <RadioGroup aria-label="Email frequency" defaultValue="week" className="gap-3">
         <Field orientation="horizontal">
           <RadioGroupItem value="week" />
-          <FieldLabel className="font-normal">Every week</FieldLabel>
+          <FieldLabel className="font-normal">Weekly</FieldLabel>
         </Field>
         <Field orientation="horizontal">
           <RadioGroupItem value="month" />
-          <FieldLabel className="font-normal">Once a month</FieldLabel>
+          <FieldLabel className="font-normal">Monthly</FieldLabel>
         </Field>
       </RadioGroup>
       <Field orientation="horizontal">
         <Checkbox defaultChecked />
-        <FieldLabel className="font-normal">Also tell me about new versions</FieldLabel>
+        <FieldLabel className="font-normal">Notify me about new releases</FieldLabel>
       </Field>
     </div>
   );
@@ -87,20 +87,20 @@ export function PickersPiece() {
 }
 
 export function MenusPiece() {
-  const say = (title: string) => toast.add({ title, description: "This is only an example." });
+  const demo = (what: string) => toast.add({ title: "This is a demo", description: `Nothing was ${what}.` });
   return (
     <div className="flex w-full max-w-72 flex-col items-center gap-4">
       <div className="flex w-full flex-col gap-5 rounded-3xl border border-tb-line bg-tb-surface p-5 shadow-(--tb-shadow-high)">
         <div>
-          <p className="text-lg font-medium">Leave without saving?</p>
-          <p className="text-tb-ink-muted">The changes will be lost.</p>
+          <p className="text-lg font-medium">Discard changes?</p>
+          <p className="text-tb-ink-muted">Your unsaved changes will be lost.</p>
         </div>
         <div className="flex justify-end gap-2">
-          <Button variant="secondary" size="sm" onClick={() => say("You stayed")}>
-            Stay
+          <Button variant="secondary" size="sm" onClick={() => demo("changed")}>
+            Keep editing
           </Button>
-          <Button variant="destructive" size="sm" onClick={() => say("You left")}>
-            Leave
+          <Button variant="destructive" size="sm" onClick={() => demo("discarded")}>
+            Discard
           </Button>
         </div>
       </div>
@@ -110,16 +110,16 @@ export function MenusPiece() {
           <ChevronDownIcon />
         </DropdownMenuTrigger>
         <DropdownMenuContent className="w-44">
-          <DropdownMenuItem onClick={() => say("Renamed")}>
+          <DropdownMenuItem onClick={() => demo("renamed")}>
             <PencilIcon />
             Rename
           </DropdownMenuItem>
-          <DropdownMenuItem onClick={() => say("Duplicated")}>
+          <DropdownMenuItem onClick={() => demo("duplicated")}>
             <CopyIcon />
             Duplicate
           </DropdownMenuItem>
           <DropdownMenuSeparator />
-          <DropdownMenuItem variant="destructive" onClick={() => say("Deleted")}>
+          <DropdownMenuItem variant="destructive" onClick={() => demo("deleted")}>
             <Trash2Icon />
             Delete
           </DropdownMenuItem>
@@ -140,15 +140,15 @@ export function NavigationPiece() {
         <Accordion defaultValue={["free"]}>
           <AccordionItem value="free">
             <AccordionTrigger>Is it free?</AccordionTrigger>
-            <AccordionContent>Yes, also for work.</AccordionContent>
+            <AccordionContent>Yes, including for commercial use.</AccordionContent>
           </AccordionItem>
           <AccordionItem value="own">
-            <AccordionTrigger>Can I change the code?</AccordionTrigger>
-            <AccordionContent>Yes. With shadcn it is copied into your project.</AccordionContent>
+            <AccordionTrigger>Can I edit the code?</AccordionTrigger>
+            <AccordionContent>Yes. The shadcn CLI copies the source into your project.</AccordionContent>
           </AccordionItem>
         </Accordion>
       </TabsContent>
-      <TabsContent value="license">MIT. Use it, change it and share it, and keep the notice.</TabsContent>
+      <TabsContent value="license">MIT. You can use, modify and share it, as long as you keep the license notice.</TabsContent>
     </Tabs>
   );
 }
@@ -182,18 +182,18 @@ export function DisplayPiece() {
             <span className="flex size-8 items-center justify-center">
               <Spinner aria-hidden="true" />
             </span>
-            Adding one more
+            Uploading a file
           </div>
         </CardContent>
       </Card>
       <div className="grid grid-cols-2 gap-2">
-        <Tile size="pill" onClick={() => toast.add({ title: "Nothing was sent", description: "This is only an example." })}>
+        <Tile size="pill" onClick={() => toast.add({ title: "This is a demo", description: "Nothing was uploaded." })}>
           <UploadIcon />
           Upload
         </Tile>
-        <Tile size="pill" onClick={() => toast.add({ title: "Nothing to download", description: "This is only an example." })}>
+        <Tile size="pill" onClick={() => toast.add({ title: "This is a demo", description: "Nothing was downloaded." })}>
           <DownloadIcon />
-          Save
+          Download
         </Tile>
       </div>
     </div>
@@ -224,7 +224,7 @@ export function ButtonsPiece() {
       <div className="flex flex-col gap-3">
         <span className="flex justify-between">
           <span id="piece-count" className="font-medium">
-            How many
+            Quantity
           </span>
           <span className="text-tb-ink-muted tabular-nums">{count}</span>
         </span>

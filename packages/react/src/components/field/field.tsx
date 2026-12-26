@@ -15,7 +15,7 @@ const FieldContext = React.createContext<{ name?: string } | null>(null);
 /** Lets a Field tell the label around it that the two are a choice card. */
 const CardContext = React.createContext<{ current: boolean } | null>(null);
 
-/** Groups related fields under one legend. `disabled` turns off every Field inside. */
+/** Groups related fields under one legend. `disabled` disables every Field inside. */
 function FieldSet({ className, ...props }: React.ComponentProps<"fieldset">) {
   return (
     <FieldsetPrimitive.Root
@@ -241,7 +241,7 @@ function FieldDescription({ className, ...props }: React.ComponentProps<"p">) {
   );
 }
 
-/** A line between fields, with words in the middle if you give it any. */
+/** A line between fields, with optional text in the middle. */
 function FieldSeparator({ children, className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -260,8 +260,8 @@ function FieldSeparator({ children, className, ...props }: React.ComponentProps<
 }
 
 /**
- * What went wrong. Leave it empty and it shows Base UI's message by itself. With children or
- * `errors` it shows at once, unless `match` says which failed check it is for.
+ * The error message. When empty, it shows Base UI's own message. With children or `errors` it
+ * shows right away, unless `match` names the failed check it is for.
  */
 function FieldError({
   className,

@@ -9,8 +9,8 @@ import { useFormReset } from "@/registry/throwbackui/hooks/use-form-reset";
 // https://github.com/shadcn-ui/ui/blob/main/LICENSE.md
 
 /**
- * Holds the value and draws nothing itself. Pass `items`, so the button shows the label of the
- * chosen option, on the server too. Without it, the button shows the raw value.
+ * Manages the value and renders no element. Pass `items` so the button shows the label of the
+ * selected option, also on the server. Without it, the button shows the raw value.
  */
 function Select<Value, Multiple extends boolean | undefined = false>({
   inputRef,
@@ -28,7 +28,7 @@ function SelectTrigger({
   ...props
 }: Omit<SelectPrimitive.Trigger.Props, "className"> & {
   className?: string;
-  /** The height: 40 px like an Input, or 32 px for crowded places. */
+  /** The height: 40 px like an Input, or 32 px for dense layouts. */
   size?: "sm" | "default";
 }) {
   return (
@@ -52,7 +52,7 @@ function SelectTrigger({
   );
 }
 
-/** The label of the chosen option, or `placeholder` when there is none. */
+/** The label of the selected option, or the `placeholder`. */
 function SelectValue({
   className,
   ...props
@@ -66,7 +66,7 @@ function SelectValue({
   );
 }
 
-/** The list. It opens over the button with the chosen option in the same place, if there is room. */
+/** The list. It opens over the button, with the selected option in the same place, if there is room. */
 function SelectContent({
   className,
   children,
@@ -114,7 +114,7 @@ function SelectContent({
   );
 }
 
-/** Options that belong together. Start it with a SelectLabel. */
+/** Groups related options. Start it with a SelectLabel. */
 function SelectGroup({
   className,
   ...props
@@ -136,7 +136,7 @@ function SelectLabel({
   );
 }
 
-/** One option. A check mark shows that it is chosen. */
+/** One option. It has a check mark when selected. */
 function SelectItem({
   className,
   children,

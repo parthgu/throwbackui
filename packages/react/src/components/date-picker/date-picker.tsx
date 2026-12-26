@@ -34,16 +34,16 @@ type InputProps = Pick<
 type Messages = {
   /** Names the calendar button and the open calendar. */
   choose: string;
-  /** Describes the first text box of a range, and names the second. */
+  /** Describes the first input of a range, and names the second. */
   start: string;
   end: string;
-  /** The text is not a date. */
+  /** Shown when the text is not a date. */
   invalid: string;
-  /** The day is turned off or out of range, or the range is too short or too long. */
+  /** Shown when the day is disabled or out of range, or the range is too short or too long. */
   unavailable: string;
-  /** The range ends before it starts. */
+  /** Shown when the range ends before it starts. */
   order: string;
-  /** Only one end of the range has a date. */
+  /** Shown when only one end of the range has a date. */
   incomplete: string;
 };
 
@@ -53,25 +53,25 @@ type DatePickerProps = Omit<PropsBase, "mode" | "required" | "role" | keyof Inpu
     name?: string;
     /** The name for the end of a range. It is `name` with `End` after it if you leave it out. */
     endName?: string;
-    /** Whether a form needs the date. A range needs both. */
+    /** Makes the date required in a form. A range needs both dates. */
     required?: boolean;
-    /** Shows the date without letting anyone change it. */
+    /** Shows the date, but it can't be changed. */
     readOnly?: boolean;
-    /** Shown in an empty text box. The default is how to type a date, such as `MM/DD/YYYY`. */
+    /** Shown while the input is empty. The default is the date format, such as `MM/DD/YYYY`. */
     placeholder?: string;
-    /** Writes a date once it is typed or picked. Keep to something people can also type. */
+    /** Formats the date after it is typed or picked. Use a format people can also type. */
     formatValue?: (date: Date) => string;
-    /** The words and error messages: `choose`, `start`, `end`, `invalid`, `unavailable`, `order` and `incomplete`. */
+    /** The labels and error messages: `choose`, `start`, `end`, `invalid`, `unavailable`, `order` and `incomplete`. */
     messages?: Partial<Messages>;
   } & (
     | {
         /** One date, or a range with a start and an end. */
         mode?: "single";
-        /** The date, if you control it. */
+        /** The controlled value. */
         value?: Date;
-        /** The date to start with, and to go back to when the form is reset. */
+        /** The initial date, which is also restored when the form is reset. */
         defaultValue?: Date;
-        /** Called with the new date. It gets `undefined` when the text is empty or can't be used. */
+        /** Called with the new date, or with `undefined` when the text is empty or invalid. */
         onValueChange?: (date: Date | undefined) => void;
       }
     | ({
@@ -86,11 +86,11 @@ type DatePickerProps = Omit<PropsBase, "mode" | "required" | "role" | keyof Inpu
 type Typed = { days: string; boxes: ({ text: string; error?: string } | undefined)[] };
 
 /**
- * A text box for a date, with a button that opens a Calendar. A range has two text boxes.
+ * A date input with a button that opens a Calendar. A range has two inputs.
  *
- * `ref`, `id`, `aria-*` and `data-*` go to the text box. `className` and `style` go to the field
- * around it. `disabled` on its own turns the whole picker off, and
- * `disabled={{ before: new Date() }}` turns off days. Everything else goes to Calendar.
+ * `ref`, `id`, `aria-*` and `data-*` go to the input. `className` and `style` go to the field
+ * around it. `disabled` on its own disables the whole picker, and
+ * `disabled={{ before: new Date() }}` disables days. Other props go to Calendar.
  */
 function DatePicker(props: DatePickerProps) {
   const {

@@ -11,7 +11,7 @@ import { Button } from "@/registry/throwbackui/ui/button";
 const createToastManager = ToastPrimitive.createToastManager;
 const useToastManager = ToastPrimitive.useToastManager;
 
-/** Shows a toast from anywhere, also from code outside React. It needs one Toaster on the page. */
+/** Shows a toast from anywhere, including code outside React. It needs one Toaster on the page. */
 const toast = createToastManager();
 
 function ToastProvider(props: ToastPrimitive.Provider.Props) {
@@ -102,7 +102,7 @@ function ToastTitle({
   );
 }
 
-/** Supporting text under the title. Without a title it takes its place. */
+/** Text under the title. Without a title, it is shown in its place. */
 function ToastDescription({
   className,
   ...props
@@ -119,7 +119,7 @@ function ToastDescription({
   );
 }
 
-/** A button for the toast. It only shows up when the toast has `actionProps`. */
+/** An action button. It is only shown when the toast has `actionProps`. */
 function ToastAction({
   className,
   render = <Button variant="secondary" size="sm" />,
@@ -202,7 +202,7 @@ function ToastList() {
 /**
  * Shows every toast. Put one in the root layout, next to your page.
  *
- * With `children` it also works as a provider, so `useToastManager` can be used inside.
+ * With `children` it is also a provider, so you can use `useToastManager` inside it.
  */
 function Toaster({ children, toastManager = toast, ...props }: ToastPrimitive.Provider.Props) {
   const first = useFirstToaster(toastManager, Boolean(children));

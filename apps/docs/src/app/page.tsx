@@ -41,20 +41,21 @@ export default function Page() {
       <main id="content">
         <section className="px-3 pt-16 text-center md:px-5 md:pt-24">
           <h1 className="mx-auto max-w-4xl font-display text-[clamp(2.75rem,11.5vw,3.75rem)] leading-[1.12] font-medium tracking-[-0.045em] text-balance md:text-[5.5rem]">
-            Buttons that look like <Link href="/docs/components/button" className="headline-button">
-              buttons
+            Glossy React{" "}
+            <Link href="/docs/components" className="headline-button">
+              components
             </Link>
           </h1>
           <p className="mx-auto mt-6 max-w-xl px-2 text-lg leading-relaxed text-pretty text-tb-ink-muted md:text-xl">
-            Throwback UI is a free React library. The controls are glossy, and everything around them is
-            flat, so it’s clear what to press.
+            Throwback UI is an open source library of {allComponents.length} components, built on Base UI and
+            Tailwind CSS. Install it from npm or with the shadcn CLI.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-2.5">
             <Link href="/docs/quick-start" className={buttonVariants({ size: "lg" })}>
               Get started
             </Link>
             <Link href="/docs/components" className={buttonVariants({ variant: "secondary", size: "lg" })}>
-              All components
+              View components
             </Link>
           </div>
           <div className="site-light mx-auto mt-14 max-w-[76rem] rounded-[36px] p-2.5 md:mt-20 md:rounded-[44px] md:p-6">
@@ -63,8 +64,8 @@ export default function Page() {
         </section>
 
         <Section
-          title={`${allComponents.length} components that belong together`}
-          text="Where shadcn/ui has the same component, ours has the same name, parts and props."
+          title="Components"
+          text="Buttons, forms, date pickers, menus, chat and more. Components that are also in shadcn/ui have the same names, parts and props."
         >
           <div className="grid gap-2 max-md:-mx-3 max-md:snap-x max-md:snap-mandatory max-md:auto-cols-[min(21rem,86%)] max-md:grid-flow-col max-md:scroll-px-3 max-md:overflow-x-auto max-md:px-3 max-md:pb-2 md:grid-cols-2 lg:grid-cols-3">
             {pieces.map(({ title, groups, Piece }) => (
@@ -75,24 +76,24 @@ export default function Page() {
           </div>
           <div className="mt-8 flex justify-center">
             <Link href="/docs/components" className={buttonVariants({ variant: "secondary" })}>
-              All {allComponents.length} components
+              View all {allComponents.length} components
             </Link>
           </div>
         </Section>
 
         <section className="mt-28 px-3 text-center md:mt-40 md:px-5">
           <div className="site-light mx-auto max-w-[76rem] rounded-[36px] px-2.5 pt-14 pb-2.5 md:rounded-[44px] md:px-6 md:pt-20 md:pb-20">
-            <h2 className={heading}>Whole screens from the same parts</h2>
+            <h2 className={heading}>Example screens</h2>
             <p className="mx-auto mt-4 max-w-lg px-3 text-lg leading-relaxed text-pretty">
-              These are real screens, not pictures. Check a task, invite someone or change the prices.
+              A task list, a team page and a pricing page, built with Throwback UI. They’re all interactive.
             </p>
             <Screens />
           </div>
         </section>
 
         <Section
-          title="Made of light, not images"
-          text="Every highlight and shadow is CSS, so it stays sharp at any size. Change the colors in one file, and every component follows."
+          title="How the gloss works"
+          text="It’s all CSS gradients and shadows. The colors are CSS variables, so you can change the theme of every component in one file."
         >
           <div className="overflow-x-clip rounded-[36px] border border-tb-line px-5 pb-10 md:tb-dots md:rounded-[44px]">
             <Anatomy />
@@ -105,8 +106,8 @@ export default function Page() {
         </Section>
 
         <Section
-          title="Your coding agent knows how to use it"
-          text="The skill teaches an agent which component fits, how the parts go together and what stays flat."
+          title="Works with coding agents"
+          text="Install the skill to give your agent the setup steps, component docs and design rules."
         >
           <div className="grid grid-cols-[minmax(0,1fr)] gap-2 lg:grid-cols-2">
             <div className="flex flex-col justify-between gap-10 rounded-[36px] border border-tb-line bg-tb-surface p-5 md:p-8">
@@ -119,7 +120,7 @@ export default function Page() {
                 <Bubble variant="ghost">
                   <BubbleContent>
                     <ul className="my-2 flex flex-col gap-1.5 text-tb-ink-muted">
-                      {["Read the skill", "Added date-picker, select and slider", "Checked the types"].map((step) => (
+                      {["Read the Throwback UI skill", "Added Date Picker, Select and Slider", "Ran the type checker"].map((step) => (
                         <li key={step} className="flex items-center gap-2">
                           <CheckIcon aria-hidden="true" className="size-4 text-tb-link" />
                           {step}
@@ -129,14 +130,14 @@ export default function Page() {
                   </BubbleContent>
                 </Bubble>
                 <Bubble variant="secondary">
-                  <BubbleContent>Done. It asks for the dates before anything is sent.</BubbleContent>
+                  <BubbleContent>Done. The form is in booking-form.tsx, and the dates are required.</BubbleContent>
                 </Bubble>
               </div>
               <div>
                 <p className="mb-3 text-tb-ink-muted">Add the skill to your project:</p>
                 <Code lang="bash" code="npx skills add parthgu/throwbackui" />
                 <p className="mt-4 text-tb-ink-muted">
-                  There is also an <A href="/docs/agents/mcp">MCP server</A>, and every page is plain text in{" "}
+                  You can also use the <A href="/docs/agents/mcp">MCP server</A> or{" "}
                   <A href="/llms.txt">llms.txt</A>.
                 </p>
               </div>
@@ -150,9 +151,9 @@ export default function Page() {
         </Section>
 
         <section id="install" className="mx-auto mt-28 max-w-2xl scroll-mt-24 px-5 text-center md:mt-40">
-          <h2 className={heading}>Start with one button</h2>
+          <h2 className={heading}>Installation</h2>
           <p className="mx-auto mt-4 max-w-lg text-lg leading-relaxed text-pretty text-tb-ink-muted">
-            Copy the source into your project with shadcn, or add the npm package. You get the same components.
+            Use the shadcn CLI to copy the source into your project, or install the npm package. The components are the same.
           </p>
           <div className="mt-9 flex flex-col gap-3 text-left [&_[data-slot=segmented-control]]:mx-auto">
             <Install name="button" />

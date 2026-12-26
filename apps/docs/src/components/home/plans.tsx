@@ -18,22 +18,22 @@ import { CheckIcon } from "lucide-react";
 const plans = [
   {
     name: "Solo",
-    description: "For your own projects",
+    description: "For personal projects",
     month: 0,
-    features: ["3 projects", "1 GB of storage", "Help by email"],
+    features: ["3 projects", "1 GB of storage", "Email support"],
   },
   {
     name: "Team",
-    description: "For people who work together",
+    description: "For small teams",
     month: 12,
-    features: ["Any number of projects", "100 GB of storage", "Help within a day"],
+    features: ["Unlimited projects", "100 GB of storage", "Same-day support"],
     popular: true,
   },
   {
-    name: "Company",
-    description: "For many teams at once",
+    name: "Business",
+    description: "For larger companies",
     month: 30,
-    features: ["Everything in Team", "1 TB of storage", "Your own contact person"],
+    features: ["Everything in Team", "1 TB of storage", "Dedicated support contact"],
   },
 ];
 
@@ -42,7 +42,7 @@ export function Plans() {
 
   return (
     <div className="flex flex-col gap-4">
-      <SegmentedControl aria-label="Pay by the" value={paid} onValueChange={setPaid} className="mx-auto flex w-56">
+      <SegmentedControl aria-label="Billing period" value={paid} onValueChange={setPaid} className="mx-auto flex w-56">
         <SegmentedControlItem value="month">Monthly</SegmentedControlItem>
         <SegmentedControlItem value="year">Yearly</SegmentedControlItem>
       </SegmentedControl>
@@ -69,7 +69,7 @@ export function Plans() {
                   <span className="text-4xl font-medium tracking-[-0.03em] tabular-nums">
                     ${paid === "year" ? month * 10 : month}
                   </span>
-                  <span className="text-sm text-tb-ink-muted">a {paid} per person</span>
+                  <span className="text-sm text-tb-ink-muted">per person / {paid}</span>
                 </p>
                 <ul className="flex flex-1 flex-col gap-2">
                   {features.map((feature) => (
@@ -81,7 +81,7 @@ export function Plans() {
                 </ul>
                 <Button
                   variant={popular ? "default" : "secondary"}
-                  onClick={() => toast.add({ title: `You picked ${name}`, description: "Nothing is for sale here." })}
+                  onClick={() => toast.add({ title: "This is a demo", description: `You selected the ${name} plan.` })}
                 >
                   Choose {name}
                 </Button>

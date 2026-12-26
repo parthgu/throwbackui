@@ -7,8 +7,8 @@ import { cn } from "cn";
 import { useFormReset } from "@/registry/throwbackui/hooks/use-form-reset";
 
 /**
- * One choice out of a few. It is a radio group, so arrow keys move the choice and
- * screen readers announce it. Give it an `aria-label` or `aria-labelledby`.
+ * A radio group that looks like a segmented control. Give it an `aria-label` or
+ * `aria-labelledby`.
  */
 function SegmentedControl<Value>({
   className,

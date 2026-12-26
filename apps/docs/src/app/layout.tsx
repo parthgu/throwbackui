@@ -9,7 +9,7 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const figtree = Figtree({ subsets: ["latin"], variable: "--font-figtree" });
 
 const title = "Throwback UI";
-const description = "Open source React components with a soft glass look.";
+const description = "Open source React components with a glossy look, built on Base UI and Tailwind CSS.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://throwbackui.com"),

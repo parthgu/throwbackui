@@ -9,7 +9,7 @@ function Card({
   size = "default",
   ...props
 }: React.ComponentProps<"div"> & {
-  /** The space inside. Use `sm` for stats and narrow columns. */
+  /** The amount of padding. Use `sm` for stats and narrow columns. */
   size?: "default" | "sm";
 }) {
   return (
@@ -61,7 +61,7 @@ function CardDescription({ className, ...props }: React.ComponentProps<"div">) {
   );
 }
 
-/** Sits at the end of the header: a button, a menu or a badge. It goes under the title when there is no room. */
+/** A button, menu or badge at the end of the header. It moves under the title when there isn't enough room. */
 function CardAction({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -81,7 +81,7 @@ function CardContent({ className, ...props }: React.ComponentProps<"div">) {
   );
 }
 
-/** A row under a line at the bottom, for the actions. */
+/** A row for actions at the bottom, with a divider above it. */
 function CardFooter({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div

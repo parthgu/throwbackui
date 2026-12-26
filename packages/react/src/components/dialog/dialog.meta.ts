@@ -3,24 +3,24 @@ import type { ComponentMeta } from "../../meta";
 export default {
   title: "Dialog",
   group: "Overlays",
-  description: "A flat white panel over the page, for one short task or question.",
+  description: "A modal window for a short task or a confirmation.",
   use: [
-    "The person has to finish or answer something before they go on, such as renaming a file.",
-    "Ask before deleting something that can't be brought back. Repeat what will be deleted in the title.",
-    "Put the main action last in the footer, with a word that says what it does: Delete project, not OK.",
+    "For a short task that has to be finished before going on, such as renaming a file.",
+    "To confirm a destructive action. Name the item in the title.",
+    "Put the main action last in the footer, and label it with a verb, such as Delete project.",
   ],
   avoid: [
     "For a few details next to a button, use Popover.",
     "For a list of actions, use Dropdown Menu.",
-    "To say that something worked, use Toast, which doesn't interrupt.",
+    "To confirm that something worked, use Toast, which doesn't interrupt the user.",
     "For the main menu on a phone, use Mobile Menu.",
-    "For a long form or several steps, make a page. It can be linked to and survives a reload.",
+    "For a long form or several steps, use a page with its own URL.",
   ],
   examples: [
     { name: "basic", title: "Basic" },
-    { name: "confirm", title: "Asking before deleting", description: "Without the button in the corner there are two clear answers. Focus starts on the safe one." },
-    { name: "scrolling", title: "Long content", description: "The content scrolls between the title and the buttons, which stay in place." },
-    { name: "from-menu", title: "From a menu", description: "Open the dialog with state from `onClick`, and put it next to the menu instead of inside it. Focus returns to the button of the menu." },
+    { name: "confirm", title: "Confirmation", description: "Hide the close button in the corner so there are only two choices. Focus starts on the one that doesn't delete anything." },
+    { name: "scrolling", title: "Long content", description: "Long content scrolls, while the header and footer stay in place." },
+    { name: "from-menu", title: "From a menu", description: "Open the dialog with state, and render it next to the menu, not inside it. Focus returns to the menu button when it closes." },
     { name: "popups-inside", title: "Menus and popovers inside", description: "They open on top of the dialog. Escape closes one layer at a time." },
   ],
   anatomy: `
@@ -39,21 +39,21 @@ export default {
 </Dialog>
 `,
   customize: [
-    { text: "Change the width with `max-w-*`. The margin around it on a phone stays.", code: `<DialogContent className="max-w-2xl">…</DialogContent>` },
+    { text: "Change the width with `max-w-*`. On phones there is always a margin around it.", code: `<DialogContent className="max-w-2xl">…</DialogContent>` },
     { text: "Place it near the top instead of in the middle.", code: `<DialogContent className="self-start">…</DialogContent>` },
-    { text: "Change the space inside with `--inset`, which the title and the footer use too.", code: `<DialogContent className="[--inset:32px]">…</DialogContent>` },
-    { text: "Change the layer behind every dialog with one token.", code: `:root {\n  --tb-overlay: rgb(24 32 48 / 0.4);\n}` },
+    { text: "Change the padding with `--inset`. The header and footer use it too.", code: `<DialogContent className="[--inset:32px]">…</DialogContent>` },
+    { text: "Change the overlay of every dialog with one token.", code: `:root {\n  --tb-overlay: rgb(24 32 48 / 0.4);\n}` },
   ],
   keyboard: [
-    ["Tab, Shift + Tab", "Moves through the dialog, and around again at the end."],
+    ["Tab, Shift + Tab", "Moves through the dialog and wraps around at the end."],
     ["Escape", "Closes it and returns focus to the button that opened it."],
   ],
   accessibility: [
     "Every dialog needs a `DialogTitle`, which becomes its name. To hide it, add the class `sr-only`.",
-    "Focus starts on the first field or button. On a touch screen it starts on the panel, so the keyboard doesn't jump up. It also does when there are only buttons after a long text, so people start at the top. Pass `initialFocus` to choose another place.",
+    "Focus starts on the first field or button. On touch screens it starts on the panel, so the keyboard doesn't open. It also starts on the panel when only buttons follow a long text, so reading starts at the top. Change it with `initialFocus`.",
     "The page behind it can't be scrolled, clicked or read until it closes.",
     "On a phone it stays above the on-screen keyboard.",
-    "A press outside closes it. Add `disablePointerDismissal` to the Dialog when someone could lose what they typed.",
+    "Clicking outside closes it. Set `disablePointerDismissal` on Dialog if that could lose the user's input.",
   ],
   props: {
     Dialog: ["open", "defaultOpen", "onOpenChange", "modal", "disablePointerDismissal"],

@@ -39,7 +39,7 @@ for (const component of components) {
 }
 write(
   `${pagesFolder}/index.mdx`,
-  `---\ntitle: All Components\ndescription: Every component, with a live preview.\nwide: true\n---\n\n<Gallery />\n`,
+  `---\ntitle: All Components\ndescription: Browse all Throwback UI components.\nwide: true\n---\n\n<Gallery />\n`,
 );
 
 // Until the first release, the pages say that the npm package isn't there yet.
@@ -128,7 +128,7 @@ for (const { path, content } of markdown) {
 const sections = [...new Set(written.map(({ section }) => section))];
 const llms = [
   "# Throwback UI",
-  "> React components with a soft glass look, for React 19 and Tailwind CSS 4. Built on Base UI, with the component names and props of shadcn/ui. Install them from npm, or copy the source with the shadcn CLI.",
+  "> Glossy React components for React 19 and Tailwind CSS 4. Built on Base UI, with the same component names and props as shadcn/ui. Install them from npm, or copy the source with the shadcn CLI.",
   `Every page has a Markdown version at the same address with \`.md\` added. All of them in one file: ${site}/llms-full.txt`,
   ...sections.map((section) => {
     const lines = written

@@ -53,7 +53,7 @@ function Button({
 }: Omit<ButtonPrimitive.Props, "className"> &
   VariantProps<typeof buttonVariants> & {
     className?: string;
-    /** Shows a spinner in place of any icon and ignores clicks. Focus stays on the button. */
+    /** Shows a spinner instead of the icon and ignores clicks. The button keeps focus. */
     loading?: boolean;
   }) {
   return (

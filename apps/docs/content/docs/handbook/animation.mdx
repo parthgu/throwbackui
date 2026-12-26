@@ -1,30 +1,28 @@
 ---
 title: Animation
-description: How things move, and how to change it.
+description: The default transitions, and how to change them.
 ---
 
-Movement here is short and small. It shows where something came from, then gets out of the way.
+All animations are CSS transitions, so you don't need an animation library.
 
-- Colors and edges change in 120 milliseconds.
-- Popovers, menus and dialogs fade in and grow from 98% in 150 milliseconds.
-- Thumbs slide to their new place in 200 milliseconds.
+- Color and border changes take 120 ms.
+- Popovers, menus and dialogs fade in and scale up from 98% in 150 ms.
+- Thumbs, such as the one in a switch, slide in 200 ms.
 
-It is all plain CSS transitions, so there is no animation library to install.
+## Reduced motion
 
-## Less motion
+The components turn off their transitions when the user prefers reduced motion. If you add your own transition classes, prefix them with `motion-safe:`.
 
-When someone asks their system to reduce motion, nothing slides, grows or presses in. Everything still works, and it changes at once. You don't have to do anything for this, except in the classes you add yourself: put `motion-safe:` in front of them.
+## Customize a transition
 
-## Change one
-
-Popups have `data-starting-style` while they open and `data-ending-style` while they close. They stay on the page until the transition is over. This one slides down a little as well:
+Popups have `data-starting-style` while they open and `data-ending-style` while they close. They are unmounted after the transition ends. This popover also slides down:
 
 ```tsx
 <PopoverContent className="transition-[opacity,scale,translate] data-starting-style:-translate-y-2 data-ending-style:-translate-y-2">
 ```
 
-To turn it off for one popup, add `transition-none`.
+To turn off the transition of one popup, add `transition-none`.
 
-## With an animation library
+## Use an animation library
 
-Base UI's guide for [animation](https://base-ui.com/react/handbook/animation) explains how to use Motion with its parts. The same steps work here, through the `render` prop.
+To use Motion, follow the [Base UI animation guide](https://base-ui.com/react/handbook/animation). It works the same way here, through the `render` prop.

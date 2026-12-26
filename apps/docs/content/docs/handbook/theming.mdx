@@ -1,11 +1,11 @@
 ---
 title: Theming
-description: Change the colors, corners and shadows of every component at once.
+description: Change colors, corners and shadows with CSS variables.
 ---
 
-Every color, corner and shadow is a CSS variable. Change it in one place and all the components follow.
+Every color, corner radius and shadow is a CSS variable, so you can change the whole library from one place.
 
-With shadcn, the variables are in your main CSS file and you edit them there. With npm, set them again below the import:
+With shadcn, edit the variables in your main CSS file. With npm, override them after the import:
 
 ```css
 @import "tailwindcss";
@@ -17,9 +17,9 @@ With shadcn, the variables are in your main CSS file and you edit them there. Wi
 }
 ```
 
-## Another main color
+## Change the main color
 
-The blue gel is seven colors: four for the gradient, one for the edge, one for the text and one for the shade. This makes it green:
+The blue gel uses seven colors: four for the gradient, and one each for the border, text and inner shadow. This example makes it green:
 
 ```css
 :root {
@@ -31,7 +31,7 @@ The blue gel is seven colors: four for the gradient, one for the edge, one for t
   --tb-gel-ink: #0b2a10;
   --tb-gel-shade: rgb(20 120 40 / 0.18);
 
-  /* The flat blue goes with it */
+  /* Links, focus rings and selected items */
   --tb-link: #1d6b2a;
   --tb-ring: #1d6b2a;
   --tb-soft: #e4f5e5;
@@ -39,11 +39,11 @@ The blue gel is seven colors: four for the gradient, one for the edge, one for t
 }
 ```
 
-Keep the text at 4.5:1 or more on the darkest part of the gradient, which is `--tb-gel-low`.
+Make sure the text has a contrast of at least 4.5:1 on `--tb-gel-low`, the darkest part of the gradient.
 
-## Only part of a page
+## Theme part of a page
 
-Variables follow the page's structure, so you can set them on any element:
+You can set the variables on any element to change everything inside it:
 
 ```tsx
 <section className="[--tb-radius-control:12px]">
@@ -51,20 +51,20 @@ Variables follow the page's structure, so you can set them on any element:
 </section>
 ```
 
-Menus and dialogs are added at the end of `<body>`, outside that element. Put the variable on `:root`, or on the popup's own `className`.
+Menus and dialogs are rendered at the end of `<body>`, so they don't inherit these variables. Set them on `:root` or on the popup itself.
 
 ## Corners
 
-`--tb-radius-control` is fully round. For squarer buttons, set it to something like `10px`. Tiles, cards and popups use `--tb-radius-tile`, and rows inside a popup follow it.
+`--tb-radius-control` sets the corners of buttons and is fully round by default. For squarer buttons, set it to a value such as `10px`. Tiles, cards and popups use `--tb-radius-tile`.
 
 <Tokens group="Corners" />
 
 ## Shadows
 
-There are two. The low one is for buttons and tiles, and the high one is for what opens on top of the page.
+There are two shadows. The low one is for buttons and tiles, and the high one is for popups.
 
-<Tokens group="Two elevations, no more" />
+<Tokens group="Shadows" />
 
-## Dark theme
+## Dark mode
 
-There isn't one yet. It is planned for version 0.5, as a design of its own and not an inverted light theme. Until then, `dark:` classes have no effect on the components.
+Dark mode isn't supported yet. It is planned for version 0.5.

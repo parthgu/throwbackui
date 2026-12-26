@@ -19,13 +19,13 @@ export function Stay() {
     <Form
       aria-label="Find a place to stay"
       className="flex h-full flex-col justify-between gap-6"
-      onFormSubmit={() => toast.add({ title: "That worked", description: "There are no real places to book here." })}
+      onFormSubmit={() => toast.add({ title: "This is a demo", description: "There are no real listings to search." })}
     >
       <FieldGroup>
         <Field name="nights">
           <FieldLabel>Dates</FieldLabel>
           <DatePicker mode="range" required min={1} />
-          <FieldError match="valueMissing">Pick your dates.</FieldError>
+          <FieldError match="valueMissing">Select your dates.</FieldError>
           <FieldError match="customError" />
         </Field>
         <Field name="guests">
@@ -45,7 +45,7 @@ export function Stay() {
         </Field>
         <Field name="price">
           <div className="flex justify-between gap-3">
-            <FieldTitle>Price a night</FieldTitle>
+            <FieldTitle>Price per night</FieldTitle>
             <span className="text-tb-ink-muted tabular-nums">
               ${price[0]} to ${price[1]}
             </span>
@@ -64,7 +64,7 @@ export function Stay() {
           <FieldLabel className="font-normal">I’m bringing a pet</FieldLabel>
         </Field>
       </FieldGroup>
-      <Button type="submit">Show places</Button>
+      <Button type="submit">Find stays</Button>
     </Form>
   );
 }

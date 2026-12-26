@@ -33,7 +33,7 @@ export default function PopoverForm() {
             <Field name="name">
               <FieldLabel>Name</FieldLabel>
               <Input required defaultValue={name} autoComplete="off" />
-              <FieldError match="valueMissing">Write a name first.</FieldError>
+              <FieldError match="valueMissing">Enter a name.</FieldError>
             </Field>
             <div className="flex justify-end gap-2">
               <Button variant="secondary" size="sm" onClick={() => setOpen(false)}>

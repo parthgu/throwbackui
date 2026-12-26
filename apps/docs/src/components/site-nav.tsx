@@ -24,19 +24,19 @@ export function SiteNav() {
       <NavigationMenu.List className="tb-track flex rounded-full p-[3px]">
         <Item name="Docs" here={places.Docs.test(pathname)}>
           <div className="grid w-124 grid-cols-2 gap-1 p-2">
-            <Entry href="/docs/quick-start" title="Quick start" text="Install it and add a first button" />
-            <Entry href="/docs/design-principles" title="Design principles" text="What shines, and what stays flat" />
-            <Entry href="/docs/handbook/theming" title="Theming" text="Change the look from one file" />
-            <Entry href="/docs/handbook/materials" title="Materials" text="Classes for glass and gel" />
+            <Entry href="/docs/quick-start" title="Quick start" text="Install and add a component" />
+            <Entry href="/docs/design-principles" title="Design principles" text="How to use color and gloss" />
+            <Entry href="/docs/handbook/theming" title="Theming" text="Change colors and corners" />
+            <Entry href="/docs/handbook/materials" title="Materials" text="The glass and gloss classes" />
             <Entry href="/docs/frameworks" title="Frameworks" text="Setup for Next.js, Vite and others" />
-            <Entry href="/docs/releases" title="Releases" text="What changed in each version" />
+            <Entry href="/docs/releases" title="Releases" text="Changelog and roadmap" />
           </div>
         </Item>
         <Item name="Components" here={places.Components.test(pathname)}>
           <div className="flex w-3xl gap-2 p-2">
             <div className="site-light grid w-52 shrink-0 gap-1.5 rounded-[20px] p-2.5">
               <Picture href="/docs/components/calendar" title="Calendar" text="And Date Picker" art={<MonthArt />} />
-              <Picture href="/docs/components/mobile-menu" title="Mobile Menu" text="Made of tiles" art={<MenuArt />} />
+              <Picture href="/docs/components/mobile-menu" title="Mobile Menu" text="Full screen, for phones" art={<MenuArt />} />
             </div>
             <div className="min-w-0 flex-1 py-2">
               <div className="columns-4 gap-0">
@@ -66,7 +66,7 @@ export function SiteNav() {
                 render={<Link href="/docs/components" />}
                 className="mx-2.5 inline-flex items-center gap-1.5 rounded-md text-sm font-medium text-tb-link underline-offset-4 outline-tb-ring hover:underline focus-visible:outline-2 focus-visible:outline-offset-2"
               >
-                See them all in one place
+                View all components
                 <ArrowRightIcon aria-hidden="true" className="size-3.5" />
               </NavigationMenu.Link>
             </div>
@@ -74,9 +74,9 @@ export function SiteNav() {
         </Item>
         <Item name="For agents" here={places["For agents"].test(pathname)}>
           <div className="grid w-80 gap-1 p-2">
-            <Entry href="/docs/agents/skill" title="Agent skill" text="Teaches an agent which component to use" />
-            <Entry href="/docs/agents/mcp" title="MCP server" text="Lets an agent search and install" />
-            <Entry href="/docs/agents/llms-txt" title="llms.txt" text="Every page as plain text" />
+            <Entry href="/docs/agents/skill" title="Agent skill" text="Setup and usage rules for your agent" />
+            <Entry href="/docs/agents/mcp" title="MCP server" text="Search and install components" />
+            <Entry href="/docs/agents/llms-txt" title="llms.txt" text="The docs in Markdown" />
           </div>
         </Item>
       </NavigationMenu.List>

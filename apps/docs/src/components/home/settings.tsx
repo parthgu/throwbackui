@@ -22,14 +22,14 @@ export function Settings() {
       <Field orientation="horizontal">
         <FieldContent>
           <FieldLabel>Mentions</FieldLabel>
-          <FieldDescription>When someone writes your name.</FieldDescription>
+          <FieldDescription>When someone mentions you.</FieldDescription>
         </FieldContent>
         <Switch defaultChecked />
       </Field>
       <Field orientation="horizontal">
         <FieldContent>
           <FieldLabel>Reminders</FieldLabel>
-          <FieldDescription>At nine, on the days you pick.</FieldDescription>
+          <FieldDescription>Sent at 9:00 on the days you choose.</FieldDescription>
         </FieldContent>
         <Switch checked={reminders} onCheckedChange={setReminders} />
       </Field>

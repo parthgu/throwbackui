@@ -20,7 +20,7 @@ import { Button, buttonVariants } from "@/registry/throwbackui/ui/button";
 // https://github.com/shadcn-ui/ui/blob/main/LICENSE.md
 
 type CalendarProps = React.ComponentProps<typeof DayPicker> & {
-  /** The look of the previous and next buttons. shadcn defaults to `ghost`, this to glossy silver. */
+  /** The variant of the previous and next buttons. The default in shadcn/ui is `ghost`. */
   buttonVariant?: React.ComponentProps<typeof Button>["variant"];
 };
 

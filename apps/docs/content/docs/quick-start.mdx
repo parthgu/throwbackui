@@ -1,38 +1,38 @@
 ---
 title: Quick Start
-description: Put your first component on the screen in a couple of minutes.
+description: Install Throwback UI and add your first component.
 ---
 
-You need a project with React 19 and Tailwind CSS 4. If you don't have one yet, `npx shadcn@latest init` makes one.
+You need a project with React 19 and Tailwind CSS 4. If you don't have one, run `npx shadcn@latest init` to create one.
 
-## Choose how to install
+## Choose an install method
 
 | | shadcn | npm |
 | --- | --- | --- |
-| What happens | The source is copied into your project | It is added to `package.json` |
-| Good for | Changing the code yourself | One version across several apps |
-| Updates | You run the command again and compare | You change the version number |
+| How it works | Copies the source into your project | Adds a dependency to `package.json` |
+| Best for | Editing the components yourself | Using the same version in several apps |
+| Updating | Run the command again and review the changes | Update the package version |
 
-Both give you the same components. The switch below changes every code sample on this site.
+The components are the same either way. This setting changes the code samples on the whole site:
 
 <InstallSwitch />
 
-## With shadcn
+## Install with shadcn
 
-If the project has no `components.json`, set it up first. Then add a component:
+Run `init` first if your project has no `components.json`. Then add a component:
 
 ```bash
 npx shadcn@latest init
 npx shadcn@latest add parthgu/throwbackui/button
 ```
 
-The command also adds the theme: the colors, corners and shadows go into your main CSS file.
+This also adds the theme variables to your main CSS file.
 
-`init` adds a Button of its own. Say yes when the CLI asks to replace it.
+`init` also adds shadcn's own Button. When the CLI asks if you want to overwrite it, choose yes.
 
-To stay on one version, add its tag to the end, such as `parthgu/throwbackui/button#v0.1.0`.
+To pin a version, add its tag, such as `parthgu/throwbackui/button#v0.1.0`.
 
-## With npm
+## Install with npm
 
 <Unreleased />
 
@@ -40,16 +40,16 @@ To stay on one version, add its tag to the end, such as `parthgu/throwbackui/but
 npm install @throwbackui/react @base-ui/react
 ```
 
-Then add the styles to your main CSS file, after Tailwind:
+Then import the styles in your main CSS file, after Tailwind:
 
 ```css
 @import "tailwindcss";
 @import "@throwbackui/react/styles.css";
 ```
 
-Each component has its own import path, so you only ship what you use.
+Each component has its own import path, so your bundle only includes the ones you use.
 
-## Use it
+## Use a component
 
 ```tsx
 import { Button } from "@throwbackui/react/button";
@@ -59,19 +59,19 @@ export default function Page() {
 }
 ```
 
-## Set the page color
+## Set the page background
 
-Glass and gloss need a calm background. These classes on `<body>` give the page its canvas color, the text color and the slightly tight letter spacing:
+Add these classes to `<body>` to set the background color, text color and letter spacing:
 
 ```tsx
 <body className="bg-tb-canvas text-tb-ink tracking-(--tb-tracking) antialiased">
 ```
 
-The look works with any font. This site uses Inter.
+You can use any font. This site uses Inter.
 
-## Working with a coding agent
+## Use a coding agent
 
-Install the [agent skill](/docs/agents/skill) and ask for what you want in plain words:
+Install the [agent skill](/docs/agents/skill) so your agent knows how to use the library:
 
 ```bash
 npx skills add parthgu/throwbackui

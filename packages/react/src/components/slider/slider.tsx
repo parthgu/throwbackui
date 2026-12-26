@@ -12,10 +12,10 @@ import { useFormReset } from "@/registry/throwbackui/hooks/use-form-reset";
 declare const process: { env: { NODE_ENV?: string } };
 
 /**
- * Picks a number, or a range of numbers, by dragging a handle along a groove.
+ * Picks a number, or a range of numbers, by dragging a thumb along a track.
  *
- * Every handle needs a name. Pass `aria-label`, point `aria-labelledby` at the text next to it, or
- * put it in a Field with a label. For a range, also pass `thumbLabels`.
+ * Every thumb needs an accessible name. Pass `aria-label`, point `aria-labelledby` at the text next
+ * to it, or put it in a Field with a label. For a range, also pass `thumbLabels`.
  */
 function Slider<Value extends number | readonly number[]>({
   className,
@@ -29,7 +29,7 @@ function Slider<Value extends number | readonly number[]>({
   ...props
 }: Omit<SliderPrimitive.Root.Props<Value>, "className" | "children"> & {
   className?: string;
-  /** The name of each handle, in order, such as `["Lowest price", "Highest price"]`. */
+  /** The name of each thumb, in order, such as `["Lowest price", "Highest price"]`. */
   thumbLabels?: readonly string[];
 }) {
   const current = value ?? defaultValue;
