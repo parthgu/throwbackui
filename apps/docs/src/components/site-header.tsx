@@ -22,7 +22,7 @@ export function SiteHeader({ wide = false }: { wide?: boolean }) {
         Skip to content
       </a>
       <header
-        className={`site-bar pointer-events-auto relative isolate mx-auto grid h-15 grid-cols-[1fr_auto] items-center gap-4 rounded-full pr-2.5 pl-4 md:grid-cols-[1fr_auto_1fr] md:pl-5 ${wide ? "max-w-[88rem]" : "max-w-[76rem]"}`}
+        className={`site-bar pointer-events-auto relative isolate mx-auto grid min-h-15 grid-cols-[minmax(0,1fr)_auto] items-center gap-4 rounded-full pr-2.5 pl-4 md:grid-cols-[1fr_auto_1fr] md:pl-5 ${wide ? "max-w-[88rem]" : "max-w-[76rem]"}`}
       >
         <Link href="/" className="justify-self-start rounded-md outline-offset-4 outline-tb-ring focus-visible:outline-2">
           <Logo />

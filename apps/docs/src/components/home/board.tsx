@@ -15,7 +15,7 @@ import { Chat } from "./chat";
 /** The picture at the top of the home page: one wall of glass tiles, and every one of them works. */
 export function Board() {
   return (
-    <div className="site-rise grid gap-2 text-left md:grid-cols-2 lg:grid-cols-[21.5rem_minmax(0,1fr)_20rem]">
+    <div className="site-rise grid grid-cols-[minmax(0,1fr)] gap-2 text-left md:grid-cols-2 lg:grid-cols-[21.5rem_minmax(0,1fr)_20rem]">
       <Dates />
       <Pane className="order-first flex flex-col p-5 md:max-lg:order-none lg:order-none">
         <Chat />
@@ -101,7 +101,7 @@ function Controls() {
         </span>
         <Switch aria-labelledby="board-public" defaultChecked />
       </Pane>
-      <Pane className="flex items-center justify-between gap-3 py-3.5 pr-3.5 pl-4">
+      <Pane className="flex flex-wrap items-center justify-between gap-3 py-3.5 pr-3.5 pl-4">
         <AvatarGroup role="group" aria-label="People on this project">
           {["Mina Sato", "Omar Haddad", "Lucía Ortega"].map((name) => (
             <Avatar key={name} role="img" aria-label={name}>

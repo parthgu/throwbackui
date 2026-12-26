@@ -54,7 +54,7 @@ export default function Page() {
               Get started
             </Link>
             <Link href="/docs/components" className={buttonVariants({ variant: "secondary", size: "lg" })}>
-              See the components
+              All components
             </Link>
           </div>
           <div className="site-light mx-auto mt-14 max-w-[76rem] rounded-[36px] p-2.5 md:mt-20 md:rounded-[44px] md:p-6">
@@ -75,7 +75,7 @@ export default function Page() {
           </div>
           <div className="mt-8 flex justify-center">
             <Link href="/docs/components" className={buttonVariants({ variant: "secondary" })}>
-              See all {allComponents.length} components
+              All {allComponents.length} components
             </Link>
           </div>
         </Section>
@@ -94,7 +94,7 @@ export default function Page() {
           title="Made of light, not images"
           text="Every highlight and shadow is CSS, so it stays sharp at any size. Change the colors in one file, and every component follows."
         >
-          <div className="rounded-[36px] border border-tb-line px-5 pb-10 md:tb-dots md:rounded-[44px]">
+          <div className="overflow-x-clip rounded-[36px] border border-tb-line px-5 pb-10 md:tb-dots md:rounded-[44px]">
             <Anatomy />
           </div>
           <div className="mt-8 flex justify-center">
@@ -187,12 +187,12 @@ function A({ href, children }: { href: string; children: ReactNode }) {
   );
 }
 
-const heading = "font-display text-[2.5rem] leading-[1.06] font-medium tracking-[-0.04em] text-balance md:text-6xl";
+const heading = "font-display text-[2.5rem] leading-[1.06] font-medium tracking-[-0.04em] text-balance wrap-break-word md:text-6xl";
 
 function Section({ title, text, children }: { title: string; text: string; children: ReactNode }) {
   return (
     <section className="mx-auto mt-28 max-w-[78.5rem] px-3 md:mt-40 md:px-5">
-      <div className="mb-10 grid items-end gap-x-10 gap-y-4 px-2 md:mb-12 md:grid-cols-[1.4fr_1fr]">
+      <div className="mb-10 grid grid-cols-[minmax(0,1fr)] items-end gap-x-10 gap-y-4 px-2 md:mb-12 md:grid-cols-[1.4fr_1fr]">
         <h2 className={`max-w-2xl ${heading}`}>{title}</h2>
         <p className="max-w-md text-lg leading-relaxed text-pretty text-tb-ink-muted md:justify-self-end">{text}</p>
       </div>

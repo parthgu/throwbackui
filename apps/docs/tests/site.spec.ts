@@ -13,6 +13,8 @@ test.beforeEach(async ({ page }) => {
   errors.length = 0;
   page.on("pageerror", (error) => errors.push(String(error)));
   page.on("console", (message) => {
+    // Firefox gives this advice whenever a popup follows its button while the page scrolls.
+    if (message.text().includes("scroll-linked positioning effect")) return;
     if (message.type() === "error" || message.type() === "warning") errors.push(message.text());
   });
   // Base UI connects labels and controls in the browser, so wait for the scripts.
@@ -29,7 +31,58 @@ test("home page is accessible, readable and never scrolls sideways", async ({ pa
       `at ${width}px`,
     ).toBe(0);
   }
+  for (const screen of ["Project", "Team", "Pricing"]) {
+    await page.getByRole("radiogroup", { name: "Example screen" }).getByRole("radio", { name: screen }).click();
+    await expect(page.getByRole("region", { name: screen })).toBeVisible();
+    expect(await lowTextContrast(page), screen).toEqual([]);
+    expect(await problems(page), screen).toEqual([]);
+  }
+});
+
+test("the main menu opens, works by keyboard and closes on the way to a page", async ({ page }) => {
+  const menu = page.getByRole("navigation", { name: "Main" });
+  const components = menu.getByRole("button", { name: "Components" });
+  await components.focus();
+  await page.keyboard.press("Enter");
+  const link = page.getByRole("link", { name: "Date Picker", exact: true }).first();
+  await expect(link).toBeVisible();
+  await expect(page.locator("[data-slot=tile]").filter({ hasText: "Made of tiles" })).toBeInViewport({ ratio: 1 });
+  await expect(page.locator("nav[data-side]")).toHaveCSS("opacity", "1");
+  // The links fade in after the panel. The spinner on this page never ends, so leave it out.
+  await page.waitForFunction(() =>
+    document.getAnimations().every(({ playState, effect }) => playState !== "running" || effect?.getTiming().iterations === Infinity),
+  );
+  expect(await problems(page)).toEqual([]);
   expect(await lowTextContrast(page)).toEqual([]);
+
+  await page.keyboard.press("Escape");
+  await expect(components).toHaveAttribute("aria-expanded", "false");
+  await expect(components).toBeFocused();
+
+  await components.click();
+  await link.click();
+  await expect(page).toHaveURL(/\/docs\/components\/date-picker$/);
+  await expect(components).toHaveAttribute("aria-expanded", "false");
+});
+
+test("the tiles at the top work", async ({ page }) => {
+  const alerts = page.getByRole("button", { name: "Alerts" });
+  await expect(alerts).toHaveAttribute("aria-pressed", "true");
+  await alerts.click();
+  await expect(alerts).toHaveAttribute("aria-pressed", "false");
+  await expect(page.getByText("4 nights")).toBeVisible();
+});
+
+test("a task can be checked and added", async ({ page }) => {
+  const project = page.getByRole("region", { name: "Project" });
+  await expect(project.getByRole("status")).toHaveText("2 tasks left");
+  await project.getByRole("checkbox", { name: "Check the form on a phone" }).click();
+  await expect(project.getByRole("status")).toHaveText("1 task left");
+  await project.getByRole("textbox", { name: "New task" }).fill("Send the invoice");
+  await page.keyboard.press("Enter");
+  await expect(project.getByRole("listitem")).toHaveCount(5);
+  await project.getByRole("radio", { name: "Left to do" }).click();
+  await expect(project.getByRole("listitem")).toHaveCount(2);
 });
 
 test("the menu goes to a page and closes", async ({ page }) => {
@@ -100,6 +153,7 @@ test("the booking form asks for dates, and then goes through", async ({ page }) 
 });
 
 test("a person can be removed from the team and brought back, or invited", async ({ page }) => {
+  await page.getByRole("radio", { name: "Team" }).click();
   const people = page.getByRole("listitem").filter({ hasText: "@example.com" });
   await expect(people).toHaveCount(3);
   await page.getByRole("button", { name: "Options for Omar Haddad" }).click();
@@ -123,6 +177,7 @@ test("a person can be removed from the team and brought back, or invited", async
 });
 
 test("the switch above the prices changes them", async ({ page }) => {
+  await page.getByRole("radio", { name: "Pricing" }).click();
   await page.getByRole("radio", { name: "Yearly" }).click();
   await expect(page.getByText("$120")).toBeVisible();
 });

@@ -83,6 +83,8 @@ export function SiteNav() {
 
       <NavigationMenu.Portal>
         <NavigationMenu.Positioner
+          // The header stays where it is while the page scrolls, and so does this.
+          positionMethod="fixed"
           sideOffset={22}
           collisionPadding={20}
           className="z-40 h-(--positioner-height) w-(--positioner-width) max-w-(--available-width) transition-[top,left,right,bottom] duration-300 ease-[cubic-bezier(0.2,0.9,0.3,1)] data-instant:transition-none motion-reduce:transition-none before:absolute before:inset-x-0 before:-top-6 before:h-6"
