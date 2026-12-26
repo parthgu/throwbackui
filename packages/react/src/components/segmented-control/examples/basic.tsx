@@ -1,12 +1,11 @@
-"use client";
-
 import { SegmentedControl, SegmentedControlItem } from "@throwbackui/react/segmented-control";
 
 export default function SegmentedControlBasic() {
   return (
-    <SegmentedControl aria-label="Billing" defaultValue="month">
-      <SegmentedControlItem value="month">Monthly</SegmentedControlItem>
-      <SegmentedControlItem value="year">Yearly</SegmentedControlItem>
+    <SegmentedControl aria-label="Calendar view" defaultValue="week">
+      <SegmentedControlItem value="day">Day</SegmentedControlItem>
+      <SegmentedControlItem value="week">Week</SegmentedControlItem>
+      <SegmentedControlItem value="month">Month</SegmentedControlItem>
     </SegmentedControl>
   );
 }
