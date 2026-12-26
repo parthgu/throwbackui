@@ -22,7 +22,13 @@ test.beforeEach(async ({ page }) => {
   // last file has loaded, so wait for a control to have its name.
   await expect(page.getByRole("switch", { name: "Gift wrap" })).toBeAttached({ timeout: 15_000 });
 });
-test.afterEach(() => expect(errors).toEqual([]));
+test.afterEach(({ page }) => {
+  // The home page fetches scripts for its links in the background. If a test leaves while it does,
+  // Firefox warns that they failed, so ignore that for a page that is no longer open.
+  const left = (error: string) =>
+    error.includes("Loading failed for the <script>") && !error.includes(`{file: "${page.url()}"`);
+  expect(errors.filter((error) => !left(error))).toEqual([]);
+});
 
 test("home page is accessible, readable and never scrolls sideways", async ({ page }) => {
   expect(await problems(page)).toEqual([]);

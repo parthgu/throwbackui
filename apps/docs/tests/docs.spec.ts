@@ -104,3 +104,10 @@ test("a sample can be copied while it is folded", async ({ page, context, browse
   await page.keyboard.press("Enter");
   await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toContain("export default function");
 });
+
+test("a path inside the npm package is the same for both installs", async ({ page }) => {
+  await page.goto("/docs/agents/llms-txt");
+  await expect(page.getByText("node_modules/")).toHaveText(
+    "node_modules/@throwbackui/react/dist/docs/components/button.md",
+  );
+});
