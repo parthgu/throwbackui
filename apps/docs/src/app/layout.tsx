@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { Figtree, Inter } from "next/font/google";
 import { installScript } from "@/components/docs/install-choice";
+import { themeScript } from "@/components/theme";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
@@ -20,7 +21,10 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f4f5f7",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f4f5f7" },
+    { media: "(prefers-color-scheme: dark)", color: "#101216" },
+  ],
   viewportFit: "cover",
 };
 
@@ -35,7 +39,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       suppressHydrationWarning
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: installScript }} />
+        <script dangerouslySetInnerHTML={{ __html: `${themeScript};${installScript}` }} />
       </head>
       <body className="font-sans antialiased">{children}</body>
     </html>

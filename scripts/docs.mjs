@@ -57,10 +57,13 @@ write(`${docs}/content/docs/releases.mdx`, read(`${docs}/content/releases.mdx`).
 
 // Every token with its value, in the groups that the comments in tokens.css make.
 const tokens = [];
-const [rootRule] = postcss.parse(read("packages/react/src/styles/tokens.css")).nodes.filter(({ selector }) => selector === ":root");
-for (const node of rootRule.nodes) {
+const rules = postcss.parse(read("packages/react/src/styles/tokens.css")).nodes;
+const valuesOf = (theme) => rules.find(({ selector }) => selector === theme).nodes;
+const oneLine = ({ value }) => value.replace(/\s+/g, " ");
+const darkValues = new Map(valuesOf(".dark").map((node) => [node.prop, node.value && oneLine(node)]));
+for (const node of valuesOf(":root")) {
   if (node.type === "comment") tokens.push({ title: node.text.split(/[.:]/)[0], tokens: [] });
-  else tokens.at(-1).tokens.push({ name: node.prop, value: node.value.replace(/\s+/g, " ") });
+  else tokens.at(-1).tokens.push({ name: node.prop, value: oneLine(node), dark: darkValues.get(node.prop) });
 }
 
 // Hand-written pages, in the order of nav.json.
@@ -97,7 +100,10 @@ const plain = (body) =>
     .replace(/<Tokens group="([^"]+)" \/>/g, (_, title) => {
       const group = tokens.find((found) => found.title === title);
       if (!group) throw new Error(`There is no group of tokens called ${title}.`);
-      return `${title}:\n\n${table(["Token", "Value"], group.tokens.map(({ name, value }) => [`\`${name}\``, `\`${value}\``]))}`;
+      const code = (text) => `\`${text}\``;
+      const hasDark = group.tokens.some(({ dark }) => dark);
+      const row = ({ name, value, dark = value }) => [name, value, ...(hasDark ? [dark] : [])].map(code);
+      return `${title}:\n\n${table(["Token", "Value", ...(hasDark ? ["Dark"] : [])], group.tokens.map(row))}`;
     })
     .replace(/<Unreleased \/>/g, unreleased || "")
     // Other tags only wrap text. In a code sample they are the sample.

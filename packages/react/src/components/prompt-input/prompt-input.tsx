@@ -72,7 +72,7 @@ function PromptInput({
         data-disabled={disabled ? "" : undefined}
         className={cn(
           // The corners share a center with the round button inside.
-          "flex w-full min-w-0 cursor-text flex-col rounded-[calc(var(--tb-radius-bubble)+8px)] border border-tb-edge-strong bg-tb-surface p-[7px] text-base tracking-(--tb-tracking) text-tb-ink transition-[border-color] duration-120 has-[textarea:focus-visible]:border-tb-ring has-[textarea:focus-visible]:outline-2 has-[textarea:focus-visible]:outline-offset-1 has-[textarea:focus-visible]:outline-tb-ring has-[textarea[aria-invalid=true]]:border-tb-danger has-[textarea[aria-invalid=true]]:ring-1 has-[textarea[aria-invalid=true]]:ring-tb-danger has-[textarea[aria-invalid=true]:focus-visible]:outline-tb-danger data-disabled:cursor-not-allowed data-disabled:bg-tb-sunken data-disabled:text-tb-ink-muted motion-reduce:transition-none",
+          "flex w-full min-w-0 cursor-text flex-col rounded-[calc(var(--tb-radius-bubble)+8px)] border border-tb-edge-strong bg-tb-surface p-[7px] text-base tracking-(--tb-tracking) text-tb-ink transition-[border-color] duration-120 has-[textarea:focus-visible]:border-tb-ring has-[textarea:focus-visible]:outline-2 has-[textarea:focus-visible]:outline-offset-1 has-[textarea:focus-visible]:outline-tb-ring has-[textarea[aria-invalid=true]]:border-tb-danger has-[textarea[aria-invalid=true]]:ring-1 has-[textarea[aria-invalid=true]]:ring-tb-danger has-[textarea[aria-invalid=true]:focus-visible]:outline-tb-danger data-disabled:cursor-not-allowed data-disabled:bg-tb-disabled data-disabled:text-tb-ink-muted motion-reduce:transition-none",
           className,
         )}
         onSubmit={(event) => {

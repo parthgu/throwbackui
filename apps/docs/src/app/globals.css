@@ -1,6 +1,9 @@
 @import "tailwindcss";
 @import "@throwbackui/react/styles.css";
 
+/* The theme is a class on <html>. See src/components/theme.ts. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 /* The examples live next to each component. */
 @source "../../../../packages/react/src/components/*/examples/*.tsx";
 
@@ -49,7 +52,7 @@
     inset: 0.035em 0.31em auto;
     height: 0.42em;
     border-radius: 999px;
-    background-image: linear-gradient(var(--tb-gel-gloss), rgb(255 255 255 / 0.1));
+    background-image: linear-gradient(var(--tb-gel-gloss), var(--tb-gel-gloss-end) var(--tb-gel-gloss-fade));
   }
 
   outline-offset: 0.05em;
@@ -106,28 +109,40 @@
 
 /*
   The only page background on the site that isn't flat. It has the colors of the blue material in
-  the same order, only paler, with a dot grid.
+  the same order, only paler, with a dot grid. In the dark theme it is a deep blue.
 */
 @utility site-light {
   background-color: var(--tb-soft);
   background-image:
     radial-gradient(var(--tb-lip) 1.2px, transparent 1.6px),
-    linear-gradient(
-      var(--tb-gel-top),
-      color-mix(in oklab, var(--tb-gel-mid) 72%, var(--tb-surface)) 72%,
-      color-mix(in oklab, var(--tb-gel-end) 52%, var(--tb-surface))
-    );
+    linear-gradient(var(--light-top), var(--light-mid) 72%, var(--light-end));
   background-size:
     28px 28px,
     auto;
-  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--tb-gel-mid) 60%, transparent);
+  box-shadow: inset 0 0 0 1px var(--light-edge);
 }
 
-/* Code samples. All of these are at least 4.5:1 on white. */
+/* The code colors are at least 4.5:1 on a card. */
 :root {
   --code-text: var(--tb-ink);
   --code-quiet: #5d6470;
   --code-string: #0a4fc0;
+
+  --light-top: var(--tb-gel-top);
+  --light-mid: color-mix(in oklab, var(--tb-gel-mid) 72%, var(--tb-surface));
+  --light-end: color-mix(in oklab, var(--tb-gel-end) 52%, var(--tb-surface));
+  --light-edge: color-mix(in oklab, var(--tb-gel-mid) 60%, transparent);
+}
+
+.dark {
+  --code-text: var(--tb-ink);
+  --code-quiet: #9aa2b0;
+  --code-string: #93bdff;
+
+  --light-top: color-mix(in oklab, var(--tb-gel-mid) 34%, var(--tb-canvas));
+  --light-mid: color-mix(in oklab, var(--tb-gel-low) 24%, var(--tb-canvas));
+  --light-end: color-mix(in oklab, var(--tb-gel-mid) 32%, var(--tb-canvas));
+  --light-edge: color-mix(in oklab, var(--tb-gel-mid) 45%, var(--tb-canvas));
 }
 
 /* Shows the import path and command for the chosen way to install. */

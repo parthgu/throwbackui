@@ -70,6 +70,8 @@ test("the up and down keys move through vertical tabs", async ({ page }) => {
 
 for (const example of ["basic", "line", "vertical"]) {
   test(`${example}: the server draws the same picture as the browser`, async ({ page, browser, baseURL }) => {
+    // Without scripts, the page is always in the light theme.
+    await page.emulateMedia({ colorScheme: "light" });
     const still = await browser.newPage({ javaScriptEnabled: false, baseURL });
     const shots = [];
     for (const one of [still, page]) {

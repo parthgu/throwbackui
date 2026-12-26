@@ -1,4 +1,5 @@
 import { expect, test, type Locator } from "../test";
+import { tokenColor } from "../focus-ring";
 
 const box = async (target: Locator) => (await target.boundingBox())!;
 
@@ -55,9 +56,10 @@ test("the focus ring of a middle button is above both neighbors", async ({ page 
   await page.keyboard.press("Tab");
   // Safari only tabs to buttons when a system setting is on.
   await middle.focus();
+  const ring = (await tokenColor(page, "--tb-ring")).match(/\d+/g)!.map(Number);
   const { x, y, width, height } = await box(middle);
   for (const at of [x - 4.5, x + width + 3.5]) {
-    expect(await pixel(middle, Math.floor(at), Math.round(y + height / 2))).toEqual([10, 79, 192]);
+    expect(await pixel(middle, Math.floor(at), Math.round(y + height / 2))).toEqual(ring);
   }
 });
 

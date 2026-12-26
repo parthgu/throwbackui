@@ -55,7 +55,7 @@ export default {
     page: "tooltip",
     differences: [
       "The default `delay` is 400 ms instead of 0, so tooltips don't flash while the pointer moves across the page.",
-      "It is white like the other popups, and has no arrow.",
+      "It has the same background as the other popups, and no arrow.",
       "The default `sideOffset` is 8 instead of 4, which leaves room for the focus ring.",
     ],
   },

@@ -29,21 +29,25 @@ jobs:
       - run: pnpm test
 
   browser:
-    name: Browser tests (${{ matrix.browser }})
+    name: Browser tests (${{ matrix.project }})
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        browser: [chromium, webkit, firefox]
+        include:
+          - { project: chromium, browser: chromium }
+          - { project: chromium-dark, browser: chromium }
+          - { project: webkit, browser: webkit }
+          - { project: firefox, browser: firefox }
     steps:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/setup
       - run: pnpm --filter @throwbackui/docs exec playwright install --with-deps ${{ matrix.browser }}
-      - run: pnpm test:browser --project ${{ matrix.browser }}
+      - run: pnpm test:browser --project ${{ matrix.project }}
       - uses: actions/upload-artifact@v7
         if: failure()
         with:
-          name: browser-${{ matrix.browser }}
+          name: browser-${{ matrix.project }}
           path: apps/docs/test-results
 
   parity:

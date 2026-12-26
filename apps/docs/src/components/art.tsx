@@ -8,7 +8,7 @@ export function MonthArt() {
         day === 9 ? (
           <span key={day} className="tb-gel relative isolate -m-[3px] size-4.5 rounded-full text-[0.4rem]" />
         ) : (
-          <span key={day} className="size-3 rounded-full bg-tb-surface" />
+          <span key={day} className="size-3 rounded-full bg-tb-surface dark:bg-tb-link/30" />
         ),
       )}
     </span>

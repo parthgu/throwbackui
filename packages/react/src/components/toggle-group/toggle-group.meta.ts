@@ -43,7 +43,7 @@ export default {
     "Every item is a button that is announced as pressed or not pressed.",
     "Give the group an `aria-label` that says what the items change, and give every item with only an icon its own.",
     "A Field doesn't label it automatically. Point `aria-labelledby` at the visible label.",
-    "Pressed items have a darker border and an inset look, so the state doesn't rely on color. In high contrast mode they are filled.",
+    "Pressed items have a stronger border and an inset look, so the state doesn't rely on color. In high contrast mode they are filled.",
     "Keep the label the same when an item is pressed. If it changed from Mute to Unmute, a screen reader would say both the new name and the state.",
   ],
   props: {

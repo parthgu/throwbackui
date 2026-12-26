@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "../test";
+import { tokenColor } from "../focus-ring";
 import { textContrast } from "../contrast";
 
 const today = new Date(2026, 11, 9, 12);
@@ -140,7 +141,7 @@ test("a focused day has a ring", async ({ page }) => {
   await page.locator(picked).focus();
   await expect(page.locator(picked)).toHaveCSS("outline-style", "solid");
   await expect(page.locator(picked)).toHaveCSS("outline-width", "2px");
-  await expect(page.locator(picked)).toHaveCSS("outline-color", "rgb(10, 79, 192)");
+  await expect(page.locator(picked)).toHaveCSS("outline-color", await tokenColor(page, "--tb-ring"));
 });
 
 test("text is at least 4.5:1", async ({ page }) => {

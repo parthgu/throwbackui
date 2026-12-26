@@ -38,7 +38,7 @@ function SelectTrigger({
       className={cn(
         "flex w-fit max-w-full min-w-0 cursor-pointer items-center justify-between gap-2 rounded-(--tb-radius-field) border border-tb-edge-strong bg-tb-surface text-start tracking-(--tb-tracking) whitespace-nowrap text-tb-ink transition-[border-color] duration-120 select-none data-[size=default]:h-10 data-[size=default]:ps-3.5 data-[size=default]:pe-3 data-[size=default]:text-base data-[size=sm]:h-8 data-[size=sm]:ps-3 data-[size=sm]:pe-2.5 data-[size=sm]:text-[0.9375rem]",
         "focus-visible:border-tb-ring focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-tb-ring data-placeholder:text-tb-ink-muted",
-        "data-disabled:cursor-not-allowed data-disabled:bg-tb-sunken data-disabled:text-tb-ink-muted data-readonly:cursor-default",
+        "data-disabled:cursor-not-allowed data-disabled:bg-tb-disabled data-disabled:text-tb-ink-muted data-readonly:cursor-default",
         "aria-invalid:border-tb-danger aria-invalid:ring-1 aria-invalid:ring-tb-danger aria-invalid:focus-visible:outline-tb-danger motion-reduce:transition-none",
         className,
       )}

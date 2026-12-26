@@ -31,7 +31,7 @@ export default {
 </AvatarGroup>`,
   customize: [
     { text: "Any `size-*` class works on the avatar.", code: `<Avatar className="size-16">` },
-    { text: "The ring in a group and around a badge is white, to match a card. On the gray page background, change it to match.", code: `<AvatarGroup className="*:ring-tb-canvas!">` },
+    { text: "The ring in a group and around a badge has the color of a card. On the page background, change it to match.", code: `<AvatarGroup className="*:ring-tb-canvas!">` },
     { text: "For a picture from `next/image`, pass it to `render`.", code: `<AvatarImage render={<Image src="/maya.jpg" width={40} height={40} alt="Maya Rao" />} />` },
   ],
   accessibility: [

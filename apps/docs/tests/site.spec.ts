@@ -93,6 +93,36 @@ test("a link to another page opens it at the top", async ({ page }) => {
   }
 });
 
+test("the theme follows the system until one is picked", async ({ page }) => {
+  const html = page.locator("html");
+  const isDark = /(^| )dark( |$)/;
+  const toggle = page.getByRole("banner").getByRole("button", { name: "Dark mode" });
+  await page.emulateMedia({ colorScheme: "dark" });
+  await expect(html).toHaveClass(isDark);
+  await expect(toggle).toHaveAttribute("aria-pressed", "true");
+  await page.emulateMedia({ colorScheme: "light" });
+  await expect(html).not.toHaveClass(isDark);
+  await expect(toggle).toHaveAttribute("aria-pressed", "false");
+
+  // A choice wins over the system, and is still there on the next visit before the page is drawn.
+  await toggle.click();
+  await expect(html).toHaveClass(isDark);
+  await page.goto("/docs/quick-start", { waitUntil: "commit" });
+  await expect(html).toHaveClass(isDark);
+  await expect(toggle).toHaveAttribute("aria-pressed", "true");
+
+  // Going back to what the system uses means following it again.
+  await toggle.click();
+  await expect(html).not.toHaveClass(isDark);
+  await page.emulateMedia({ colorScheme: "dark" });
+  await expect(html).toHaveClass(isDark);
+
+  await page.setViewportSize(phone);
+  await page.getByRole("button", { name: "Open menu" }).click();
+  await page.getByRole("dialog", { name: "Throwback UI" }).getByRole("button", { name: "Dark mode" }).click();
+  await expect(html).not.toHaveClass(isDark);
+});
+
 test("the tiles at the top work", async ({ page }) => {
   const alerts = page.getByRole("button", { name: "Alerts" });
   await expect(alerts).toHaveAttribute("aria-pressed", "true");

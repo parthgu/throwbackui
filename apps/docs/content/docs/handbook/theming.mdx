@@ -37,9 +37,26 @@ The blue gel uses seven colors: four for the gradient, and one each for the bord
   --tb-soft: #e4f5e5;
   --tb-soft-hover: #d3edd5;
 }
+
+.dark {
+  --tb-gel-top: #338a42;
+  --tb-gel-mid: #2b7d39;
+  --tb-gel-low: #1c5c28;
+  --tb-gel-end: #2f8040;
+  --tb-gel-edge: #7cc487;
+  --tb-gel-ink: #ffffff;
+  --tb-gel-shade: rgb(2 30 8 / 0.3);
+
+  --tb-link: #8fd69b;
+  --tb-ring: #8fd69b;
+  --tb-soft: #17381d;
+  --tb-soft-hover: #1f4a27;
+}
 ```
 
-Make sure the text has a contrast of at least 4.5:1 on `--tb-gel-low`, the darkest part of the gradient.
+With npm, a color you set in `:root` applies to both themes, so set the dark one as well.
+
+Make sure the text has a contrast of at least 4.5:1 on `--tb-gel-mid` and `--tb-gel-low`, the colors behind it.
 
 ## Theme part of a page
 
@@ -67,4 +84,4 @@ There are two shadows. The low one is for buttons and tiles, and the high one is
 
 ## Dark mode
 
-Dark mode isn't supported yet. It is planned for version 0.5.
+The dark theme has its own values for the colors and shadows. See [Dark Mode](/docs/handbook/dark-mode).

@@ -9,7 +9,7 @@ import { cn } from "cn";
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
 // https://github.com/shadcn-ui/ui/blob/main/LICENSE.md
 
-// Pressed looks pushed in: a dark edge, shade under the top edge and a pale blue fill. The edge
+// Pressed looks pushed in: a strong edge, shade under the top edge and a soft blue fill. The edge
 // and the shade say it without color.
 const toggleVariants = cva(
   "relative isolate inline-flex shrink-0 cursor-pointer items-center justify-center rounded-(--tb-radius-control) border font-medium tracking-(--tb-tracking) whitespace-nowrap text-tb-ink-muted select-none transition-opacity duration-120 hover:bg-tb-track hover:text-tb-ink focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-tb-ring active:bg-tb-line data-disabled:cursor-default data-disabled:pointer-events-none not-group-data-disabled/toggle-group:data-disabled:opacity-50 data-pressed:z-1 data-pressed:border-(--tb-gel-edge) data-pressed:bg-tb-soft data-pressed:text-(--tb-gel-ink) data-pressed:shadow-[inset_0_2px_4px_var(--tb-gel-shade),0_1px_0_var(--tb-lip)] data-pressed:hover:bg-tb-soft-hover data-pressed:focus-visible:z-10 motion-reduce:transition-none forced-colors:data-pressed:border-[CanvasText] forced-colors:data-pressed:bg-[Highlight] forced-colors:data-pressed:text-[HighlightText] forced-colors:data-pressed:forced-color-adjust-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",

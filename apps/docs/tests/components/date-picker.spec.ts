@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Locator, type Page } from "../test";
+import { tokenColor } from "../focus-ring";
 import { openEarly } from "../early";
 import { edgeContrast, textContrast } from "../contrast";
 
@@ -345,11 +346,11 @@ test("looks the same as Input", async ({ page }) => {
     expect(await looks(field(page))).toEqual(expected);
     return expected.ring;
   };
-  expect(await focused()).toBe("solid 2px rgb(10, 79, 192)");
+  expect(await focused()).toBe(`solid 2px ${await tokenColor(page, "--tb-ring")}`);
   await page.getByRole("button", { name: "Book the visit" }).click();
   await expect(box).toHaveAttribute("aria-invalid", "true");
   // The ring is red as well while there is an error.
-  expect(await focused()).toBe("solid 2px rgb(180, 35, 24)");
+  expect(await focused()).toBe(`solid 2px ${await tokenColor(page, "--tb-danger")}`);
 });
 
 test("placeholder is at least 4.5:1 and the edge at least 3:1", async ({ page }) => {

@@ -24,7 +24,7 @@ export function Anatomy() {
           </Button>
           <ul className="mt-12 grid grid-cols-2 gap-x-5 gap-y-4 md:contents">
             <Note title="Highlight" text="A white reflection at the top" className="md:bottom-[84%] md:left-[22%] md:items-start md:pb-14 md:after:bottom-0" />
-            <Note title="Border" text="A thin, dark outline" className="md:bottom-[97%] md:left-[80%] md:items-start md:pb-10 md:after:bottom-0" />
+            <Note title="Border" text="A thin outline" className="md:bottom-[97%] md:left-[80%] md:items-start md:pb-10 md:after:bottom-0" />
             <Note title="Gradient" text="Darkest near the bottom" className="md:top-[80%] md:left-[12%] md:justify-end md:pt-18 md:after:top-0" />
             <Note title="Shadow" text="The same for every color" className="md:top-[108%] md:left-[70%] md:justify-end md:pt-10 md:after:top-0" />
           </ul>

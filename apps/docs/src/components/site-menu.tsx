@@ -16,8 +16,10 @@ import { TileDescription, TileMedia, TileTitle } from "@throwbackui/react/tile";
 import { BotIcon, DownloadIcon, LayoutGridIcon, XIcon } from "lucide-react";
 import Link from "next/link";
 import { MonthArt } from "./art";
+import { GitHubIcon } from "./github-icon";
 import { Logo } from "./logo";
 import { REPO } from "./site";
+import { ThemeTile } from "./theme-toggle";
 
 const page = (name: string) => <Link href={`/docs/${name}`} />;
 
@@ -53,7 +55,7 @@ export function SiteMenu({ trigger }: { trigger: ReactElement }) {
             </MobileMenuTile>
             <MobileMenuTile size="pill" render={page("components")}>
               <LayoutGridIcon />
-              All components
+              Components
             </MobileMenuTile>
             <MobileMenuTile size="pill" render={page("agents/skill")}>
               <BotIcon />
@@ -71,9 +73,11 @@ export function SiteMenu({ trigger }: { trigger: ReactElement }) {
           <MobileMenuTile render={page("components/tile")}>Tile</MobileMenuTile>
         </MobileMenuRow>
         <MobileMenuRow>
-          <MobileMenuTile size="pill" className="justify-center" render={<a href={REPO} />}>
-            View on GitHub
+          <MobileMenuTile size="pill" render={<a href={REPO} />}>
+            <GitHubIcon />
+            GitHub
           </MobileMenuTile>
+          <ThemeTile />
         </MobileMenuRow>
       </MobileMenuContent>
     </MobileMenu>

@@ -19,7 +19,7 @@ const theme: ThemeRegistrationRaw = {
   ],
 };
 
-const highlighter = createHighlighter({ themes: [theme], langs: ["tsx", "css", "bash", "json"] });
+const highlighter = createHighlighter({ themes: [theme], langs: ["tsx", "css", "bash", "json", "html"] });
 
 const npm = "@throwbackui/react/";
 const shadcn = "@/components/ui/";

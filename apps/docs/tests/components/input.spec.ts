@@ -43,7 +43,7 @@ test("shows the focus ring, in red when it is wrong", async ({ page }) => {
   await page.goto("/preview/input/basic");
   await expectFocusRing(page.getByRole("textbox"));
   await page.goto("/preview/input/error");
-  await expectFocusRing(page.getByRole("textbox"), "rgb(180, 35, 24)");
+  await expectFocusRing(page.getByRole("textbox"), "--tb-danger");
 });
 
 test("edges are at least 3:1 and text at least 4.5:1", async ({ page }) => {

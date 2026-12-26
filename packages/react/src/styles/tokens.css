@@ -4,6 +4,7 @@
   --tb-canvas: #f4f5f7;
   --tb-surface: #ffffff;
   --tb-sunken: #eceef1;
+  --tb-disabled: #eceef1;
   --tb-line: #e1e4e8;
   --tb-overlay: rgb(24 32 48 / 0.28);
   --tb-ink: #15171c;
@@ -43,6 +44,8 @@
   --tb-gel-shade: rgb(12 88 214 / 0.2);
   --tb-gel-lip: rgb(214 246 255 / 0.6);
   --tb-gel-gloss: rgb(255 255 255 / 0.95);
+  --tb-gel-gloss-end: rgb(255 255 255 / 0.1);
+  --tb-gel-gloss-fade: 100%;
   --tb-gel-glow: rgb(255 255 255 / 0.55);
 
   /* Silver gel. For secondary buttons. Outline buttons use only its border. */
@@ -54,6 +57,7 @@
   --tb-silver-end: #e6e8ec;
   --tb-silver-shade: rgb(40 48 64 / 0.07);
   --tb-silver-lip: rgb(255 255 255 / 0.7);
+  --tb-silver-gloss: rgb(255 255 255 / 0.95);
   --tb-silver-glow: rgb(255 255 255 / 0.9);
 
   /* Red gel. For destructive buttons and failed messages. */
@@ -76,6 +80,8 @@
   --tb-thumb-top: #ffffff;
   --tb-thumb-end: #f1f2f5;
   --tb-thumb-edge: #b9bec7;
+  --tb-knob-top: #ffffff;
+  --tb-knob-end: #f1f2f5;
   --tb-track: #eaecef;
 
   /* Shadows. Buttons use the low one. */
@@ -94,10 +100,108 @@
   --tb-tracking: -0.025em;
 }
 
+/*
+  The dark theme. Add the class to <html>, or to any part of a page. It has the same groups, and
+  only what differs. Borders are lighter than what they surround, because a dark one would vanish.
+  The text on buttons is white, so the highlight fades out above the letters.
+*/
+.dark {
+  color-scheme: dark;
+
+  /* Flat surfaces and text */
+  --tb-canvas: #101216;
+  --tb-surface: #1a1d23;
+  --tb-sunken: #2a2e36;
+  --tb-disabled: #14161a;
+  --tb-line: #2f333c;
+  --tb-overlay: rgb(3 5 9 / 0.6);
+  --tb-ink: #f1f3f6;
+  --tb-ink-muted: #a8afbb;
+
+  /* Borders */
+  --tb-edge: #3f444f;
+  --tb-dot: #2a2e36;
+  --tb-edge-strong: #7d8593;
+  --tb-ring: #8ab8ff;
+
+  /* Error text and borders */
+  --tb-danger: #ff9a90;
+
+  /* Flat red */
+  --tb-danger-soft: #431c19;
+  --tb-danger-soft-hover: #522420;
+
+  /* Glass */
+  --tb-glass-top: #343942;
+  --tb-glass-mid: #22262d;
+  --tb-glass-end: #2a2f37;
+  --tb-glass-hover: #2a2f38;
+  --tb-glass-press: #1b1f25;
+  --tb-gloss: rgb(255 255 255 / 0.1);
+  --tb-shade: rgb(0 0 0 / 0.38);
+  --tb-shade-soft: rgb(0 0 0 / 0.2);
+  --tb-lip: rgb(255 255 255 / 0.07);
+
+  /* Blue gel */
+  --tb-gel-ink: #ffffff;
+  --tb-gel-edge: #6d9ff2;
+  --tb-gel-top: #3f78dc;
+  --tb-gel-mid: #2c69d9;
+  --tb-gel-low: #1b4db8;
+  --tb-gel-end: #3470d8;
+  --tb-gel-shade: rgb(4 16 60 / 0.3);
+  --tb-gel-lip: rgb(160 205 255 / 0.4);
+  --tb-gel-gloss: rgb(255 255 255 / 0.5);
+  --tb-gel-gloss-end: rgb(255 255 255 / 0);
+  --tb-gel-gloss-fade: 46%;
+  --tb-gel-glow: rgb(4 16 60 / 0.5);
+
+  /* Silver gel */
+  --tb-silver-ink: #f1f3f6;
+  --tb-silver-edge: #767d8a;
+  --tb-silver-top: #555b66;
+  --tb-silver-mid: #3f444e;
+  --tb-silver-low: #2d3139;
+  --tb-silver-end: #40454f;
+  --tb-silver-shade: rgb(0 0 0 / 0.25);
+  --tb-silver-lip: rgb(255 255 255 / 0.16);
+  --tb-silver-gloss: rgb(255 255 255 / 0.3);
+  --tb-silver-glow: rgb(0 0 0 / 0.5);
+
+  /* Red gel */
+  --tb-red-ink: #ffffff;
+  --tb-red-edge: #ea8177;
+  --tb-red-top: #cf5648;
+  --tb-red-mid: #b53426;
+  --tb-red-low: #8f2118;
+  --tb-red-end: #bd4434;
+  --tb-red-shade: rgb(50 4 0 / 0.3);
+  --tb-red-lip: rgb(255 200 185 / 0.35);
+  --tb-red-glow: rgb(50 4 0 / 0.5);
+
+  /* Flat blue */
+  --tb-link: #8ab8ff;
+  --tb-soft: #1b3058;
+  --tb-soft-hover: #223c6c;
+
+  /* Raised thumb */
+  --tb-thumb-top: #565c67;
+  --tb-thumb-end: #434852;
+  --tb-thumb-edge: #6d7480;
+  --tb-knob-top: #f4f6f9;
+  --tb-knob-end: #cfd4dc;
+  --tb-track: #282c34;
+
+  /* Shadows */
+  --tb-shadow-low: 0 1px 2px rgb(0 0 0 / 0.4), 0 6px 16px rgb(0 0 0 / 0.35);
+  --tb-shadow-high: 0 2px 4px rgb(0 0 0 / 0.3), 0 12px 32px rgb(0 0 0 / 0.5);
+}
+
 @theme inline {
   --color-tb-canvas: var(--tb-canvas);
   --color-tb-surface: var(--tb-surface);
   --color-tb-sunken: var(--tb-sunken);
+  --color-tb-disabled: var(--tb-disabled);
   --color-tb-line: var(--tb-line);
   --color-tb-overlay: var(--tb-overlay);
   --color-tb-ink: var(--tb-ink);

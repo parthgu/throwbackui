@@ -3,15 +3,16 @@ title: Colors
 description: The color tokens and their Tailwind classes.
 ---
 
-The palette has grays, one blue and one red. Every color is a CSS variable that starts with `--tb-`. The most common ones are also Tailwind colors.
+The palette has grays, one blue and one red. Every color is a CSS variable that starts with `--tb-`. The most common ones are also Tailwind colors. They change with the theme, so you don't need `dark:` classes with them.
 
 ## Tailwind classes
 
 | Class | Use it for |
 | --- | --- |
 | `bg-tb-canvas` | The page background |
-| `bg-tb-surface` | Cards, menus and other white surfaces |
-| `bg-tb-sunken` | Inset areas and disabled fields |
+| `bg-tb-surface` | Cards, menus and inputs |
+| `bg-tb-sunken` | Avatars, badges and other gray areas |
+| `bg-tb-disabled` | Disabled fields |
 | `bg-tb-track` | The hover background of rows and menu items |
 | `border-tb-line` | Dividers and card borders |
 | `border-tb-edge` | Tile borders |
@@ -20,7 +21,7 @@ The palette has grays, one blue and one red. Every color is a CSS variable that 
 | `text-tb-ink-muted` | Secondary text |
 | `text-tb-link` | Links |
 | `text-tb-danger` | Error text |
-| `bg-tb-soft` | A pale blue background for selected items |
+| `bg-tb-soft` | A flat blue background for selected items |
 
 They work with every Tailwind color utility, such as `fill-tb-ink-muted` and `outline-tb-ring`.
 
@@ -28,7 +29,7 @@ They work with every Tailwind color utility, such as `fill-tb-ink-muted` and `ou
 
 Text has a contrast of at least 4.5:1, including on glossy buttons. The borders of inputs, checkboxes and switches have at least 3:1. The automated tests check this from screenshots.
 
-If you change a color, check the contrast of `ink` on `canvas`, `ink-muted` on `canvas`, `ink-muted` on `sunken`, and `gel-ink` on `gel-low`.
+If you change a color, check it in both themes. Look at the contrast of `ink` on `canvas`, `ink-muted` on `canvas`, `ink-muted` on `sunken`, and `gel-ink` on `gel-mid` and `gel-low`.
 
 ## All color tokens
 

@@ -1,0 +1,109 @@
+---
+title: Dark Mode
+description: Turn on the dark theme, and let users switch between light and dark.
+---
+
+Every component has a dark theme. It applies to any element with the `dark` class and everything inside it. shadcn/ui uses the same class, so a project that already uses it needs no changes.
+
+```html
+<html class="dark">
+```
+
+## Next.js
+
+[next-themes](https://github.com/pacocoursey/next-themes) follows the system setting, remembers the user's choice and prevents a flash of the wrong theme:
+
+```bash
+npm install next-themes
+```
+
+```tsx
+// app/layout.tsx
+import { ThemeProvider } from "next-themes";
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" suppressHydrationWarning>
+      <body className="bg-tb-canvas text-tb-ink">
+        <ThemeProvider attribute="class">{children}</ThemeProvider>
+      </body>
+    </html>
+  );
+}
+```
+
+Then change the theme from any client component:
+
+```tsx
+"use client";
+
+import { Button } from "@throwbackui/react/button";
+import { useTheme } from "next-themes";
+
+export function ThemeButton() {
+  const { resolvedTheme, setTheme } = useTheme();
+  return (
+    <Button variant="secondary" onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}>
+      Change theme
+    </Button>
+  );
+}
+```
+
+## Vite and other frameworks
+
+Add a script to the `<head>` of your HTML. It runs before the page is drawn, so the wrong theme never flashes:
+
+```html
+<script>
+  document.documentElement.classList.toggle(
+    "dark",
+    localStorage.theme === "dark" ||
+      (!("theme" in localStorage) && matchMedia("(prefers-color-scheme: dark)").matches),
+  );
+</script>
+```
+
+To change the theme, store the choice and update the class:
+
+```ts
+function setTheme(theme: "light" | "dark") {
+  localStorage.theme = theme;
+  document.documentElement.classList.toggle("dark", theme === "dark");
+}
+```
+
+## Your own styles
+
+The [Throwback UI colors](/docs/handbook/colors), such as `bg-tb-surface` and `text-tb-ink`, change with the theme. For anything else, use Tailwind's `dark:` variant.
+
+By default, `dark:` follows the system setting instead of the class. Add this line to your main CSS file to make it use the class. A project that was set up with shadcn has it already.
+
+```css
+@custom-variant dark (&:where(.dark, .dark *));
+```
+
+## Change the dark colors
+
+Set the variables in `.dark`:
+
+```css
+.dark {
+  --tb-canvas: #000000;
+  --tb-surface: #121317;
+}
+```
+
+With npm, a color you set in `:root` applies to both themes, so set the dark one as well. The dark values are listed on the [Colors](/docs/handbook/colors), [Materials](/docs/handbook/materials) and [Theming](/docs/handbook/theming) pages.
+
+## Dark sections
+
+You can use the dark theme for one part of a light page. Set the background and text color there too:
+
+```tsx
+<section className="dark bg-tb-canvas p-8 text-tb-ink">
+  <Button>Get started</Button>
+</section>
+```
+
+Menus and dialogs are rendered at the end of `<body>`, so they use the theme of the page.
