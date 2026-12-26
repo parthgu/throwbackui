@@ -191,11 +191,14 @@ function createScroller(options: React.RefObject<Required<Options>>) {
 
   function onScroll() {
     const now = viewport!.scrollTop;
-    const left = maximum() - now;
+    const most = maximum();
     // A list that got shorter also moves up, but the user didn't.
-    if (now < top && now + left >= end) following = false;
-    else if (left <= 1 || (now > top && left <= options.current.scrollEdgeThreshold)) following = true;
-    look();
+    if (now < top && most >= end) following = false;
+    else if (most - now <= 1 || (now > top && most - now <= options.current.scrollEdgeThreshold)) following = true;
+    if (most === end) return look();
+    // Text came in since the last look, and the ResizeObserver only runs after this event.
+    heldAt -= now - top;
+    update();
   }
 
   function scrollToMessage(
