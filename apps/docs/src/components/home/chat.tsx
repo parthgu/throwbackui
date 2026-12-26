@@ -52,7 +52,7 @@ export function Chat() {
   }
 
   return (
-    <div className="flex h-98 flex-col">
+    <div className="flex h-98 flex-col md:h-full md:min-h-98">
       {/* The newest message stays in view, because the list starts from the bottom. */}
       <div className="-mx-4 flex min-h-0 flex-1 flex-col-reverse overflow-y-auto px-4 pb-5">
         <div role="log" aria-label="Example chat" aria-busy={status !== "ready"} className="flex flex-col gap-3">

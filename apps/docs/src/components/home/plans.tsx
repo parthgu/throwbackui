@@ -41,14 +41,18 @@ export function Plans() {
   const [paid, setPaid] = useState("month");
 
   return (
-    <div className="flex flex-col gap-6">
-      <SegmentedControl aria-label="Pay by the" value={paid} onValueChange={setPaid} className="w-56">
+    <div className="flex flex-col gap-4">
+      <SegmentedControl aria-label="Pay by the" value={paid} onValueChange={setPaid} className="mx-auto flex w-56">
         <SegmentedControlItem value="month">Monthly</SegmentedControlItem>
         <SegmentedControlItem value="year">Yearly</SegmentedControlItem>
       </SegmentedControl>
-      <div className="grid w-full gap-5 lg:grid-cols-3">
+      <div className="grid w-full gap-2 lg:grid-cols-3">
         {plans.map(({ name, description, month, features, popular }) => (
-          <Card key={name}>
+          <div
+            key={name}
+            className="tb-glass relative isolate flex rounded-(--tb-radius-tile-lg) p-2 [--tb-elevation:var(--tb-shadow-high)]"
+          >
+          <Card className="flex-1">
             <CardHeader>
               <CardTitle>
                 <h3>{name}</h3>
@@ -83,6 +87,7 @@ export function Plans() {
               </Button>
             </CardContent>
           </Card>
+          </div>
         ))}
       </div>
     </div>

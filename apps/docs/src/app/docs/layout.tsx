@@ -7,7 +7,7 @@ export default function DocsLayout({ children }: { children: ReactNode }) {
     <>
       <SiteHeader wide />
       <div className="mx-auto max-w-[90rem] px-5 md:grid md:grid-cols-[14rem_minmax(0,1fr)] md:gap-10">
-        <div className="sticky top-16 hidden h-[calc(100dvh-4rem)] overflow-y-auto py-8 pr-1 -ml-3 md:block">
+        <div className="sticky top-19 hidden h-[calc(100dvh-4.75rem)] overflow-y-auto py-8 pr-1 -ml-3 md:block">
           <Sidebar />
         </div>
         {children}

@@ -6,6 +6,121 @@
 
 @theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-figtree), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* The header: glass that floats over a page that scrolls, so it is less see-through and a little blurred. */
+@utility site-bar {
+  border: 1px solid var(--tb-edge);
+  background-color: color-mix(in srgb, var(--tb-canvas) 80%, transparent);
+  background-image: linear-gradient(var(--tb-glass-top), var(--tb-glass-mid) 42%, var(--tb-glass-end));
+  backdrop-filter: blur(14px) saturate(1.5);
+  box-shadow:
+    var(--tb-shadow-high),
+    inset 0 1px 0 var(--tb-gloss),
+    inset 0 -1px 0 var(--tb-lip),
+    inset 0 -9px 8px -7px var(--tb-shade);
+}
+
+/* The word in the big headline that is a button. Everything is in em, so the light grows with it. */
+@utility headline-button {
+  position: relative;
+  isolation: isolate;
+  display: inline-block;
+  padding: 0 0.36em 0.09em;
+  border: 0.018em solid var(--tb-gel-edge);
+  border-radius: 999px;
+  color: var(--tb-gel-ink);
+  background-image: linear-gradient(
+    var(--tb-gel-top),
+    var(--tb-gel-mid) 46%,
+    var(--tb-gel-low) 82%,
+    var(--tb-gel-end)
+  );
+  box-shadow:
+    var(--tb-shadow-low),
+    inset 0 -0.02em 0.02em var(--tb-gel-lip),
+    inset 0 -0.16em 0.16em -0.09em var(--tb-gel-shade);
+
+  &::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0.035em 0.24em auto;
+    height: 0.42em;
+    border-radius: 999px;
+    background-image: linear-gradient(var(--tb-gel-gloss), rgb(255 255 255 / 0.1));
+  }
+
+  outline-offset: 0.05em;
+  transition: scale 120ms, filter 120ms;
+
+  &:hover {
+    filter: brightness(1.03) saturate(1.08);
+  }
+
+  &:active {
+    scale: 0.985;
+    filter: brightness(0.97) saturate(1.35);
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--tb-ring);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+    scale: none;
+  }
+}
+
+/* The columns of the board settle one after another when the page opens. */
+@utility site-rise {
+  @media (prefers-reduced-motion: no-preference) {
+    & > * {
+      animation: site-rise 700ms cubic-bezier(0.2, 0.9, 0.3, 1) backwards;
+    }
+    & > :nth-child(2) {
+      animation-delay: 60ms;
+    }
+    & > :nth-child(3) {
+      animation-delay: 120ms;
+    }
+  }
+}
+
+@keyframes site-rise {
+  from {
+    translate: 0 28px;
+  }
+}
+
+@utility site-fade {
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 -0.75rem;
+    background-image: linear-gradient(var(--tb-canvas) 35%, transparent);
+  }
+}
+
+/*
+  The only surface on the site that isn't flat: the light that glass is shown on. It has the
+  colors of the blue material in the same order, only paler, with dots for the glass to show.
+*/
+@utility site-light {
+  background-color: var(--tb-soft);
+  background-image:
+    radial-gradient(var(--tb-lip) 1.2px, transparent 1.6px),
+    linear-gradient(
+      var(--tb-gel-top),
+      color-mix(in oklab, var(--tb-gel-mid) 72%, var(--tb-surface)) 72%,
+      color-mix(in oklab, var(--tb-gel-end) 52%, var(--tb-surface))
+    );
+  background-size:
+    28px 28px,
+    auto;
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--tb-gel-mid) 60%, transparent);
 }
 
 /* Code samples. All of these are at least 4.5:1 on white. */
@@ -26,7 +141,7 @@ html[data-install="npm"] [data-install-only="shadcn"] {
     background: var(--tb-canvas);
     color: var(--tb-ink);
     letter-spacing: var(--tb-tracking);
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 6rem;
     -webkit-text-size-adjust: 100%;
   }
 
