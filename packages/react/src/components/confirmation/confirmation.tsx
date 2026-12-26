@@ -150,7 +150,7 @@ function Actions({ className, ...props }: React.ComponentProps<"div">) {
       data-slot="confirmation-actions"
       className={cn(
         glass,
-        "-mx-5 mt-3 -mb-4 flex flex-wrap justify-end gap-2 border-t border-tb-edge px-4 py-3",
+        "-mx-5 mt-3 -mb-4 flex flex-wrap justify-end gap-2 border-t border-tb-edge px-[16px] py-3",
         className,
       )}
       {...props}
@@ -159,8 +159,20 @@ function Actions({ className, ...props }: React.ComponentProps<"div">) {
 }
 
 /** A Button. Use `variant="destructive"` for a yes that deletes something. */
-function ConfirmationAction({ size = "sm", ...props }: React.ComponentProps<typeof Button>) {
-  return <Button data-slot="confirmation-action" size={size} {...props} />;
+function ConfirmationAction({ className, size = "default", ...props }: React.ComponentProps<typeof Button>) {
+  return (
+    <Button
+      data-slot="confirmation-action"
+      size={size}
+      // A long label wraps when the text is large and the screen is narrow.
+      className={cn(
+        size === "default" &&
+          "h-auto min-h-10 max-w-full rounded-[min(var(--tb-radius-control),1.25rem)] px-[18px] py-1 leading-tight whitespace-normal",
+        className,
+      )}
+      {...props}
+    />
+  );
 }
 
 export {

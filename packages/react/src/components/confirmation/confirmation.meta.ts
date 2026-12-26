@@ -5,7 +5,7 @@ export default {
   group: "AI",
   description: "Asks the user in a chat before an AI agent does something, and shows the answer afterwards.",
   use: [
-    "Before a tool call that sends, buys, changes or deletes something.",
+    "Before a tool call that sends a message, buys something or removes data.",
     "When the agent needs access to private data, such as a calendar.",
     "Name the action on the button, such as \"Send invoice\", and say in the description what happens next.",
   ],
@@ -16,7 +16,7 @@ export default {
   ],
   examples: [
     { name: "basic", title: "Basic", description: "Leave `approved` undefined while the question is open." },
-    { name: "destructive", title: "Destructive", description: "Use the destructive variant for the button that deletes something." },
+    { name: "destructive", title: "Destructive", description: "Use `variant=\"destructive\"` when the action can't be undone." },
     { name: "with-tool", title: "With a tool call", description: "The Tool shows the details, and the Confirmation goes away after the answer." },
     { name: "answered", title: "In a saved conversation", description: "Without buttons, it only shows the answer." },
   ],
@@ -33,7 +33,7 @@ export default {
 </Confirmation>`,
   customize: [
     { text: "The `approval` and the `state` have the same form as in many AI libraries, so you can often pass theirs through. The component doesn't depend on any of them.", code: `<Confirmation approval={part.approval} state={part.state}>` },
-    { text: "ConfirmationAction is a Button with the size `sm`. It takes the same props.", code: `<ConfirmationAction size="default" loading={saving} onClick={approve}>Approve</ConfirmationAction>` },
+    { text: "ConfirmationAction is a Button and takes the same props.", code: `<ConfirmationAction size="sm" loading={saving} onClick={approve}>Approve</ConfirmationAction>` },
     { text: "Stretch the buttons on small screens.", code: `<ConfirmationActions className="*:flex-1 sm:*:flex-none">` },
   ],
   keyboard: [

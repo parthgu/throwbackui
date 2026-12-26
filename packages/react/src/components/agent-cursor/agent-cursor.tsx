@@ -88,7 +88,7 @@ function AgentCursorLabel({ className, ...props }: React.ComponentProps<"div">) 
     <div
       data-slot="agent-cursor-label"
       className={cn(
-        "absolute top-[16px] left-[16px] isolate w-max max-w-[80cqw] truncate rounded-[14px] rounded-ss-[5px] px-3 py-1 text-sm leading-tight font-medium tracking-(--tb-tracking) transition-[translate] duration-500 ease-in-out [translate:min(0px,100cqw_-_var(--x)_-_100%_-_20px)_min(0px,100cqh_-_var(--y)_-_100%_-_20px)] motion-reduce:transition-none",
+        "absolute top-[16px] left-[16px] isolate w-max max-w-[80cqw] truncate rounded-[14px] rounded-ss-[5px] px-3 py-1.5 text-sm leading-tight font-medium tracking-(--tb-tracking) transition-[translate] duration-500 ease-in-out [translate:min(0px,100cqw_-_var(--x)_-_100%_-_20px)_min(0px,100cqh_-_var(--y)_-_100%_-_20px)] motion-reduce:transition-none",
         "group-not-data-[variant=flat]/agent-cursor:tb-gel group-data-[variant=flat]/agent-cursor:border group-data-[variant=flat]/agent-cursor:border-tb-surface group-data-[variant=flat]/agent-cursor:bg-tb-link group-data-[variant=flat]/agent-cursor:text-tb-surface",
         className,
       )}

@@ -86,7 +86,7 @@ function ToolHeader({
       <span
         aria-hidden="true"
         className={cn(
-          "relative isolate flex size-5 shrink-0 items-center justify-center rounded-full [--tb-elevation:0_0_transparent] before:inset-x-[18%]! before:top-[4%]! before:h-[36%]!",
+          "relative isolate flex size-5 shrink-0 items-center justify-center rounded-full [--tb-elevation:0_0_transparent] before:inset-x-[18%]! before:top-[4%]! before:h-[36%]! forced-colors:border-[CanvasText] forced-colors:text-[CanvasText]",
           light,
         )}
       >
@@ -110,7 +110,7 @@ function ToolHeader({
         <span className="min-w-0 flex-1 basis-32 font-medium wrap-anywhere">
           {children ?? title ?? toolName ?? type?.replace(/^tool-/, "")}
         </span>
-        <span className={cn("text-sm text-tb-ink-muted", state === "output-error" && "text-tb-danger")}>
+        <span className={cn("text-sm text-tb-ink-muted forced-colors:text-[CanvasText]", state === "output-error" && "text-tb-danger")}>
           {stateLabel ?? label}
         </span>
       </span>

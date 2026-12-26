@@ -10,7 +10,7 @@
 <br>
 <br>
 
-An open source library of <!-- count -->52 React components, built on [Base UI](https://base-ui.com) and [Tailwind CSS](https://tailwindcss.com).<br>
+An open source library of <!-- count -->58 React components, built on [Base UI](https://base-ui.com) and [Tailwind CSS](https://tailwindcss.com).<br>
 Install the npm package, or copy the source into your project with the shadcn CLI.
 
 <a href="https://throwbackui.com/docs/quick-start"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/get-started-dark.webp"><img src="docs/images/get-started-light.webp" alt="Get started" height="56"></picture></a>
@@ -142,8 +142,14 @@ Select a name to see live examples and props.
       <a href="https://throwbackui.com/docs/components/badge">Badge</a>&nbsp;·
       <a href="https://throwbackui.com/docs/components/kbd">Kbd</a>&nbsp;·
       <a href="https://throwbackui.com/docs/components/table">Table</a>&nbsp;·
+      <a href="https://throwbackui.com/docs/components/agent-cursor">Agent&nbsp;Cursor</a>&nbsp;·
       <a href="https://throwbackui.com/docs/components/bubble">Bubble</a>&nbsp;·
-      <a href="https://throwbackui.com/docs/components/prompt-input">Prompt&nbsp;Input</a>
+      <a href="https://throwbackui.com/docs/components/confirmation">Confirmation</a>&nbsp;·
+      <a href="https://throwbackui.com/docs/components/message-scroller">Message&nbsp;Scroller</a>&nbsp;·
+      <a href="https://throwbackui.com/docs/components/prompt-input">Prompt&nbsp;Input</a>&nbsp;·
+      <a href="https://throwbackui.com/docs/components/reasoning">Reasoning</a>&nbsp;·
+      <a href="https://throwbackui.com/docs/components/tool">Tool</a>&nbsp;·
+      <a href="https://throwbackui.com/docs/components/voice-wave">Voice&nbsp;Wave</a>
       <!-- /components --></p>
     </td>
   </tr>

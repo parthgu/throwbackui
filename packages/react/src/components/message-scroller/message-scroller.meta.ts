@@ -3,10 +3,10 @@ import type { ComponentMeta } from "../../meta";
 export default {
   title: "Message Scroller",
   group: "AI",
-  description: "A scrolling list of chat messages that follows a response while it streams and keeps the user's place.",
+  description: "A scrolling list for a conversation. It follows a response while it streams and keeps the user's place.",
   use: [
     "For the messages of an AI assistant. Set `scrollAnchor` on the user's messages and `autoScroll` on the provider.",
-    "For a chat between people, where older messages load at the top.",
+    "For a conversation between people, where older messages load at the top.",
     "To open a saved conversation at the last question. Use `defaultScrollPosition=\"last-anchor\"`.",
     "To jump to a message from a search result or a list of topics, with `useMessageScroller`.",
   ],
@@ -16,7 +16,7 @@ export default {
     "For thousands of messages, add a library that only renders the visible rows.",
   ],
   examples: [
-    { name: "basic", title: "A chat that streams", description: "A new question scrolls to the top, and the response fills the space below it. Scroll up while it streams, and it stops following." },
+    { name: "basic", title: "Streaming response", description: "A new question scrolls to the top, and the response fills the space below it. Scroll up while it streams, and it stops following." },
     { name: "saved", title: "Open at the last question", description: "Set `defaultScrollPosition=\"last-anchor\"`. If the last turn fits, it opens at the end." },
     { name: "history", title: "Load earlier messages", description: "The messages in view stay where they are. Give every message a stable `messageId`." },
     { name: "jump", title: "Jump to a message", description: "The hooks work in any component inside the provider." },
