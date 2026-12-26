@@ -17,7 +17,9 @@ export default {
   examples: [
     { name: "basic", title: "Basic" },
     { name: "with-text", title: "With text", description: "The words already say it, so the spinner is hidden from screen readers." },
+    { name: "announced", title: "Read out from start to end", description: "The `status` element stays on the page and only its text changes, so each step is read out." },
     { name: "sizes", title: "Sizes and color", description: "It takes any `size-*` class and the color of the text." },
+    { name: "in-components", title: "In a button and a badge", description: "It takes the icon size of the component around it." },
   ],
   customize: [
     { text: "Set the size and color with classes.", code: `<Spinner className="size-8 text-tb-link" />` },
