@@ -25,7 +25,14 @@ jobs:
         run: test "$GITHUB_REF_NAME" = "v$(node -p 'require("./packages/react/package.json").version')"
       - run: pnpm --filter @throwbackui/react pack --out "$RUNNER_TEMP/package.tgz"
       # Goes to npm's staging area. It is public only after the owner approves it there.
-      - run: npx npm@12 stage publish "$RUNNER_TEMP/package.tgz"
+      # The first version is published by hand, so it is there already.
+      - name: Send the package to npm
+        run: |
+          if [ -n "$(npm view "@throwbackui/react@${GITHUB_REF_NAME#v}" version 2>/dev/null)" ]; then
+            echo "This version is on npm already."
+          else
+            npx npm@12 stage publish "$RUNNER_TEMP/package.tgz"
+          fi
       - name: Create the GitHub release
         run: node scripts/release-notes.mjs | gh release create "$GITHUB_REF_NAME" --draft --title "$GITHUB_REF_NAME" --notes-file -
         env:

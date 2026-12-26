@@ -36,7 +36,9 @@ pnpm --filter @throwbackui/react pack --out /tmp/throwbackui.tgz
 npm publish /tmp/throwbackui.tgz --access public
 ```
 
-Then, once:
+Then tag it as in step 2 above. The workflow sees that this version is on npm already and does the rest.
+
+After that, once:
 
 1. On npmjs.com, open the settings of `@throwbackui/react` and add a trusted publisher: GitHub Actions, `parthgu/throwbackui`, workflow `release.yml`. Leave direct publishing off, so the workflow can only stage. The setting expires if nothing is published with it in two days, so add it on the day of the second release.
 2. On Vercel, change the production branch of the `throwbackui` project from `main` to `production`, so the docs always describe the version on npm.

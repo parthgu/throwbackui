@@ -6,7 +6,7 @@ See the components at [throwbackui.com](https://throwbackui.com).
 
 ## Status
 
-This is an early preview, and everything in it can still change. It has Button, Input, Segmented Control, Tile, Mobile Menu, Bubble, Calendar, Date Picker and Popover. Version 0.1 brings the total to 29 components, with a docs site and a skill that teaches coding agents to use them. [docs/PRD.md](docs/PRD.md) has the full plan.
+This is an early preview, and everything in it can still change. The 29 components of version 0.1 are here, in a light theme, with [docs](https://throwbackui.com/docs) for each of them. [docs/PRD.md](docs/PRD.md) has the full plan.
 
 ## Install
 
@@ -21,6 +21,12 @@ npx shadcn@latest add parthgu/throwbackui/button
 The source is copied into your project, along with the theme it needs. shadcn's `init` adds a Button of its own, so say yes when it asks to replace that one.
 
 An npm package, `@throwbackui/react`, comes with version 0.1.
+
+If you work with a coding agent, this skill teaches it which component to use and how the parts fit together:
+
+```bash
+npx skills add parthgu/throwbackui
+```
 
 ## Work on it
 
