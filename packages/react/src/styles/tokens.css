@@ -153,8 +153,8 @@
   /* Blue gel */
   --tb-gel-ink: #ffffff;
   --tb-gel-edge: #6d9ff2;
-  --tb-gel-top: #3c74d7;
-  --tb-gel-mid: #2965d3;
+  --tb-gel-top: #3a72d5;
+  --tb-gel-mid: #2763d0;
   --tb-gel-low: #1b4db8;
   --tb-gel-end: #3470d8;
   --tb-gel-shade: rgb(4 16 60 / 0.3);
@@ -179,8 +179,8 @@
   /* Red gel */
   --tb-red-ink: #ffffff;
   --tb-red-edge: #ea8177;
-  --tb-red-top: #cf5648;
-  --tb-red-mid: #b53426;
+  --tb-red-top: #c74e40;
+  --tb-red-mid: #ac2f21;
   --tb-red-low: #8f2118;
   --tb-red-end: #bd4434;
   --tb-red-shade: rgb(50 4 0 / 0.3);
