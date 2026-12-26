@@ -1,11 +1,87 @@
 ---
 title: MCP Server
-description: Search and install components from your agent with the shadcn MCP server.
+description: Let a coding agent read the docs, source and design tokens, and install components.
 ---
 
-The shadcn MCP server can search and install components from any shadcn registry, including Throwback UI.
+Two MCP servers work with Throwback UI. You can use either one or both.
 
-## Setup
+| Server | What it does |
+| --- | --- |
+| Throwback UI | Reads the docs, props, examples, source and design tokens |
+| shadcn | Searches the registry and installs components into your project |
+
+## Throwback UI server
+
+The server is at `https://throwbackui.com/mcp`. It is read-only and doesn't need an account or an API key.
+
+### Claude Code
+
+```bash
+claude mcp add --transport http throwbackui https://throwbackui.com/mcp
+```
+
+Add `--scope project` to share it with your team.
+
+### Codex
+
+```bash
+codex mcp add throwbackui --url https://throwbackui.com/mcp
+```
+
+### Cursor
+
+Add the server to `.cursor/mcp.json` in your project, or to `~/.cursor/mcp.json` for all projects:
+
+```json
+{
+  "mcpServers": {
+    "throwbackui": {
+      "url": "https://throwbackui.com/mcp"
+    }
+  }
+}
+```
+
+### VS Code
+
+Add the server to `.mcp.json` in the root of your workspace:
+
+```json
+{
+  "mcpServers": {
+    "throwbackui": {
+      "type": "http",
+      "url": "https://throwbackui.com/mcp",
+      "tools": ["*"]
+    }
+  }
+}
+```
+
+### Other clients
+
+Use the same URL in any client that supports remote MCP servers over Streamable HTTP.
+
+### Tools
+
+| Tool | What it returns |
+| --- | --- |
+| `search_docs` | The components and guides that fit a description, or a list of all of them |
+| `get_component` | The docs page of a component, or only its props, examples or source |
+| `get_guide` | A guide, such as Quick Start or Theming |
+| `get_tokens` | The design rules, and every CSS variable with its value |
+
+Try it with a prompt:
+
+```text
+Build a booking form with a date range, using Throwback UI.
+```
+
+The server describes the latest release. For an older version, use the [docs in the npm package](/docs/agents/llms-txt#offline-docs).
+
+## shadcn server
+
+The shadcn MCP server can search and install components from any shadcn registry, including Throwback UI.
 
 Add the registry to your project:
 
@@ -27,4 +103,4 @@ Which form components does the @throwbackui registry have? Add the ones I need f
 
 ## MCP server or skill?
 
-The MCP server finds and installs components. The [agent skill](/docs/agents/skill) explains how to use them. You can use both, but start with the skill if you only want one.
+The [agent skill](/docs/agents/skill) explains how to use the components and works without a connection to a server. Start with the skill if you only want one. Add the Throwback UI server if your agent can't open web pages, or if you don't want to install files.

@@ -2,7 +2,7 @@
 // Run it with `pnpm docs:generate`. `pnpm build` and `pnpm dev` run it too.
 //
 //   apps/docs/content/docs/components   a page for each component
-//   apps/docs/src/generated             props, example code and the sidebar
+//   apps/docs/src/generated             props, example code, the sidebar and the MCP answers
 //   apps/docs/public                    the same pages as Markdown, llms.txt and llms-full.txt
 //   packages/react/dist/docs            the Markdown again, inside the npm package
 //
@@ -195,6 +195,36 @@ write(
   ]),
 );
 write(`${generated}/tokens.json`, JSON.stringify(tokens));
+// What the MCP server answers with. The route imports it, so it is part of the deployed function.
+const contentOf = new Map(markdown.map(({ path, content }) => [path, content]));
+const hooksOf = (source) =>
+  [...source.matchAll(/from "@\/registry\/throwbackui\/hooks\/([\w-]+)"/g)].map(([, hook]) => `packages/react/src/hooks/${hook}.ts`);
+write(
+  `${generated}/mcp.json`,
+  JSON.stringify({
+    version,
+    components: components.map(({ name, title, group, description, use, avoid, path, source, examples }) => ({
+      name,
+      title,
+      group,
+      description,
+      use,
+      avoid,
+      docs: contentOf.get(`components/${name}`),
+      examples: examples.map(({ title, code }) => ({ title, code })),
+      source: [path, ...hooksOf(source)].map((file) => ({ path: file, code: read(file).trim() })),
+    })),
+    guides: written.map(({ path, title, section, description, body }) => ({
+      name: path || "introduction",
+      title,
+      section,
+      description,
+      // The pages that list the tokens also say what they are for.
+      tokens: body.includes("<Tokens "),
+      content: contentOf.get(path),
+    })),
+  }),
+);
 write(`${generated}/release.json`, JSON.stringify({ version, unreleased }));
 write(
   `${generated}/nav.json`,
