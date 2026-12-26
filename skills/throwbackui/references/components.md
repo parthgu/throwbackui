@@ -446,6 +446,22 @@ Use something else:
 
 ## Data display
 
+### Avatar (`avatar`)
+
+A round picture of a person or a team, with initials when there is no picture.
+
+Use it when:
+
+- A person or a team is shown next to what they wrote, own or are part of.
+- Use AvatarGroup to show who is in a project or a chat, with a count when there are more than about four.
+- Always add an AvatarFallback, because a picture can be missing or slow.
+
+Use something else:
+
+- For a picture that people need to look at closely, use a normal `<img>`.
+- For a status without a person, use Badge.
+- To make it open something, put it inside a Button or a link, so it can be reached with the keyboard.
+
 ### Badge (`badge`)
 
 A short, flat label for a status, a count or a category.
