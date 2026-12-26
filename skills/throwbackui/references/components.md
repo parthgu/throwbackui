@@ -125,6 +125,22 @@ Use something else:
 - To pick several options at once, use Toggle Group or Checkbox.
 - For buttons that each do something, use Button Group.
 
+### Switch (`switch`)
+
+Turns one thing on or off. The groove fills with glossy blue when it is on.
+
+Use it when:
+
+- A setting changes right away, without a Save button: notifications, sync or a grid on a canvas.
+- The choice is between on and off, and the label still makes sense when it is off.
+- Use the small size in side panels, table rows and other crowded places.
+
+Use something else:
+
+- To agree to terms, or to pick several items from a list, use Checkbox.
+- To choose between two named options, such as monthly and yearly, use Segmented Control.
+- To start an action, use Button.
+
 ## Pickers
 
 ### Calendar (`calendar`)
