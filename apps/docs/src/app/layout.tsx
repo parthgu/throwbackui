@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { Figtree, Inter } from "next/font/google";
-import { installScript } from "@/components/docs/install-choice";
+import { install, manager } from "@/components/docs/choices";
 import { themeScript } from "@/components/theme";
 import "./globals.css";
 
@@ -32,14 +32,15 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="en"
-      data-install="shadcn"
+      data-install={install.initial()}
+      data-manager={manager.initial()}
       // Links inside a page scroll smoothly. This tells Next.js to open a new page at the top right away.
       data-scroll-behavior="smooth"
       className={`${inter.variable} ${figtree.variable}`}
       suppressHydrationWarning
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: `${themeScript};${installScript}` }} />
+        <script dangerouslySetInnerHTML={{ __html: [themeScript, install.script, manager.script].join(";") }} />
       </head>
       <body className="font-sans antialiased">{children}</body>
     </html>

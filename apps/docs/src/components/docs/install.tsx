@@ -1,5 +1,5 @@
 import release from "@/generated/release.json";
-import { Code } from "./code";
+import { Commands } from "./commands";
 import { InstallSwitch } from "./install-switch";
 
 export function Install({ name }: { name: string }) {
@@ -7,11 +7,11 @@ export function Install({ name }: { name: string }) {
     <div className="flex flex-col gap-3">
       <InstallSwitch />
       <div data-install-only="shadcn">
-        <Code lang="bash" code={`npx shadcn@latest add parthgu/throwbackui/${name}`} />
+        <Commands code={`npx shadcn@latest add parthgu/throwbackui/${name}`} />
       </div>
       <div data-install-only="npm">
         <Unreleased />
-        <Code lang="bash" code="npm install @throwbackui/react @base-ui/react" />
+        <Commands code="npm install @throwbackui/react @base-ui/react" />
       </div>
     </div>
   );

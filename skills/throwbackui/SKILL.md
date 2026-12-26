@@ -27,7 +27,15 @@ npx shadcn@latest add parthgu/throwbackui/button
 npm install @throwbackui/react @base-ui/react
 ```
 
-With npm, add the styles once, in the main CSS file:
+Use the project's package manager. The lockfile shows which one it is:
+
+| Lockfile | Instead of `npx` | Instead of `npm install` |
+| --- | --- | --- |
+| `pnpm-lock.yaml` | `pnpm dlx` | `pnpm add` |
+| `yarn.lock` | `yarn dlx`, or `npx` with Yarn 1 | `yarn add` |
+| `bun.lock` or `bun.lockb` | `bunx --bun` | `bun add` |
+
+With the npm package, add the styles once, in the main CSS file:
 
 ```css
 @import "tailwindcss";
