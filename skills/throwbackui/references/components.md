@@ -284,6 +284,23 @@ Use something else:
 - To ask a question or show a form on top of the page, use Dialog.
 - To switch between two to five views of the same page, use Tabs.
 
+### Tabs (`tabs`)
+
+Shows one part of a page at a time, with a row of labels to switch between the parts.
+
+Use it when:
+
+- A page has a few parts about the same thing, and people need one of them at a time: details, shipping and returns.
+- Use the default groove for a small part of a page, such as a card or a panel.
+- Use the `line` variant for the main sections of a page with a lot of content. It is flat.
+
+Use something else:
+
+- To choose a value or change how one list is shown, use Segmented Control. Tabs always come with panels.
+- When people need to compare the parts or read all of them, show them below each other with headings, or use Accordion.
+- When each part has its own address, use links in a `<nav>`.
+- For steps that have to be done in order, use a page for each step.
+
 ## Layout
 
 ### Tile (`tile`)

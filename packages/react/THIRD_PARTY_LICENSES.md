@@ -1,6 +1,6 @@
 # Third-party licenses
 
-Bubble, Button, Button Group, Calendar, Checkbox, Field, Input, Popover, Radio Group, Select, Slider, Spinner, Switch, Textarea and Toggle Group are adapted from [shadcn/ui](https://github.com/shadcn-ui/ui), under this license:
+Bubble, Button, Button Group, Calendar, Checkbox, Field, Input, Popover, Radio Group, Select, Slider, Spinner, Switch, Tabs, Textarea and Toggle Group are adapted from [shadcn/ui](https://github.com/shadcn-ui/ui), under this license:
 
 ```text
 MIT License
