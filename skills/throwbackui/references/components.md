@@ -125,6 +125,22 @@ Use something else:
 - To pick several options at once, use Toggle Group or Checkbox.
 - For buttons that each do something, use Button Group.
 
+### Slider (`slider`)
+
+Picks a number, or a range, by dragging a silver handle along a groove.
+
+Use it when:
+
+- The person feels their way to the right amount, and sees or hears the result: volume, zoom or brightness.
+- Use two values to filter by a range, such as the lowest and the highest price.
+- Show the value next to the label when the exact number matters.
+
+Use something else:
+
+- To enter an exact number, such as a quantity or an amount of money, use Input with `type="number"`.
+- To pick one of a few named steps, use Segmented Control.
+- To turn something on or off, use Switch.
+
 ### Switch (`switch`)
 
 Turns one thing on or off. The groove fills with glossy blue when it is on.
