@@ -3,7 +3,8 @@
 import { useState } from "react";
 import { Button } from "@throwbackui/react/button";
 import { CheckIcon, CopyIcon } from "lucide-react";
-import { currentInstall } from "./install-choice";
+import { install } from "./choices";
+import { npmImport, shadcnPath } from "./import-path";
 
 export function CopyButton({
   text,
@@ -18,8 +19,8 @@ export function CopyButton({
   const [copied, setCopied] = useState(false);
 
   async function copy() {
-    const shadcn = currentInstall() === "shadcn";
-    await navigator.clipboard.writeText(shadcn ? text.replace(/@throwbackui\/react\/(?!styles)/g, "@/components/ui/") : text);
+    const shadcn = install.current() === "shadcn";
+    await navigator.clipboard.writeText(shadcn ? text.replace(npmImport, shadcnPath) : text);
     setCopied(true);
     setTimeout(() => setCopied(false), 1600);
   }

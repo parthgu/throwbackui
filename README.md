@@ -26,6 +26,8 @@ Or install the npm package, and add the CSS imports from the [quick start](https
 npm install @throwbackui/react @base-ui/react
 ```
 
+pnpm, Yarn and Bun work as well. The quick start has the commands for each.
+
 If you use a coding agent, install the skill so it knows how to use the library:
 
 ```bash

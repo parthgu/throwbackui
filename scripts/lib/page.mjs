@@ -28,6 +28,7 @@ export function componentPage(component, parts, byName, target, unreleased) {
     add(
       `With shadcn, which copies the source into your project:\n\n${fence(`npx shadcn@latest add parthgu/throwbackui/${name}`, "bash")}`,
       `Or from npm:\n\n${fence(`npm install @throwbackui/react @base-ui/react`, "bash")}`,
+      "For pnpm, use `pnpm dlx` and `pnpm add`. For Yarn, use `yarn dlx` and `yarn add`. For Bun, use `bunx --bun` and `bun add`.",
       unreleased,
       `The examples import from the npm package. After a shadcn install, import from \`@/components/ui/${name}\` instead.`,
     );

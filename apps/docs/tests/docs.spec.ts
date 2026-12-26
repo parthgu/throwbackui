@@ -40,6 +40,12 @@ for (const url of pages) {
   });
 }
 
+test("DESIGN.md opens as Markdown", async ({ request }) => {
+  const response = await request.get("/DESIGN.md");
+  expect(response.headers()["content-type"]).toContain("text/markdown");
+  expect(await response.text()).toMatch(/^---\nversion: alpha\nname: Throwback UI\n/);
+});
+
 for (const [component, examples] of Object.entries(previews)) {
   test(`${component} examples`, async ({ page, browserName }) => {
     test.slow();
@@ -97,4 +103,44 @@ test("a sample can be copied while it is folded", async ({ page, context, browse
   await expect(page.getByRole("button", { name: "Copy code" }).and(page.locator(":focus"))).toHaveCount(1);
   await page.keyboard.press("Enter");
   await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toContain("export default function");
+});
+
+test("a path inside the npm package is the same for both installs", async ({ page }) => {
+  await page.goto("/docs/agents/llms-txt");
+  await expect(page.getByText("node_modules/")).toHaveText(
+    "node_modules/@throwbackui/react/dist/docs/components/button.md",
+  );
+});
+
+test("the package manager is remembered and changes every command", async ({ page, context, browserName }) => {
+  const shown = (text: string) => page.getByText(text).filter({ visible: true });
+  const choose = (name: string) =>
+    page.getByRole("group", { name: "Package manager" }).filter({ visible: true }).first().getByRole("button", { name, exact: true });
+
+  await page.goto("/docs/components/button");
+  await expect(shown("npx shadcn@latest add parthgu/throwbackui/button")).toHaveCount(1);
+  await choose("pnpm").click();
+  await expect(shown("npx shadcn")).toHaveCount(0);
+  await expect(shown("pnpm dlx shadcn@latest add parthgu/throwbackui/button")).toHaveCount(1);
+  // Pressing the chosen one again keeps it.
+  await choose("pnpm").click();
+  await expect(choose("pnpm")).toHaveAttribute("aria-pressed", "true");
+
+  await page.getByRole("radio", { name: "npm package" }).click();
+  await expect(shown("pnpm add @throwbackui/react @base-ui/react")).toHaveCount(1);
+  if (browserName === "chromium") {
+    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+    const install = page.locator("[data-manager-only=pnpm]").filter({ hasText: "pnpm add", visible: true });
+    await install.getByRole("button", { name: "Copy code" }).click();
+    await expect
+      .poll(() => page.evaluate(() => navigator.clipboard.readText()))
+      .toBe("pnpm add @throwbackui/react @base-ui/react");
+  }
+
+  await page.goto("/docs/quick-start");
+  await expect(choose("pnpm")).toHaveAttribute("aria-pressed", "true");
+  await expect(shown("pnpm dlx shadcn@latest init")).toHaveCount(1);
+  await choose("bun").click();
+  await expect(shown("bun add @throwbackui/react @base-ui/react")).toHaveCount(1);
+  await expect(shown("bunx --bun skills add parthgu/throwbackui")).toHaveCount(1);
 });

@@ -5,6 +5,7 @@ import { Toaster } from "@throwbackui/react/toast";
 import { CheckIcon } from "lucide-react";
 import Link from "next/link";
 import { Code } from "@/components/docs/code";
+import { Commands } from "@/components/docs/commands";
 import { Install } from "@/components/docs/install";
 import { GitHubIcon } from "@/components/github-icon";
 import { Anatomy } from "@/components/home/anatomy";
@@ -135,7 +136,7 @@ export default function Page() {
               </div>
               <div>
                 <p className="mb-3 text-tb-ink-muted">Add the skill to your project:</p>
-                <Code lang="bash" code="npx skills add parthgu/throwbackui" />
+                <Commands code="npx skills add parthgu/throwbackui" />
                 <p className="mt-4 text-tb-ink-muted">
                   You can also use the <A href="/docs/agents/mcp">MCP server</A> or{" "}
                   <A href="/llms.txt">llms.txt</A>.

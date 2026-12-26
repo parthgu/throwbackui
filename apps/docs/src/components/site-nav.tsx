@@ -75,7 +75,8 @@ export function SiteNav() {
         <Item name="For agents" here={places["For agents"].test(pathname)}>
           <div className="grid w-80 gap-1 p-2">
             <Entry href="/docs/agents/skill" title="Agent skill" text="Setup and usage rules for your agent" />
-            <Entry href="/docs/agents/mcp" title="MCP server" text="Search and install components" />
+            <Entry href="/docs/agents/mcp" title="MCP server" text="The docs, source and tokens as tools" />
+            <Entry href="/docs/agents/design-md" title="DESIGN.md" text="Colors, type and rules in one file" />
             <Entry href="/docs/agents/llms-txt" title="llms.txt" text="The docs in Markdown" />
           </div>
         </Item>
