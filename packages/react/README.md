@@ -1,6 +1,6 @@
 # Throwback UI
 
-Glossy React components built on [Base UI](https://base-ui.com) and Tailwind CSS. Components that are also in [shadcn/ui](https://ui.shadcn.com) have the same names, parts and props.
+Retro-style React components built on [Base UI](https://base-ui.com) and Tailwind CSS. Components that are also in [shadcn/ui](https://ui.shadcn.com) have the same names, parts and props.
 
 ## Install
 

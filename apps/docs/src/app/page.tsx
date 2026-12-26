@@ -41,7 +41,7 @@ export default function Page() {
       <main id="content">
         <section className="px-3 pt-16 text-center md:px-5 md:pt-24">
           <h1 className="mx-auto max-w-4xl font-display text-[clamp(2.75rem,11.5vw,3.75rem)] leading-[1.12] font-medium tracking-[-0.045em] text-balance md:text-[5.5rem]">
-            Glossy React{" "}
+            <span className="whitespace-nowrap">Retro-style</span> React{" "}
             <Link href="/docs/components" className="headline-button">
               components
             </Link>

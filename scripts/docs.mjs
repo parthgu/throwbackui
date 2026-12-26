@@ -128,7 +128,7 @@ for (const { path, content } of markdown) {
 const sections = [...new Set(written.map(({ section }) => section))];
 const llms = [
   "# Throwback UI",
-  "> Glossy React components for React 19 and Tailwind CSS 4. Built on Base UI, with the same component names and props as shadcn/ui. Install them from npm, or copy the source with the shadcn CLI.",
+  "> Retro-style React components for React 19 and Tailwind CSS 4. Built on Base UI, with the same component names and props as shadcn/ui. Install them from npm, or copy the source with the shadcn CLI.",
   `Every page has a Markdown version at the same address with \`.md\` added. All of them in one file: ${site}/llms-full.txt`,
   ...sections.map((section) => {
     const lines = written

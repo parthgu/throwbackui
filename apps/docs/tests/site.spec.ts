@@ -83,7 +83,7 @@ test("a link to another page opens it at the top", async ({ page }) => {
     await page.goto("/docs/components/button");
     await page.evaluate((top) => scrollTo({ top, behavior: "instant" }), start);
     await header.getByRole("link", { name: "Throwback UI" }).click();
-    await expect(page.getByRole("heading", { level: 1, name: "Glossy React components" })).toBeAttached();
+    await expect(page.getByRole("heading", { level: 1, name: "Retro-style React components" })).toBeAttached();
     expect(await furthest(), `home page, from ${start}px down`).toBe(0);
 
     await page.evaluate((top) => scrollTo({ top, behavior: "instant" }), start);
