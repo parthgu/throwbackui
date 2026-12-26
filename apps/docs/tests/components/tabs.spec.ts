@@ -14,6 +14,25 @@ async function expectInView(page: Page, name: string) {
     .toBe(true);
 }
 
+/**
+ * Wait until nothing moves before measuring where to press. The list glides to the chosen tab, and
+ * until the next frame the old panel is still there, which moves a centered page up.
+ */
+async function expectStill(page: Page, name: string) {
+  await expect(page.locator("[data-slot=tabs-content]")).toHaveCount(1);
+  let last = "";
+  await expect
+    .poll(
+      async () => {
+        const before = last;
+        last = JSON.stringify(await box(tab(page, name)));
+        return before === last;
+      },
+      { intervals: [150] },
+    )
+    .toBe(true);
+}
+
 test("keyboard: arrow keys, Home, End, Enter, Space and Tab", async ({ page, browserName }) => {
   await page.goto("/preview/tabs/basic");
   await tab(page, "Details").focus();
@@ -36,7 +55,7 @@ test("keyboard: arrow keys, Home, End, Enter, Space and Tab", async ({ page, bro
   await page.keyboard.press("End");
   if (browserName !== "webkit") {
     await page.keyboard.press("Tab");
-    await expect(page.getByRole("tabpanel")).toBeFocused();
+    await expect(page.getByRole("tabpanel", { name: "Returns" })).toBeFocused();
   }
 });
 
@@ -106,13 +125,14 @@ test("many tabs scroll in their own box, with the chosen one in view", async ({ 
 
   // The next tab is always partly in view, so it can be pressed.
   await page.keyboard.press("Enter");
+  await expect(tab(page, "January")).toHaveAttribute("aria-selected", "true");
   for (const name of ["February", "March", "April"]) {
+    await expectStill(page, name);
     const [list, next] = [await box(page.getByRole("tablist")), await box(tab(page, name))];
     expect(next.x).toBeLessThan(list.x + list.width - 24);
     await page.mouse.click(Math.max(next.x, list.x) + 12, next.y + next.height / 2);
     await expect(tab(page, name)).toHaveAttribute("aria-selected", "true");
     await expectInView(page, name);
-    await page.waitForTimeout(400);
   }
 });
 
