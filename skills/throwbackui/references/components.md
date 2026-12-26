@@ -247,6 +247,24 @@ Use something else:
 
 ## Overlays
 
+### Dialog (`dialog`)
+
+A flat white panel over the page, for one short task or question.
+
+Use it when:
+
+- The person has to finish or answer something before they go on, such as renaming a file.
+- Ask before deleting something that can't be brought back. Repeat what will be deleted in the title.
+- Put the main action last in the footer, with a word that says what it does: Delete project, not OK.
+
+Use something else:
+
+- For a few details next to a button, use Popover.
+- For a list of actions, use Dropdown Menu.
+- To say that something worked, use Toast, which doesn't interrupt.
+- For the main menu on a phone, use Mobile Menu.
+- For a long form or several steps, make a page. It can be linked to and survives a reload.
+
 ### Popover (`popover`)
 
 A flat panel that opens next to a button.
