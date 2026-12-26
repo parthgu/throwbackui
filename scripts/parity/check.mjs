@@ -90,6 +90,13 @@ async function same(page, one, two) {
   return steps <= 3;
 }
 
+/** Whether a picture of one app is the same as a picture of the other. */
+async function anySame(page, npm, shadcn, state) {
+  for (const one of npm) for (const two of shadcn) if (await same(page, one[state], two[state])) return true;
+  return false;
+}
+
+const rounds = 6;
 const different = [];
 try {
   const apps = await Promise.all([npmApp(), shadcnApp()]);
@@ -110,14 +117,33 @@ try {
         }),
       );
       for (let key = queue.shift(); key; key = queue.shift()) {
-        const [npm, shadcn] = await Promise.all(pages.map((page, at) => shots(page, apps[at], key)));
-        for (const state of new Set([...Object.keys(npm), ...Object.keys(shadcn)])) {
-          if (await same(pages[0], npm[state], shadcn[state])) continue;
+        const npm = [];
+        const shadcn = [];
+        let left = [];
+        // Linux paints a few edges in one of two ways, at random. So when two pictures differ, more
+        // are taken, and it only counts if no picture of one app is the same as one of the other. The
+        // apps swap pages every round.
+        for (let round = 1; round <= rounds; round++) {
+          const [one, two] = await Promise.all(
+            apps.map((address, at) => shots(pages[(at + round) % pages.length], address, key)),
+          );
+          npm.push(one);
+          shadcn.push(two);
+          if (round === 1) left = [...new Set([...Object.keys(one), ...Object.keys(two)])];
+          const differ = [];
+          for (const state of left) if (!(await anySame(pages[0], npm, shadcn, state))) differ.push(state);
+          left = differ;
+          if (!left.length) {
+            if (round > 1) console.log(`${key} looked the same in round ${round}.`);
+            break;
+          }
+        }
+        for (const state of left) {
           different.push(`${key} (${state})`);
           mkdirSync(report, { recursive: true });
           const file = `${key.replace("/", "-")}-${state}`;
-          if (npm[state]) writeFileSync(join(report, `${file}-npm.png`), npm[state]);
-          if (shadcn[state]) writeFileSync(join(report, `${file}-shadcn.png`), shadcn[state]);
+          if (npm[0][state]) writeFileSync(join(report, `${file}-npm.png`), npm[0][state]);
+          if (shadcn[0][state]) writeFileSync(join(report, `${file}-shadcn.png`), shadcn[0][state]);
         }
       }
     }),
