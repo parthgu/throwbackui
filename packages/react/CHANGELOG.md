@@ -1,5 +1,29 @@
 # @throwbackui/react
 
+## 0.7.0
+
+### Minor Changes
+
+- faa4cba: There are six new components for AI apps. They take plain props and don't depend on an AI library:
+  
+  - Message Scroller: a list of messages that follows a response while it streams and keeps the user's place. It has the parts, props and hooks of shadcn/ui.
+  - Voice Wave: bars that move with a microphone, with a volume you measure, or by themselves.
+  - Tool: a tool call with its state, and its input and output when opened.
+  - Reasoning: the thoughts of a model, open while it thinks and closed when it is done.
+  - Confirmation: asks before an agent does something, and shows the answer afterwards.
+  - Agent Cursor: a pointer with a name that shows where an agent is working.
+- 5ef6bbc: Badge, Alert, menus, lists and Sidebar look more like the rest of the library. Names, parts and props are the same.
+  
+  - Badge and Alert have a thin border in the color of their text, a little light at the top and a little shade at the bottom. Outline, ghost and link badges stay as they were.
+  - The highlighted row in Dropdown Menu, Context Menu, Menubar, Select, Combobox and Command has the same finish, and so does the open page in Sidebar and the chips of Combobox.
+  - Menus, popovers, dialogs, drawers and toasts have a slightly stronger border, the same as a Tile.
+  
+  There are three new utilities: `tb-satin` for this finish, and `tb-row` and `tb-row-on` for the rows. If you installed with shadcn, update the theme together with the components.
+
+### Patch Changes
+
+- d1f32f2: In the dark theme, blue and red buttons are slightly darker. Text on a pressed red button, and on the smallest blue button under the pointer, was just below the 4.5:1 contrast minimum.
+
 ## 0.6.0
 
 ### Minor Changes
