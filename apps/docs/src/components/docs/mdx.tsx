@@ -31,13 +31,17 @@ export const mdxComponents: MDXComponents = {
   p: (props) => <p className="my-4 leading-7 text-pretty" {...props} />,
   ul: (props) => <ul className="my-4 list-disc space-y-2 pl-5 leading-7 marker:text-tb-edge-strong" {...props} />,
   ol: (props) => <ol className="my-4 list-decimal space-y-2 pl-5 leading-7 marker:text-tb-ink-muted" {...props} />,
-  a: ({ href = "", ...props }) => (
-    <Link
-      href={href}
-      className="rounded-sm text-tb-link underline decoration-tb-link/30 underline-offset-4 outline-offset-2 outline-tb-ring hover:decoration-current focus-visible:outline-2"
-      {...props}
-    />
-  ),
+  a: ({ href = "", ...props }) => {
+    // Pages are linked by path. A full address can be a file on this site, which Link would try to load as a page.
+    const Tag = href.startsWith("http") ? "a" : Link;
+    return (
+      <Tag
+        href={href}
+        className="rounded-sm text-tb-link underline decoration-tb-link/30 underline-offset-4 outline-offset-2 outline-tb-ring hover:decoration-current focus-visible:outline-2"
+        {...props}
+      />
+    );
+  },
   code: (props) => (
     <code
       // In one piece, because names are there to be copied. Only one that is wider than the page breaks.
