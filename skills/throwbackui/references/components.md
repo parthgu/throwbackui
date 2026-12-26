@@ -247,6 +247,24 @@ Use something else:
 
 ## Overlays
 
+### Dialog (`dialog`)
+
+A flat white panel over the page, for one short task or question.
+
+Use it when:
+
+- The person has to finish or answer something before they go on, such as renaming a file.
+- Ask before deleting something that can't be brought back. Repeat what will be deleted in the title.
+- Put the main action last in the footer, with a word that says what it does: Delete project, not OK.
+
+Use something else:
+
+- For a few details next to a button, use Popover.
+- For a list of actions, use Dropdown Menu.
+- To say that something worked, use Toast, which doesn't interrupt.
+- For the main menu on a phone, use Mobile Menu.
+- For a long form or several steps, make a page. It can be linked to and survives a reload.
+
 ### Popover (`popover`)
 
 A flat panel that opens next to a button.
@@ -264,6 +282,59 @@ Use something else:
 - For a few words that explain an icon, use Tooltip.
 - For a long form, or a decision that has to be made before going on, use Dialog.
 - For a date, use Date Picker. It is a Popover with a Calendar already inside.
+
+### Toast (`toast`)
+
+A short message about something that just happened, which goes away by itself.
+
+Use it when:
+
+- Confirm something that is not visible on the page, such as a copied link or a sent invitation.
+- Offer Undo right after an action, instead of asking for confirmation before it.
+- Follow a task in the background from start to finish with `toast.promise`.
+
+Use something else:
+
+- For a mistake in a form, show the text next to the field. A toast is gone before it is fixed.
+- For something that needs an answer, use Dialog.
+- When the result is already visible on the page, show nothing.
+- Don't put the only way to do something in a toast, because it disappears.
+
+### Tooltip (`tooltip`)
+
+A small label that appears when you point at a control or move to it with the keyboard.
+
+Use it when:
+
+- Show the name of a button that only has an icon.
+- Add the keyboard shortcut of a button.
+- Keep it to a few words.
+
+Use something else:
+
+- Never make it the only place where something is said. Touch screens don't show it, so put anything people need on the page.
+- For more than one line, or for anything with a link or a button in it, use Popover.
+- To explain a field, write the text under the field.
+- A button with a text label rarely needs one.
+
+## Menus
+
+### Dropdown Menu (`dropdown-menu`)
+
+A list of actions or settings that opens from a button.
+
+Use it when:
+
+- Keep actions that are used less often out of sight, behind a button with an icon or a name.
+- Collect the links of an account: profile, billing and signing out.
+- Let people turn settings of a view on and off without leaving it.
+
+Use something else:
+
+- To pick a value in a form, use Select.
+- For two to five choices that fit on the page, use Segmented Control or Radio Group.
+- For text, fields or anything else that is not a list of actions, use Popover.
+- Don't hide the main action of a page in a menu. Use Button.
 
 ## Navigation
 
