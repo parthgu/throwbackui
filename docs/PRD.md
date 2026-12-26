@@ -4,7 +4,7 @@ Last updated December 25, 2026.
 
 ## Summary
 
-Throwback UI is an open source React component library with a glossy look: pale tiles, one glossy blue button and chat bubbles on a calm, flat page. Every surface is opaque. One codebase ships two ways: as an npm package, and as copied source through the shadcn CLI.
+Throwback UI is an open source, retro-style React component library: pale tiles, one glossy blue button and chat bubbles on a calm, flat page. Every surface is opaque. One codebase ships two ways: as an npm package, and as copied source through the shadcn CLI.
 
 - **Built on Base UI, with shadcn's component names and props.** Base UI has been [shadcn's default since July 2026](https://ui.shadcn.com/docs/changelog/2026-07-base-ui-default), so registry installs need no extra setup. It is also an API that coding agents are likely to know already.
 - **Modern first, glossy second.** Almost no color, soft gray edges and depth made from light.

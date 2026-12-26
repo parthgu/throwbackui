@@ -1,7 +1,7 @@
 {
   "name": "@throwbackui/react",
   "version": "0.1.0",
-  "description": "Glossy React components built on Base UI and Tailwind CSS.",
+  "description": "Retro-style React components built on Base UI and Tailwind CSS.",
   "license": "MIT",
   "author": "Parth Gupta",
   "type": "module",

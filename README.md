@@ -1,6 +1,6 @@
 # Throwback UI
 
-An open source library of glossy React components, built on [Base UI](https://base-ui.com) and Tailwind CSS.
+An open source library of retro-style React components, built on [Base UI](https://base-ui.com) and Tailwind CSS.
 
 Docs and live examples: [throwbackui.com](https://throwbackui.com)
 
