@@ -13,7 +13,7 @@ test("follows the microphone and stops with it", async ({ page, browserName }) =
       const { stream } = tone.connect(context.createMediaStreamDestination()) as MediaStreamAudioDestinationNode;
       tone.frequency.value = 220;
       tone.start();
-      Object.assign(window, { stream });
+      Object.assign(window, { stream, tone });
       return stream;
     };
   });
@@ -21,6 +21,13 @@ test("follows the microphone and stops with it", async ({ page, browserName }) =
   expect(Math.max(...(await heights(page)))).toBe(8);
   await page.getByRole("button", { name: "Start talking" }).click();
   await expect(page.getByRole("status")).toHaveText("Listening");
+  // Firefox can't play the tone on a computer without a sound device, such as the ones on GitHub.
+  const plays = await page.evaluate(async () => {
+    const { context } = (window as unknown as { tone: OscillatorNode }).tone;
+    for (let i = 0; i < 30 && !context.currentTime; i++) await new Promise((resolve) => setTimeout(resolve, 100));
+    return context.currentTime > 0;
+  });
+  test.skip(browserName === "firefox" && !plays, "This computer has no sound device");
   // The tone is low, so the bars in the middle are higher than the ones at the ends.
   await expect.poll(async () => Math.max(...(await heights(page)).slice(8, 13))).toBeGreaterThan(30);
   expect((await heights(page))[0]).toBeLessThan(20);
