@@ -40,7 +40,10 @@ test("every variant shows the focus ring and has readable text", async ({ page }
   await expect(buttons).toHaveCount(6);
   for (const button of await buttons.all()) {
     await expectFocusRing(button);
-    expect.soft(await textContrast(button), (await button.textContent())!).toBeGreaterThanOrEqual(4.5);
+    const name = (await button.textContent())!;
+    expect.soft(await textContrast(button), name).toBeGreaterThanOrEqual(4.5);
+    await button.hover();
+    expect.soft(await textContrast(button), `${name}, under the pointer`).toBeGreaterThanOrEqual(4.5);
   }
 });
 
