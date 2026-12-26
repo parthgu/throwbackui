@@ -41,11 +41,21 @@ export async function textContrast(target: Locator) {
  */
 export async function lowTextContrast(page: Page) {
   const targets = await page.evaluate(async () => {
-    await Promise.all(document.getAnimations().map((animation) => animation.finished));
+    // A spinner never finishes, so there is no point in waiting for it.
+    const ending = document
+      .getAnimations()
+      .filter((animation) => animation.effect?.getComputedTiming().endTime !== Infinity);
+    await Promise.all(ending.map((animation) => animation.finished));
     const canvas = document.createElement("canvas");
     canvas.width = canvas.height = 1;
     const context = canvas.getContext("2d", { willReadFrequently: true })!;
     const targets: { name: string; box: [number, number, number, number]; color: number[] }[] = [];
+    const scrollerOf = (el: Element) => {
+      for (let at = el.parentElement; at && at !== document.body; at = at.parentElement) {
+        const { overflowX, overflowY } = getComputedStyle(at);
+        if (/auto|scroll/.test(overflowX + overflowY)) return at;
+      }
+    };
 
     for (const el of document.querySelectorAll<HTMLElement>("main *, [data-base-ui-portal] *")) {
       const field = el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement;
@@ -54,6 +64,8 @@ export async function lowTextContrast(page: Page) {
       if (field && ["checkbox", "radio", "range", "hidden", "file"].includes(el.type)) continue;
       if (el.closest(":disabled, [aria-disabled=true], [data-disabled]")) continue;
       if (!el.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
+      // Text only for screen readers sits in a box of 1 by 1 px.
+      if (el.offsetWidth === 1 && el.offsetHeight === 1) continue;
 
       const range = document.createRange();
       if (texts.length) {
@@ -63,9 +75,19 @@ export async function lowTextContrast(page: Page) {
       const { x, y, width, height } = (field ? el : range).getBoundingClientRect();
       const inset = field ? 6 : 0;
       if (width < 3 || height < 3) continue;
+      // Only there for screen readers
+      if (el.offsetWidth <= 1) continue;
       // Scrolled or clipped out of view
       const top = document.elementFromPoint(x + width / 2, y + height / 2);
       if (!top || !(el.contains(top) || top.contains(el))) continue;
+      // Only there for screen readers
+      if (el.offsetWidth <= 1) continue;
+      // Partly scrolled out of its box, so some of the pixels are not behind the text
+      const scroller = scrollerOf(el);
+      if (scroller) {
+        const box = scroller.getBoundingClientRect();
+        if (x < box.x || x + width > box.right || y < box.y || y + height > box.bottom) continue;
+      }
 
       let opacity = 1;
       for (let at: Element | null = el; at; at = at.parentElement) {
@@ -86,7 +108,9 @@ export async function lowTextContrast(page: Page) {
   });
 
   const hide = await page.addStyleTag({
-    content: "*, *::placeholder { color: transparent !important; transition: none !important }",
+    // The handle that resizes a textarea is not text.
+    content:
+      "*, *::placeholder { color: transparent !important; transition: none !important; resize: none !important }",
   });
   const shot = await page.screenshot({ animations: "disabled", scale: "css" });
   await hide.evaluate((el) => (el as Element).remove());

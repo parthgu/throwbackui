@@ -10,5 +10,6 @@ An open source React component library. Small controls look like pale glass, lar
 - Text needs a contrast of 4.5:1. Edges of inputs, checkboxes and switches need 3:1.
 - Judge visual changes by looking at screenshots at phone and desktop width, not by reading CSS.
 - Follow [docs/adding-a-component.md](docs/adding-a-component.md) when you add or change a component.
+- Add a changeset (`pnpm changeset`) when you change the package. [docs/releasing.md](docs/releasing.md) explains releases.
 - Check the current docs for Base UI, React DayPicker, shadcn, Tailwind CSS and Next.js before using their APIs.
 - Work on a branch and open a pull request. Do not merge, publish to npm or deploy without the owner's approval.

@@ -18,6 +18,10 @@
   /* Error text and edges */
   --tb-danger: #b42318;
 
+  /* Flat red behind that text, as --tb-soft is for blue */
+  --tb-danger-soft: #ffe9e6;
+  --tb-danger-soft-hover: #ffdbd6;
+
   /* Glass */
   --tb-glass-top: rgb(255 255 255 / 0.78);
   --tb-glass-mid: rgb(230 233 238 / 0.5);
@@ -102,6 +106,8 @@
   --color-tb-ring: var(--tb-ring);
   --color-tb-track: var(--tb-track);
   --color-tb-danger: var(--tb-danger);
+  --color-tb-danger-soft: var(--tb-danger-soft);
+  --color-tb-danger-soft-hover: var(--tb-danger-soft-hover);
   --color-tb-link: var(--tb-link);
   --color-tb-soft: var(--tb-soft);
   --color-tb-soft-hover: var(--tb-soft-hover);

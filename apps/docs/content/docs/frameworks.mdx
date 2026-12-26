@@ -1,0 +1,68 @@
+---
+title: Frameworks
+description: What to do in Next.js, Vite and other React frameworks.
+---
+
+Any framework that runs React 19 and Tailwind CSS 4 should work. Next.js and Vite are tested with every change: this site is a Next.js app, and the check that compares both installs uses Vite.
+
+## Next.js
+
+Follow the [Quick Start](/docs/quick-start). The main CSS file is `app/globals.css`.
+
+Components work in the App Router. Parts that need the browser already say `"use client"`, so a page can stay on the server and still use them:
+
+```tsx
+import { buttonVariants } from "@throwbackui/react/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@throwbackui/react/card";
+
+// A server component
+export default function Page() {
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>Backups</CardTitle>
+      </CardHeader>
+      <CardContent>
+        <a href="/backups/latest" className={buttonVariants()}>Download</a>
+      </CardContent>
+    </Card>
+  );
+}
+```
+
+You still need `"use client"` in your own file when it passes a function, such as `onClick`, or keeps state.
+
+## Vite
+
+Add Tailwind's plugin, then follow the [Quick Start](/docs/quick-start). The main CSS file is usually `src/index.css`.
+
+```bash
+npm install tailwindcss @tailwindcss/vite
+```
+
+```tsx
+// vite.config.ts
+import tailwindcss from "@tailwindcss/vite";
+import react from "@vitejs/plugin-react";
+import { defineConfig } from "vite";
+
+export default defineConfig({
+  plugins: [react(), tailwindcss()],
+});
+```
+
+The shadcn CLI also needs the `@` path. [Its guide for Vite](https://ui.shadcn.com/docs/installation/vite) shows how to set it.
+
+## Others
+
+React Router, TanStack Start and Astro have not been tested. They support the same React and Tailwind versions, so the steps should be the same. If something doesn't work, please [open an issue](https://github.com/parthgu/throwbackui/issues).
+
+## Layers
+
+Dialogs, menus and popovers are added at the end of `<body>`. If something in your page has a high `z-index` and covers them, wrap your app in one element with its own stacking context:
+
+```tsx
+<body>
+  <div className="isolate">{children}</div>
+</body>
+```

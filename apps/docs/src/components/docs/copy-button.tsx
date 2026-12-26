@@ -19,7 +19,7 @@ export function CopyButton({
 
   async function copy() {
     const shadcn = currentInstall() === "shadcn";
-    await navigator.clipboard.writeText(shadcn ? text.replaceAll("@throwbackui/react/", "@/components/ui/") : text);
+    await navigator.clipboard.writeText(shadcn ? text.replace(/@throwbackui\/react\/(?!styles)/g, "@/components/ui/") : text);
     setCopied(true);
     setTimeout(() => setCopied(false), 1600);
   }

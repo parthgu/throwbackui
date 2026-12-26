@@ -1,0 +1,70 @@
+---
+title: Theming
+description: Change the colors, corners and shadows of every component at once.
+---
+
+Every color, corner and shadow is a CSS variable. Change it in one place and all the components follow.
+
+With shadcn, the variables are in your main CSS file and you edit them there. With npm, set them again below the import:
+
+```css
+@import "tailwindcss";
+@import "@throwbackui/react/styles.css";
+
+:root {
+  --tb-radius-field: 8px;
+  --tb-canvas: #f6f5f3;
+}
+```
+
+## Another main color
+
+The blue gel is seven colors: four for the gradient, one for the edge, one for the text and one for the shade. This makes it green:
+
+```css
+:root {
+  --tb-gel-top: #e8f7e9;
+  --tb-gel-mid: #b4e3b8;
+  --tb-gel-low: #84cc8b;
+  --tb-gel-end: #b5ebb0;
+  --tb-gel-edge: #1d5a26;
+  --tb-gel-ink: #0b2a10;
+  --tb-gel-shade: rgb(20 120 40 / 0.18);
+
+  /* The flat blue goes with it */
+  --tb-link: #1d6b2a;
+  --tb-ring: #1d6b2a;
+  --tb-soft: #e4f5e5;
+  --tb-soft-hover: #d3edd5;
+}
+```
+
+Keep the text at 4.5:1 or more on the darkest part of the gradient, which is `--tb-gel-low`.
+
+## Only part of a page
+
+Variables follow the page's structure, so you can set them on any element:
+
+```tsx
+<section className="[--tb-radius-control:12px]">
+  <Button>Square corners in here</Button>
+</section>
+```
+
+Menus and dialogs are added at the end of `<body>`, outside that element. Put the variable on `:root`, or on the popup's own `className`.
+
+## Corners
+
+`--tb-radius-control` is fully round. For squarer buttons, set it to something like `10px`. Tiles, cards and popups use `--tb-radius-tile`, and rows inside a popup follow it.
+
+<Tokens group="Corners" />
+
+## Shadows
+
+There are two. The low one is for buttons and tiles, and the high one is for what opens on top of the page.
+
+<Tokens group="Two elevations, no more" />
+
+## Dark theme
+
+There isn't one yet. It is planned for version 0.5, as a design of its own and not an inverted light theme. Until then, `dark:` classes have no effect on the components.

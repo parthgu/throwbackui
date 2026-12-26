@@ -10,14 +10,16 @@ Everything about a component lives in `packages/react/src/components/<name>/`. T
 | `<name>.test.tsx` | Unit tests for logic that is ours |
 | `apps/docs/tests/components/<name>.spec.ts` | Browser tests for what only this component does |
 
-The docs page, the Markdown for agents, the props table and the registry are generated from these files. Never edit generated files, and don't commit them. The one exception is `registry.json`, which is committed.
+The docs page, the Markdown for agents, the props table and the registry are generated from these files. Never edit generated files, and don't commit them. The exceptions are `registry.json` and the list of names in `THIRD_PARTY_LICENSES.md`. `pnpm registry` writes both, and they are committed.
 
 ## Source
 
 - **Start from shadcn's Base UI version** if there is one: `https://ui.shadcn.com/r/styles/base-nova/<name>.json`, with docs at `https://ui.shadcn.com/docs/components/base/<name>`. Keep its part names, props, `data-slot` values and defaults. Replace its styling completely. Write down any difference in `shadcn.differences`.
 - **Base UI does the behavior.** Its docs are in `packages/react/node_modules/@base-ui/react/docs` and match the installed version. Don't rebuild what it already does.
-- **Keep the notice.** If the source is adapted from shadcn, put the two-line licence comment below the imports, as in Button, and add the name to `packages/react/THIRD_PARTY_LICENSES.md`.
+- **Keep the notice.** If the source is adapted from shadcn, put the two-line licence comment below the imports, as in Button. The build adds its name to `THIRD_PARTY_LICENSES.md`.
 - **Imports.** Other components come from `@/registry/throwbackui/ui/<name>`. The only packages allowed are the dependencies and peer dependencies in `packages/react/package.json`. Draw icons as small inline SVGs, because an icon package would be one more thing to install.
+- **A reset of the form** has to put a control back to its default, both what it shows and what it sends. Base UI doesn't do that. Use `useFormReset`, as Checkbox does.
+- **Text typed early**, before React has taken the page over, has to survive in a control that keeps its own text. Prompt Input shows how, and `openEarly` in the browser tests checks it.
 - **`"use client"`** only when the file itself uses hooks, context or event handlers, or when a part from Base UI needs it. Card, Badge and Button have to work in a server component.
 - **Comments.** A `/** … */` comment on our own props and `cva` variants becomes the description in the props table. Say what it does for the person using it.
 - **Size.** 3 KB gzipped at most, checked by `pnpm size`.
@@ -38,7 +40,7 @@ Glossy means "press me" or "switched on". Everything else stays flat.
 
 The materials need `relative isolate` on the same element. `--tb-elevation` changes the shadow of one, for example `[--tb-elevation:0_0_transparent]` inside a container that already has a shadow.
 
-- **Colors, corners and shadows** come from the tokens in `packages/react/src/styles/tokens.css`. Nothing is hard-coded. A new token needs a reason that no existing one covers.
+- **Colors, corners and shadows** come from the tokens in `packages/react/src/styles/tokens.css`. Nothing is hard-coded. A new token needs a reason that no existing one covers. For a corner that no token fits, write the size, such as `rounded-[8px]`. The build rejects `rounded-lg` and the like, because shadcn changes their size in the projects it sets up.
 - **Form controls** are 40 px high with `rounded-(--tb-radius-field)`, `border-tb-edge-strong` and `bg-tb-surface`. Their states match Input: focus, `aria-invalid`, disabled and placeholder.
 - **Rows in a menu or a list** are `min-h-10`, with `px-3`, `text-base` and corners of `calc(var(--tb-radius-tile) - 6px)` inside a popup that has `p-[5px]` and `rounded-(--tb-radius-tile)`, so both curves share one center. The highlighted row is `bg-tb-track`. The chosen row has a check mark.
 - **Type.** `tracking-(--tb-tracking)`, `text-base` for controls and content, `text-sm text-tb-ink-muted` for supporting text, `font-medium` for titles. Two weights only.
@@ -65,7 +67,7 @@ pnpm lint && pnpm typecheck && pnpm test && pnpm size
 pnpm test:browser                # PORT=3405 pnpm test:browser runs beside another checkout
 ```
 
-`apps/docs/tests/docs.spec.ts` already covers every component: accessibility rules on its docs page, no sideways scrolling, 4.5:1 text, a visible focus ring, no console errors. Your own browser test covers the rest:
+`apps/docs/tests/docs.spec.ts` already covers every component: accessibility rules on its docs page, no sideways scrolling, 4.5:1 text, a visible focus ring, no console errors. Your own browser test takes `test` from `../test`, which waits until a page is ready, and covers the rest:
 
 - every key in the `keyboard` list
 - where focus goes when something opens and closes

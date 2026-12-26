@@ -7,10 +7,11 @@
 //   packages/react/dist/docs            the Markdown again, inside the npm package
 //
 // None of these are in git.
-import { mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
+import postcss from "postcss";
 import { groups, loadComponents, read, root } from "./lib/components.mjs";
-import { componentPage, componentPrompt, fence, site } from "./lib/page.mjs";
+import { componentPage, componentPrompt, escape, fence, site, table } from "./lib/page.mjs";
 import { readProps } from "./lib/props.mjs";
 
 const write = (path, content) => {
@@ -40,6 +41,27 @@ write(
   `${pagesFolder}/index.mdx`,
   `---\ntitle: All Components\ndescription: Every component, with a live preview.\nwide: true\n---\n\n<Gallery />\n`,
 );
+
+// Until the first release, the pages say that the npm package isn't there yet.
+const { version } = JSON.parse(read("packages/react/package.json"));
+const unreleased = version === "0.0.0" && "The npm package comes with version 0.1. Until then, use shadcn.";
+
+// Changesets writes the changelog. The Releases page shows it.
+const changelog = "packages/react/CHANGELOG.md";
+const releases = existsSync(join(root, changelog))
+  ? read(changelog)
+      .replace(/^# .*\n+/, "")
+      .replace(/^- [0-9a-f]{7,}: /gm, "- ")
+  : "Version 0.1 is the first release, and it isn't out yet.";
+write(`${docs}/content/docs/releases.mdx`, read(`${docs}/content/releases.mdx`).replace("<Releases />", escape(releases).trim()));
+
+// Every token with its value, in the groups that the comments in tokens.css make.
+const tokens = [];
+const [rootRule] = postcss.parse(read("packages/react/src/styles/tokens.css")).nodes.filter(({ selector }) => selector === ":root");
+for (const node of rootRule.nodes) {
+  if (node.type === "comment") tokens.push({ title: node.text.split(/[.:]/)[0], tokens: [] });
+  else tokens.at(-1).tokens.push({ name: node.prop, value: node.value.replace(/\s+/g, " ") });
+}
 
 // Hand-written pages, in the order of nav.json.
 const nav = JSON.parse(read(`${docs}/content/nav.json`));
@@ -72,7 +94,16 @@ const plain = (body) =>
         .map(({ group, items }) => `## ${group}\n\n${items.map(entry).join("\n")}`)
         .join("\n\n"),
     )
-    .replace(/^<\/?[A-Z][^>]*>\n?/gm, "")
+    .replace(/<Tokens group="([^"]+)" \/>/g, (_, title) => {
+      const group = tokens.find((found) => found.title === title);
+      if (!group) throw new Error(`There is no group of tokens called ${title}.`);
+      return `${title}:\n\n${table(["Token", "Value"], group.tokens.map(({ name, value }) => [`\`${name}\``, `\`${value}\``]))}`;
+    })
+    .replace(/<Unreleased \/>/g, unreleased || "")
+    // Other tags only wrap text. In a code sample they are the sample.
+    .split(/(^```[\s\S]*?^```$)/m)
+    .map((part) => (part.startsWith("```") ? part : part.replace(/^<\/?[A-Z][^>]*>\n?/gm, "")))
+    .join("")
     .replace(/\]\((\/docs[^)#\s]*)(#[^)]*)?\)/g, (_, path) => `](${site}${path}.md)`)
     .replace(/\n{3,}/g, "\n\n")
     .trim();
@@ -86,7 +117,7 @@ const markdown = [
   })),
   ...components.map((component) => ({
     path: `components/${component.name}`,
-    content: componentPage(component, props[component.name], byName, "md"),
+    content: componentPage(component, props[component.name], byName, "md", unreleased),
   })),
 ];
 for (const { path, content } of markdown) {
@@ -132,6 +163,33 @@ write(
     Object.fromEntries(components.map(({ name, examples }) => [name, examples.map((example) => example.name)])),
   ),
 );
+// The search box loads this when it opens. `words` are found but not shown.
+const headings = (body) => [...body.matchAll(/^#{2,3} (.+)$/gm)].map(([, text]) => text);
+write(
+  `${generated}/search.json`,
+  JSON.stringify([
+    ...components.map((component) => ({
+      title: component.title,
+      url: `/docs/components/${component.name}`,
+      section: component.group,
+      description: component.description,
+      words: [
+        ...component.examples.map(({ title }) => title),
+        ...component.use,
+        ...props[component.name].flatMap((part) => [part.name, ...part.props.map(({ name }) => name)]),
+      ].join(" "),
+    })),
+    ...written.map(({ title, path, section, description, body }) => ({
+      title,
+      url: `/docs${path && `/${path}`}`,
+      section,
+      description,
+      words: headings(body).join(" "),
+    })),
+  ]),
+);
+write(`${generated}/tokens.json`, JSON.stringify(tokens));
+write(`${generated}/release.json`, JSON.stringify({ version, unreleased }));
 write(
   `${generated}/nav.json`,
   JSON.stringify([

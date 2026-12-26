@@ -39,8 +39,8 @@ export default async function DocsPage(props: Props) {
   const [previous, next] = [pagesInOrder[at - 1], pagesInOrder[at + 1]];
 
   return (
-    <main className={data.wide ? "min-w-0" : "min-w-0 xl:grid xl:grid-cols-[minmax(0,1fr)_13rem] xl:gap-12"}>
-      <article className={`min-w-0 pt-5 pb-20 md:pt-10 ${data.wide ? "" : "mx-auto w-full max-w-3xl"}`}>
+    <main id="content" className={data.wide ? "min-w-0" : "min-w-0 xl:grid xl:grid-cols-[minmax(0,1fr)_13rem] xl:gap-12"}>
+      <article className={`min-w-0 pt-5 pb-20 md:pt-10 ${data.wide ? "" : "max-w-3xl"}`}>
         <div className="mb-7 md:hidden">
           <PagesMenu title={data.title} />
         </div>
@@ -55,7 +55,7 @@ export default async function DocsPage(props: Props) {
         <div className="mt-8">
           <Body components={mdxComponents} />
         </div>
-        <nav aria-label="Previous and next" className="mt-16 flex flex-wrap justify-between gap-3 border-t border-tb-line pt-6">
+        <nav aria-label="Previous and next" className="mt-16 flex justify-between gap-3 border-t border-tb-line pt-6 max-sm:flex-col">
           {previous ? (
             <Link href={previous.url} className={buttonVariants({ variant: "secondary" })}>
               <ArrowLeftIcon />
@@ -63,7 +63,7 @@ export default async function DocsPage(props: Props) {
             </Link>
           ) : null}
           {next ? (
-            <Link href={next.url} className={buttonVariants({ variant: "secondary", className: "ml-auto" })}>
+            <Link href={next.url} className={buttonVariants({ variant: "secondary", className: "sm:ml-auto" })}>
               {next.title}
               <ArrowRightIcon />
             </Link>

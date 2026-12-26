@@ -22,6 +22,8 @@
           "color-tb-ring": "var(--tb-ring)",
           "color-tb-track": "var(--tb-track)",
           "color-tb-danger": "var(--tb-danger)",
+          "color-tb-danger-soft": "var(--tb-danger-soft)",
+          "color-tb-danger-soft-hover": "var(--tb-danger-soft-hover)",
           "color-tb-link": "var(--tb-link)",
           "color-tb-soft": "var(--tb-soft)",
           "color-tb-soft-hover": "var(--tb-soft-hover)"
@@ -41,6 +43,8 @@
           "--tb-edge-strong": "#7b828e",
           "--tb-ring": "#0a4fc0",
           "--tb-danger": "#b42318",
+          "--tb-danger-soft": "#ffe9e6",
+          "--tb-danger-soft-hover": "#ffdbd6",
           "--tb-glass-top": "rgb(255 255 255 / 0.78)",
           "--tb-glass-mid": "rgb(230 233 238 / 0.5)",
           "--tb-glass-end": "rgb(253 253 254 / 0.62)",
@@ -193,6 +197,18 @@
       }
     },
     {
+      "name": "use-form-reset",
+      "type": "registry:hook",
+      "title": "useFormReset",
+      "description": "Puts a control back to its default value when its form is reset. Comes along with the form controls.",
+      "files": [
+        {
+          "path": "packages/react/src/hooks/use-form-reset.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
@@ -203,7 +219,8 @@
         "cn@^0.5.2"
       ],
       "registryDependencies": [
-        "parthgu/throwbackui/theme"
+        "parthgu/throwbackui/theme",
+        "parthgu/throwbackui/spinner"
       ],
       "files": [
         {
@@ -241,7 +258,8 @@
         "cn@^0.5.2"
       ],
       "registryDependencies": [
-        "parthgu/throwbackui/theme"
+        "parthgu/throwbackui/theme",
+        "parthgu/throwbackui/use-form-reset"
       ],
       "files": [
         {
@@ -274,8 +292,9 @@
       "name": "date-picker",
       "type": "registry:ui",
       "title": "Date Picker",
-      "description": "A button that opens a calendar, for one date or a range.",
+      "description": "A text box for a date or a range, with a calendar to pick from.",
       "dependencies": [
+        "@base-ui/react@^1.10.0",
         "cn@^0.5.2",
         "react-day-picker@^10.0.3"
       ],
@@ -347,6 +366,24 @@
       "files": [
         {
           "path": "packages/react/src/components/tile/tile.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "spinner",
+      "type": "registry:ui",
+      "title": "Spinner",
+      "description": "Shows that something is loading when there is no way to tell how long it takes.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "parthgu/throwbackui/theme"
+      ],
+      "files": [
+        {
+          "path": "packages/react/src/components/spinner/spinner.tsx",
           "type": "registry:ui"
         }
       ]

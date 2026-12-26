@@ -21,7 +21,7 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
                     href={url}
                     aria-current={current ? "page" : undefined}
                     onClick={onNavigate}
-                    className="block rounded-full border border-transparent px-3 py-1.5 text-[0.9375rem] font-medium outline-tb-ring hover:bg-tb-track focus-visible:outline-2 aria-[current=page]:border-tb-edge aria-[current=page]:bg-tb-surface max-md:py-2.5 max-md:text-base"
+                    className="block rounded-full border border-transparent px-3 py-1.5 text-[0.9375rem] font-medium outline-tb-ring hover:bg-tb-track focus-visible:outline-2 aria-[current=page]:border-tb-edge aria-[current=page]:bg-tb-surface forced-colors:border-[Canvas] forced-colors:aria-[current=page]:border-[Highlight] max-md:py-2.5 max-md:text-base"
                   >
                     {title}
                   </Link>

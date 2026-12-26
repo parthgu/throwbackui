@@ -152,7 +152,7 @@ npx shadcn@latest add parthgu/throwbackui/button
 - **shadcn.** `shadcn build` turns the same files into registry items hosted on the docs site. A `registry.json` at the repo root also makes [GitHub installs](https://ui.shadcn.com/docs/registry/github) work.
 - **Theme first.** One `theme` item installs the tokens and the glass and gel materials as Tailwind utilities. Every component item depends on it.
 - **One import style.** Source files import each other through the `@/registry` path [shadcn expects](https://ui.shadcn.com/docs/registry/getting-started). The npm build resolves the same path.
-- **Parity check.** CI installs each component both ways into a test app and compares screenshots.
+- **Parity check.** CI installs each component both ways into a new Vite app, checks the types and compares screenshots of every example.
 - **Directory listing.** Submit to the shadcn directory after v0.1. It [requires](https://ui.shadcn.com/docs/registry/registry-index) an open source, flat registry with no file contents in the index.
 
 ## Agent-ready and AI-native
@@ -214,18 +214,20 @@ packages/react/
     button.meta.ts            when to use it, parts, related components
     button.test.tsx
     examples/                 shown in the docs and given to agents
+  src/hooks/                  shared by several components, installed with them
   src/styles/
     tokens.css                colors, corners, shadows, type
     materials.css             glass and gel
 skills/                       the agent skill
+scripts/                      writes the docs, the registry and the skill from the components
 registry.json                 lets shadcn install from GitHub
 AGENTS.md                     rules for agents working on this repo
 ```
 
 - **Base:** pnpm workspaces, TypeScript, tsdown, Vitest and oxlint, the same as [Graditar](https://github.com/parthgu/graditar).
-- **Docs and checks:** Fumadocs for the docs, Playwright for screenshots and accessibility checks, and Changesets for versioning.
+- **Docs and checks:** Fumadocs for the docs, without its own interface, so the site is built with this library. Playwright for screenshots and accessibility checks, and Changesets for versioning.
 - **Variants:** class-variance-authority, because shadcn's source already uses it.
-- **Releases:** checks and previews on pull requests, production and npm publish only on a version tag.
+- **Releases:** checks and previews on pull requests, production and npm publish only on a version tag. Until v0.1 is out, production follows `main`. A release waits in npm's staging area until the owner approves it. [releasing.md](releasing.md) has the steps.
 - **License:** MIT, keeping shadcn's notice for any source adapted from it.
 
 ## Quality bar
@@ -236,7 +238,7 @@ A component counts as done when it has code, tests, a docs page with at least th
 - **High contrast mode:** gradients and shadows disappear there, so a real border has to carry every shape.
 - **Focus:** a visible ring on every control, clearly different from the glossy highlight.
 - **Tests:** keyboard behavior, automated accessibility checks, and screenshots in every theme that has shipped.
-- **Size:** no more than 3 KB gzipped per component on top of Base UI or React DayPicker (proposed budget). Apps without a calendar never ship React DayPicker.
+- **Size:** no more than 3 KB gzipped per component on top of Base UI or React DayPicker (proposed budget). Date Picker gets 6 KB, because it reads typed dates in every language. Apps without a calendar never ship React DayPicker.
 - **Works with:** React 19, Tailwind CSS 4, Next.js and Vite, and current Chrome, Edge, Firefox and Safari.
 - **Server components:** only the interactive parts are marked `"use client"`.
 

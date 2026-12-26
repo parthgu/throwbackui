@@ -1,0 +1,57 @@
+---
+title: Materials
+description: The glass, the gel and the other surfaces, as Tailwind utilities.
+---
+
+A material is a border, a gradient, a highlight and a shadow in one class. They are drawn in CSS, without images, so they work at any size and in any color.
+
+<Materials />
+
+## Use one yourself
+
+Put the class on an element that is also `relative isolate`. The highlight is a layer between the background and the content, and it needs both.
+
+```tsx
+<div className="tb-glass relative isolate rounded-(--tb-radius-tile) p-5">
+  Pale glass
+</div>
+```
+
+Glass needs something behind it to look like glass. A faint dot grid does that without getting in the way:
+
+```tsx
+<div className="tb-dots p-8">
+  <div className="tb-glass relative isolate rounded-(--tb-radius-tile) p-5">Pale glass</div>
+</div>
+```
+
+## Which one to use
+
+| Class | For |
+| --- | --- |
+| `tb-gel` | The main action, and anything switched on |
+| `tb-gel tb-gel-silver` | Other buttons |
+| `tb-gel tb-gel-red` | Deleting |
+| `tb-glass` | Tiles, and replies in a chat |
+| `tb-track` | The groove of a switch or a segmented control |
+| `tb-raised` | The white thumb that slides in a groove |
+| `tb-popup` | Menus, popovers and dialogs |
+| `tb-dots` | A dot grid behind glass |
+
+Don't use gloss or glass on a card, a table or anything else that is large. Use `bg-tb-surface` with `border-tb-line` for those.
+
+## Change the shadow
+
+`--tb-elevation` sets the shadow of one element. Turn it off for something that already sits inside a raised container:
+
+```tsx
+<Button className="[--tb-elevation:0_0_transparent]">Send</Button>
+```
+
+## The values
+
+<Tokens group="Glass" />
+<Tokens group="Gel, in blue" />
+<Tokens group="The same gel in silver, for every other button" />
+<Tokens group="And in red, for deleting and for messages that failed" />
+<Tokens group="The raised white thumb" />

@@ -2,7 +2,7 @@
 // in tests/components/<name>.spec.ts.
 import { readFileSync } from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./test";
 import { lowTextContrast } from "./contrast";
 
 const read = (name: string) =>
@@ -47,7 +47,6 @@ for (const [component, examples] of Object.entries(previews)) {
       await test.step(example, async () => {
         await page.setViewportSize({ width: 390, height: 844 });
         await page.goto(`/preview/${component}/${example}`);
-        await page.waitForLoadState("networkidle");
         expect.soft(await lowTextContrast(page), `${example}: text below 4.5:1`).toEqual([]);
         await page.setViewportSize({ width: 320, height: 844 });
         expect.soft(await sideways(page), `${example}: scrolls sideways at 320px`).toBe(0);
@@ -87,3 +86,15 @@ async function missingFocusRings(page: Page) {
   }
   return missing;
 }
+
+test("a sample can be copied while it is folded", async ({ page, context, browserName }) => {
+  test.skip(browserName !== "chromium", "Only Chromium lets a test read the clipboard.");
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("/docs/components/bubble");
+  const fold = page.getByRole("button", { name: "Show all the code" }).first();
+  await fold.focus();
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("button", { name: "Copy code" }).and(page.locator(":focus"))).toHaveCount(1);
+  await page.keyboard.press("Enter");
+  await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toContain("export default function");
+});

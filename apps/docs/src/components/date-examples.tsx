@@ -69,14 +69,14 @@ export function DatePickerExamples() {
   const [range, setRange] = useState<{ from: Date | undefined; to?: Date }>();
 
   return (
-    <div className="grid grid-cols-[repeat(auto-fit,minmax(210px,1fr))] gap-6">
+    <div className="grid grid-cols-[repeat(auto-fit,minmax(250px,1fr))] gap-6">
       <div className="flex flex-col gap-1.5">
         <label htmlFor={`${id}-day`} className="w-fit font-medium">Release date</label>
-        <DatePicker id={`${id}-day`} selected={day} onSelect={setDay} />
+        <DatePicker id={`${id}-day`} value={day} onValueChange={setDay} />
       </div>
       <div className="flex flex-col gap-1.5">
         <label htmlFor={`${id}-range`} className="w-fit font-medium">Test period</label>
-        <DatePicker id={`${id}-range`} mode="range" selected={range} onSelect={setRange} />
+        <DatePicker id={`${id}-range`} mode="range" value={range} onValueChange={setRange} />
       </div>
       <div className="flex flex-col gap-1.5">
         <label htmlFor={`${id}-off`} className="w-fit font-medium">Disabled</label>

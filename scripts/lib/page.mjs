@@ -5,7 +5,7 @@ export const site = "https://throwbackui.com";
 const base = "https://base-ui.com/react/components";
 const source = "https://github.com/parthgu/throwbackui/blob/main";
 
-export function componentPage(component, parts, byName, target) {
+export function componentPage(component, parts, byName, target, unreleased) {
   const mdx = target === "mdx";
   const text = (value) => (mdx ? escape(value) : value);
   const { name, title, description, examples, related, shadcn, baseUi } = component;
@@ -28,6 +28,7 @@ export function componentPage(component, parts, byName, target) {
     add(
       `With shadcn, which copies the source into your project:\n\n${fence(`npx shadcn@latest add parthgu/throwbackui/${name}`, "bash")}`,
       `Or from npm:\n\n${fence(`npm install @throwbackui/react @base-ui/react`, "bash")}`,
+      unreleased,
       `The examples import from the npm package. After a shadcn install, import from \`@/components/ui/${name}\` instead.`,
     );
   }
@@ -74,7 +75,7 @@ export function componentPage(component, parts, byName, target) {
       }
     }
     if (part.inherits.length) {
-      const names = part.inherits.map((from) => `\`${from}\``).join(" and ");
+      const names = part.inherits.map((from) => from.replace(/^(Base UI )?(.*)$/, (_, base, of) => `${base ? "Base UI's " : ""}\`${of}\``)).join(" and ");
       add(`${part.props.length ? "It also takes" : "Takes"} every prop of ${names}.`);
     }
   }
@@ -88,8 +89,8 @@ export function componentPage(component, parts, byName, target) {
           return `${link(to)}: ${to.description}`;
         }),
         `[Source on GitHub](${source}/${component.path})`,
-        baseUi && `[${title} in the Base UI docs](${base}/${baseUi})`,
-        shadcn && `[${title} in the shadcn/ui docs](https://ui.shadcn.com/docs/components/base/${shadcn.page})`,
+        baseUi && `[${pageTitle(baseUi)} in the Base UI docs](${base}/${baseUi})`,
+        shadcn && `[${pageTitle(shadcn.page)} in the shadcn/ui docs](https://ui.shadcn.com/docs/components/base/${shadcn.page})`,
       ].filter(Boolean),
       text,
     ),
@@ -111,15 +112,18 @@ export function componentPrompt({ name, title, description }) {
   ].join("\n");
 }
 
+/** "radio-group" is called "Radio Group" there, whatever ours is called. */
+const pageTitle = (slug) => slug.replace(/(^|-)(\w)/g, (_, dash, letter) => `${dash && " "}${letter.toUpperCase()}`);
+
 export const fence = (code, lang = "tsx") => `\`\`\`${lang}\n${code}\n\`\`\``;
 
 const bullets = (lines, text) => lines.map((line) => `- ${text(line)}`).join("\n");
 
-const table = (head, rows) =>
+export const table = (head, rows) =>
   [head, head.map(() => "---"), ...rows].map((row) => `| ${row.join(" | ")} |`).join("\n");
 
 /** MDX reads `{` and `<` as code, except inside backticks. */
-const escape = (value) =>
+export const escape = (value) =>
   value
     .split(/(`[^`]*`)/)
     .map((part) => (part.startsWith("`") ? part : part.replace(/[{<]/g, "\\$&")))

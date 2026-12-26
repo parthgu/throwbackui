@@ -1,13 +1,11 @@
 import { examples } from "@/generated/examples";
 import { Code } from "./code";
-import { CodeFold } from "./code-fold";
 
 export async function Example({ name }: { name: string }) {
   const example = examples[name];
   if (!example) throw new Error(`There is no example called ${name}.`);
   const { default: Component } = await example.load();
   const long = example.code.split("\n").length > 16;
-  const code = <Code code={example.code} bare />;
 
   return (
     <div className="overflow-hidden rounded-3xl border border-tb-line">
@@ -18,7 +16,7 @@ export async function Example({ name }: { name: string }) {
         <Component />
       </div>
       <div className="border-t border-tb-line bg-tb-surface">
-        {long ? <CodeFold>{code}</CodeFold> : code}
+        <Code code={example.code} bare fold={long} />
       </div>
     </div>
   );

@@ -22,10 +22,10 @@ export function GalleryFilter({ items }: { items: Item[] }) {
           placeholder="Filter components"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          className="max-w-xs"
+          className="max-w-xs [&::-webkit-search-cancel-button]:hidden"
         />
         <p role="status" className="text-sm text-tb-ink-muted">
-          {found.length === 1 ? "1 component" : `${found.length} components`}
+          {found.length ? `${found.length} component${found.length === 1 ? "" : "s"}` : "Nothing found. Try another word."}
         </p>
       </div>
       <ul className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
@@ -34,9 +34,10 @@ export function GalleryFilter({ items }: { items: Item[] }) {
             <div
               inert
               aria-hidden="true"
-              className="flex h-52 items-center justify-center overflow-hidden border-b border-tb-line bg-tb-canvas p-6"
+              // Something too tall, like a calendar, starts at the top and runs off the bottom.
+              className="flex h-60 items-center-safe justify-center overflow-hidden border-b border-tb-line bg-tb-canvas p-6"
             >
-              <div className="flex w-full scale-80 items-center justify-center">{preview}</div>
+              <div className="flex w-full items-center [zoom:0.8] justify-center">{preview}</div>
             </div>
             <div className="p-5">
               <h2 className="font-medium text-tb-ink">

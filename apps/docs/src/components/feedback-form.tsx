@@ -39,7 +39,7 @@ export function FeedbackForm() {
         <label htmlFor={dateId} className="w-fit font-medium">
           When did you see it?
         </label>
-        <DatePicker id={dateId} selected={seen} onSelect={setSeen} disabled={{ after: new Date() }} />
+        <DatePicker id={dateId} value={seen} onValueChange={setSeen} disabled={{ after: new Date() }} />
       </div>
       <div className="flex flex-col items-start gap-1.5">
         <span id={topicId} className="font-medium">

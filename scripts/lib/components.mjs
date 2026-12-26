@@ -29,6 +29,13 @@ export async function loadComponents() {
     }),
   );
 
+  // shadcn changes the size of these in the projects it sets up, so the two installs would differ.
+  for (const { name, source, examples } of components) {
+    const code = [source, ...examples.map((example) => example.code)].join("\n");
+    const named = code.match(/\brounded(?:-[a-z]{1,2})?-(?:xs|sm|md|lg|[2-4]?xl)\b/);
+    if (named) throw new Error(`${name} uses ${named[0]}. Use a token or a size, such as rounded-[8px].`);
+  }
+
   const known = new Set(names);
   for (const component of components) {
     const { name, group, related } = component;

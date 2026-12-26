@@ -1,0 +1,30 @@
+---
+title: Animation
+description: How things move, and how to change it.
+---
+
+Movement here is short and small. It shows where something came from, then gets out of the way.
+
+- Colors and edges change in 120 milliseconds.
+- Popovers, menus and dialogs fade in and grow from 98% in 150 milliseconds.
+- Thumbs slide to their new place in 200 milliseconds.
+
+It is all plain CSS transitions, so there is no animation library to install.
+
+## Less motion
+
+When someone asks their system to reduce motion, nothing slides, grows or presses in. Everything still works, and it changes at once. You don't have to do anything for this, except in the classes you add yourself: put `motion-safe:` in front of them.
+
+## Change one
+
+Popups have `data-starting-style` while they open and `data-ending-style` while they close. They stay on the page until the transition is over. This one slides down a little as well:
+
+```tsx
+<PopoverContent className="transition-[opacity,scale,translate] data-starting-style:-translate-y-2 data-ending-style:-translate-y-2">
+```
+
+To turn it off for one popup, add `transition-none`.
+
+## With an animation library
+
+Base UI's guide for [animation](https://base-ui.com/react/handbook/animation) explains how to use Motion with its parts. The same steps work here, through the `render` prop.

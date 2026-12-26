@@ -12,6 +12,7 @@
     "skipLibCheck": true,
     "types": [],
     "paths": {
+      "@/registry/throwbackui/hooks/*": ["./src/hooks/*"],
       "@/registry/throwbackui/ui/accordion": ["./src/components/accordion/accordion.tsx"],
       "@/registry/throwbackui/ui/avatar": ["./src/components/avatar/avatar.tsx"],
       "@/registry/throwbackui/ui/badge": ["./src/components/badge/badge.tsx"],

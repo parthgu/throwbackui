@@ -168,9 +168,11 @@ apps/docs/public/r/
 next-env.d.ts
 test-results/
 playwright-report/
+parity-report/
 
 # Written by `pnpm docs:generate`
 apps/docs/content/docs/components/
+apps/docs/content/docs/releases.mdx
 apps/docs/src/generated/
 apps/docs/public/docs/
 apps/docs/public/docs.md

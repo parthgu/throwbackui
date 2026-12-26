@@ -1,0 +1,195 @@
+<!-- Written by scripts/skill.mjs from the meta file of each component. Don't edit it. -->
+
+# Which component to use
+
+Each name is also the import path and the page name: `button` is `@throwbackui/react/button` and `https://throwbackui.com/docs/components/button.md`.
+
+## Buttons
+
+### Button (`button`)
+
+Starts an action. The default is the one glossy blue button for the main action.
+
+Use it when:
+
+- The person presses it to do something: save, send, delete or open a dialog.
+- Use the default blue for the main action, once per view. Everything next to it is secondary or outline.
+- Use destructive only for deleting or for something that can't be undone.
+- Use ghost or link in toolbars, tables and other crowded places, where shine turns into noise.
+
+Use something else:
+
+- To go to another page, style a link with `buttonVariants` so it stays a real link.
+- To switch a setting on or off, use Switch.
+- To pick one of a few options, use Segmented Control.
+
+## Forms
+
+### Input (`input`)
+
+A flat, white text field with a clear edge.
+
+Use it when:
+
+- The person types one short line: a name, an email address, a password, a number or a search.
+- They pick a file from their device. Set `type="file"`.
+- Set the `type` that fits, such as `email`, `tel` or `url`, so phones show the right keyboard. Add `autoComplete` so the browser can fill it in.
+
+Use something else:
+
+- For more than one line of text, use Textarea.
+- For one of a fixed list of answers, use Select, Radio Group or Segmented Control.
+- For a date, use Date Picker. People can type in it too.
+- For a message to a chat or an assistant, use Prompt Input.
+
+## Controls
+
+### Segmented Control (`segmented-control`)
+
+Picks one of a few options with a sliding white thumb.
+
+Use it when:
+
+- The person picks exactly one of two to five options, and it helps to see all of them.
+- The choice changes what is on the screen right away: a day, week or month view, or monthly and yearly prices.
+- The options have short names of one or two words, or icons.
+
+Use something else:
+
+- To switch between parts of a page that each have their own content, use Tabs.
+- For more than five options, or long names, use Select or Radio Group.
+- To turn one thing on or off, use Switch.
+- To pick several options at once, use Toggle Group or Checkbox.
+- For buttons that each do something, use Button Group.
+
+## Pickers
+
+### Calendar (`calendar`)
+
+A month of days for picking one date, several or a range.
+
+Use it when:
+
+- The month itself helps with the choice, such as when weekdays, free days or the length of a stay matter.
+- The calendar stays on the page, next to a list of time slots or a booking summary.
+- People pick several separate days, which Date Picker can't do.
+
+Use something else:
+
+- For a date in a form, use Date Picker. It takes one line, and people can type.
+- For a date people know by heart, such as a date of birth, use Date Picker so they can type it.
+- For a choice between a few set periods, such as this week or this month, use Segmented Control.
+
+### Date Picker (`date-picker`)
+
+A text box for a date or a range, with a calendar to pick from.
+
+Use it when:
+
+- A form needs a date: a due date, a delivery day or a date of birth.
+- A form needs a start and an end, such as a stay or a report period. Use `mode="range"`.
+- People may know the date by heart. They can type it, and the calendar is there if they don't.
+
+Use something else:
+
+- To pick several separate days, use Calendar with `mode="multiple"`.
+- When the calendar should always be in view, use Calendar.
+- For a choice between a few set periods, such as the last 7 or 30 days, use Segmented Control or Select.
+- For a time, use Input with `type="time"`. Date Picker only knows whole days.
+
+## Overlays
+
+### Popover (`popover`)
+
+A flat panel that opens next to a button.
+
+Use it when:
+
+- A button opens something small that belongs to it: a short form, a few filters or more details.
+- People still need to see the page behind it while it is open.
+- The content has something to press or type in. A tooltip can't hold that.
+
+Use something else:
+
+- For a list of actions, use Dropdown Menu. It has the right keys and roles for one.
+- To choose one value from a list, use Select.
+- For a few words that explain an icon, use Tooltip.
+- For a long form, or a decision that has to be made before going on, use Dialog.
+- For a date, use Date Picker. It is a Popover with a Calendar already inside.
+
+## Navigation
+
+### Mobile Menu (`mobile-menu`)
+
+A full screen phone menu made of tiles.
+
+Use it when:
+
+- A site or an app has more places to go than fit in the header on a phone.
+- Give the most important page a tall tile, the everyday ones a pill or a default tile, and the main action a primary tile at the end.
+- Show it on small screens only. Add `md:hidden` to the trigger and show normal links from that width up.
+
+Use something else:
+
+- For the links in a header on a wide screen, use plain links.
+- For a short list of actions on one thing, use Dropdown Menu.
+- To ask a question or show a form on top of the page, use Dialog.
+- To switch between two to five views of the same page, use Tabs.
+
+## Layout
+
+### Tile (`tile`)
+
+A large glass link or button in three sizes: pill, default and tall.
+
+Use it when:
+
+- A screen has a few large places to go or things to do, like a home screen, a dashboard or a phone menu.
+- You want targets that are easy to hit with a thumb.
+- Put tiles of different sizes close together in a grid, with 6 px between them (`gap-1.5`).
+- Use primary for the one main action in the group, and at most once.
+
+Use something else:
+
+- For an action in a form, a toolbar or a dialog, use Button.
+- For text, forms or anything longer than two lines, use Card. It is flat and easier to read.
+- For a full screen menu on a phone, use Mobile Menu. Its tiles also close the menu.
+- To pick one of a few options, use Segmented Control or Radio Group.
+
+## Feedback
+
+### Spinner (`spinner`)
+
+Shows that something is loading when there is no way to tell how long it takes.
+
+Use it when:
+
+- Something takes longer than about a second, and you don't know when it ends.
+- Put it where the result will appear, or next to the words that say what is happening.
+- Put it inside a Badge or a line of text for one thing that is still working.
+
+Use something else:
+
+- For a button that is working, use the `loading` prop of Button. It draws the same spinner.
+- If you know how far along it is, say so, for example "3 of 10 files".
+- For something that is nearly instant, show nothing. A spinner that flashes makes it feel slower.
+
+## AI
+
+### Bubble (`bubble`)
+
+A chat message. Blue for the sender, glass for the reply.
+
+Use it when:
+
+- You show a conversation: between people, with support or with an assistant.
+- Use the default with `align="end"` for the person using the app, and secondary for every reply.
+- Use ghost for long answers from an assistant, with headings, lists or code.
+- Use destructive for a message that failed, and say so in words next to it.
+
+Use something else:
+
+- For the box people type in, use Prompt Input.
+- For news that comes and goes, such as "Saved", use Toast.
+- For a note about a control, use Tooltip.
+- For content that nobody said, use Card.

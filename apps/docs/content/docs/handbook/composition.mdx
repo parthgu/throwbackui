@@ -1,0 +1,56 @@
+---
+title: Composition
+description: How to put the parts together, and how to turn one element into another.
+---
+
+Bigger components come in parts. You put the parts together yourself, so you can leave one out, move it or add something between them.
+
+<Example name="popover/basic" />
+
+## The render prop
+
+Use `render` when a part should be a different element or another component. The trigger of this popover is a Button, and it is still only one element on the page:
+
+```tsx
+<PopoverTrigger render={<Button variant="secondary" />}>Filters</PopoverTrigger>
+```
+
+This does the same job as `asChild` in Radix. The part's own props, such as the click handler and the accessibility attributes, are added to the element you pass.
+
+If you pass your own component, it has to accept a `ref` and spread its other props:
+
+```tsx
+function RouterLink(props: ComponentProps<"a">) {
+  return <a {...props} />;
+}
+
+<Tile render={<RouterLink href="/projects" />}>Projects</Tile>
+```
+
+
+## Links and buttons
+
+A link goes somewhere and a button does something. People use them differently: they open links in a new tab, copy them and find them in a list of links. So a link that looks like a button is still an `<a>`:
+
+```tsx
+<a href="/signup" className={buttonVariants()}>Create an account</a>
+```
+
+With Next.js, use `Link` from `next/link` in the same way.
+
+## Controlled or not
+
+Components keep their own state unless you want to. Use `defaultValue` or `defaultOpen` to set where one starts, and `value` or `open` with the matching change handler to run it yourself:
+
+```tsx
+const [range, setRange] = useState("week");
+
+<SegmentedControl value={range} onValueChange={setRange} aria-label="Range">
+  <SegmentedControlItem value="day">Day</SegmentedControlItem>
+  <SegmentedControlItem value="week">Week</SegmentedControlItem>
+</SegmentedControl>
+```
+
+## Server components
+
+A page in the Next.js App Router can use every component without `"use client"`. You need it in your own file when you pass a function or keep state. Keep those files small: a page can stay on the server and use one small client component for the interactive part.

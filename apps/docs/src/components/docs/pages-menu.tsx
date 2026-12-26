@@ -24,7 +24,8 @@ export function PagesMenu({ title }: { title: string }) {
         <span className="truncate">{title}</span>
         <span className="sr-only">, open all pages</span>
       </MobileMenuTrigger>
-      <MobileMenuContent>
+      {/* The dots are for glass, and there is none here. */}
+      <MobileMenuContent className="bg-none">
         <MobileMenuHeader>
           <MobileMenuTitle>Docs</MobileMenuTitle>
           <MobileMenuClose render={<Button variant="secondary" size="icon" aria-label="Close" />}>

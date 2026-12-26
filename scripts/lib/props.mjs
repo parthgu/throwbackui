@@ -7,7 +7,7 @@ import { API } from "typescript/sync";
 import { SyntaxKind } from "typescript/ast";
 import { root } from "./components.mjs";
 
-const ours = "/packages/react/src/";
+const ours = "/packages/react/src/components/";
 const noTruncation = 1; // TypeFormatFlags.NoTruncation
 
 export function readProps(components) {
@@ -59,18 +59,29 @@ function partsOf(component, { program, checker }) {
     );
     const notes = new Map((component.props?.[name] ?? []).map((prop) => [prop].flat()));
     const wanted = [...notes.keys()];
-    const props = checker.getPropertiesOfType(type).flatMap((symbol) => {
-      const own = symbol.declarations.some(({ path }) => path.includes(ours));
+    // A prop that only some modes have, like `selected` in Calendar, isn't on the whole union.
+    const members = type.isUnionType() ? type.getTypes() : [];
+    const shared = checker.getPropertiesOfType(type);
+    const known = new Set(shared.map((symbol) => symbol.name));
+    const partial = members
+      .flatMap((member) => [...checker.getPropertiesOfType(member)])
+      .filter(({ name }) => !known.has(name));
+    const partialTypes = Map.groupBy(partial, (symbol) => symbol.name);
+    const firsts = [...partialTypes.values()].map(([symbol]) => symbol);
+    const props = [...shared, ...firsts].flatMap((symbol) => {
+      const own = symbol.declarations.some(({ path }) => path.includes(`${ours}${component.name}/`));
       const listed = wanted.includes(symbol.name);
       // className and children work the same everywhere, so they are only listed on request.
       if (!listed && ["className", "children", "ref"].includes(symbol.name)) return [];
       if (!own && !listed && !(symbol.name in defaults)) return [];
-      const propType = checker.getTypeOfSymbol(symbol);
-      const optional = Boolean(symbol.flags & 16777216); // SymbolFlags.Optional
+      const optional = partialTypes.has(symbol.name) || Boolean(symbol.flags & 16777216); // SymbolFlags.Optional
+      const types = (partialTypes.get(symbol.name) ?? [symbol]).map((one) =>
+        tidy(checker.typeToString(checker.getTypeOfSymbol(one), node, noTruncation), optional),
+      );
       return [
         {
           name: symbol.name,
-          type: tidy(checker.typeToString(propType, node, noTruncation), optional),
+          type: [...new Set(types)].filter((text) => text !== "undefined").join(" | "),
           default: defaults[symbol.name],
           required: !optional,
           description: notes.get(symbol.name) ?? firstParagraph(symbol.getDocumentationComment(checker)),
@@ -121,6 +132,6 @@ function tidy(type, optional) {
     .replace(/ReactElement<[^|]*>/g, "ReactElement");
   if (optional) text = text.replace(/ \| (?:null|undefined)\b/g, "").replace(/^(?:null|undefined) \| /, "");
   // A lone function type is printed with brackets around it.
-  const lone = text.match(/^\((\(.*\) => [^|]*)\)$/);
+  const lone = !text.includes(") | (") && text.match(/^\((\(.*\) => [^|]*)\)$/);
   return lone ? lone[1] : text;
 }

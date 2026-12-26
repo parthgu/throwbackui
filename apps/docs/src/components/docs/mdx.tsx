@@ -4,8 +4,11 @@ import Link from "next/link";
 import { Code } from "./code";
 import { Example } from "./example";
 import { Gallery } from "./gallery";
-import { Install } from "./install";
+import { Install, Unreleased } from "./install";
+import { InstallSwitch } from "./install-switch";
+import { Materials } from "./materials";
 import { PropsTable } from "./props-table";
+import { Tokens } from "./tokens";
 
 function Heading({ as: Tag, id, children, ...props }: ComponentProps<"h2"> & { as: "h2" | "h3" }) {
   return (
@@ -35,7 +38,8 @@ export const mdxComponents: MDXComponents = {
   ),
   code: (props) => (
     <code
-      className="rounded-md border border-tb-line bg-tb-surface px-1.5 py-0.5 font-mono text-[0.8125em] tracking-normal wrap-anywhere"
+      // In one piece, because names are there to be copied. Only one that is wider than the page breaks.
+      className="inline-block max-w-full rounded-md border border-tb-line bg-tb-surface px-1.5 py-0.5 font-mono text-[0.8125em] leading-[1.4] tracking-normal wrap-break-word"
       {...props}
     />
   ),
@@ -49,10 +53,12 @@ export const mdxComponents: MDXComponents = {
   },
   table: (props) => (
     <div className="my-5 overflow-x-auto rounded-2xl border border-tb-line bg-tb-surface">
-      <table className="w-full text-left text-sm" {...props} />
+      <table className="w-full text-left text-sm [&_code]:whitespace-nowrap" {...props} />
     </div>
   ),
-  th: (props) => <th className="px-4 py-2.5 font-medium text-tb-ink" {...props} />,
+  // The corner above the row names is empty, and an empty header is read out as one.
+  th: (props) =>
+    props.children ? <th className="px-4 py-2.5 font-medium text-tb-ink" {...props} /> : <td />,
   td: (props) => <td className="border-t border-tb-line px-4 py-2.5 align-top leading-6" {...props} />,
   Example: (props) => (
     <div className="my-5">
@@ -60,6 +66,10 @@ export const mdxComponents: MDXComponents = {
     </div>
   ),
   Install,
+  InstallSwitch,
+  Unreleased,
+  Tokens,
+  Materials,
   Props: PropsTable,
   Gallery,
 };

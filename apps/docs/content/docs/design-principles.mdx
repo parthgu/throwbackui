@@ -1,0 +1,42 @@
+---
+title: Design Principles
+description: The few rules behind the look, so your own screens match it.
+---
+
+One rule covers most of it: **glossy means "press me" or "switched on". Everything else is flat.**
+
+## One blue button
+
+Blue is the main action, and there is one per view. Every other button is silver, outlined or flat. When two buttons are both blue, neither of them is the main one.
+
+<Example name="button/variants" />
+
+## Two colors, and gray
+
+Blue is for the main action, for anything switched on, and for your own side of a chat. Red is for deleting and for errors. There is no green for success and no yellow for warnings. An icon and a few clear words say it better, and they also work for people who can't tell the colors apart.
+
+## Large surfaces stay flat
+
+The page, cards, tables and text never shine. Gloss on a big area is tiring to look at and makes the small glossy things harder to find.
+
+## Depth comes from light
+
+Things look raised because of a thin highlight on top, some shade along the bottom edge and one soft shadow. There are only two shadows in the whole library: a low one for buttons and tiles, and a high one for whatever opens on top of the page.
+
+## Edges say what something is
+
+- A button has a thin dark edge.
+- A tile has a light gray one.
+- An input has a darker one, because an empty box has nothing else to show where it is.
+
+## Corners fit inside each other
+
+A curve inside a curve shares its center. If a menu has 24 px corners and 6 px between its edge and a row, the row has 18 px corners.
+
+## Quiet on crowded screens
+
+In a table, a toolbar or a settings page, use the flat versions: `ghost` and `outline` buttons, and the `line` style of Tabs.
+
+## Motion is short
+
+Things fade and scale a little in 120 to 200 milliseconds, and nothing bounces. It all stops for people who ask their system for less motion.

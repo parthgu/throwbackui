@@ -1,0 +1,38 @@
+---
+title: Agent Skill
+description: Teaches a coding agent to install and use the library correctly.
+---
+
+A skill is a folder of instructions that a coding agent reads when it needs them. This one covers setup, which component to use when, how parts fit together and the rules of the look.
+
+```bash
+npx skills add parthgu/throwbackui
+```
+
+The command asks which agents to install it for. It works with Claude Code, Codex, Cursor and others that support skills.
+
+## What it teaches
+
+- Find out how the library is installed in your project, and stay with that.
+- Pick a component by what it is for, and know when to pick another one.
+- Read the page for the version you have before writing code.
+- Use one blue button per view, and take every color, corner and shadow from the tokens.
+- Put parts together the right way: labels with fields, links that stay links, names for icon buttons.
+
+## Use it
+
+There is nothing to call. Ask for what you need, for example:
+
+```text
+Add a settings page with a form for the profile and a switch for email updates. Use Throwback UI.
+```
+
+## Update it
+
+The skill changes with the library. Get the newest one with:
+
+```bash
+npx skills update
+```
+
+You can [read it on GitHub](https://github.com/parthgu/throwbackui/tree/main/skills/throwbackui).

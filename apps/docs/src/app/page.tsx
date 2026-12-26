@@ -225,7 +225,7 @@ export default function Page() {
           <Section
             id="date-picker"
             title="Date Picker"
-            description="A button that opens a calendar. A single date closes it, and a range waits for both ends."
+            description="Type the date the way you write it, or pick it from the calendar. A range has a box for each end."
           >
             <DatePickerExamples />
           </Section>

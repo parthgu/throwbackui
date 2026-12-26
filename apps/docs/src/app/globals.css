@@ -2,7 +2,7 @@
 @import "@throwbackui/react/styles.css";
 
 /* The examples live next to each component. */
-@source "../../../../packages/react/src/components/*/examples";
+@source "../../../../packages/react/src/components/*/examples/*.tsx";
 
 @theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
@@ -13,7 +13,6 @@
   --code-text: var(--tb-ink);
   --code-quiet: #5d6470;
   --code-string: #0a4fc0;
-  --code-keyword: #8a2b1f;
 }
 
 /* Shows the import path and command for the chosen way to install. */
