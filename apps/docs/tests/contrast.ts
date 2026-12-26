@@ -5,16 +5,42 @@ import type { Locator, Page } from "@playwright/test";
  * can't be read from CSS. Returns the worst case.
  */
 
+declare global {
+  interface Window {
+    aroundLetters: (el: Element, text: string) => [above: number, below: number];
+  }
+}
+
+/**
+ * Adds a function to the page that measures the empty space above and below the letters. A line of
+ * text is taller than what is written on it, and what shows there is not behind any letter. It
+ * leaves a margin of 1 px.
+ */
+function aroundLetters() {
+  window.aroundLetters = (el, text) => {
+    const context = document.createElement("canvas").getContext("2d")!;
+    const { fontStyle, fontWeight, fontSize, fontFamily } = getComputedStyle(el);
+    context.font = `${fontStyle} ${fontWeight} ${fontSize} ${fontFamily}`;
+    const size = context.measureText(text);
+    return [
+      Math.max(0, size.fontBoundingBoxAscent - size.actualBoundingBoxAscent - 1),
+      Math.max(0, size.fontBoundingBoxDescent - size.actualBoundingBoxDescent - 1),
+    ];
+  };
+}
+
 /** Text against every pixel behind it. */
 export async function textContrast(target: Locator) {
   const page = target.page();
   await target.scrollIntoViewIfNeeded();
+  await page.evaluate(aroundLetters);
   const { box, color, opacity } = await target.evaluate(async (el) => {
     await Promise.all(el.getAnimations().map((animation) => animation.finished));
     const range = document.createRange();
     range.selectNodeContents(el);
     const isInput = el instanceof HTMLInputElement;
     const { x, y, width, height } = (isInput ? el : range).getBoundingClientRect();
+    const [above, below] = isInput ? [0, 0] : window.aroundLetters(el, range.toString());
     const styles = getComputedStyle(el, isInput && !el.value ? "::placeholder" : undefined);
     const inset = isInput ? 6 : 0;
     let opacity = 1;
@@ -22,7 +48,12 @@ export async function textContrast(target: Locator) {
       opacity *= Number(getComputedStyle(at).opacity);
     }
     return {
-      box: { x: x + inset, y: y + inset, width: width - inset * 2, height: height - inset * 2 },
+      box: {
+        x: x + inset,
+        y: y + inset + above,
+        width: width - inset * 2,
+        height: height - inset * 2 - above - below,
+      },
       color: styles.color,
       opacity,
     };
@@ -40,6 +71,7 @@ export async function textContrast(target: Locator) {
  * anything turned off, which has no minimum, and anything cut off or hidden.
  */
 export async function lowTextContrast(page: Page) {
+  await page.evaluate(aroundLetters);
   const targets = await page.evaluate(async () => {
     // A spinner never finishes, so there is no point in waiting for it.
     const ending = document
@@ -72,7 +104,10 @@ export async function lowTextContrast(page: Page) {
         range.setStartBefore(texts[0]!);
         range.setEndAfter(texts.at(-1)!);
       }
-      const { x, y, width, height } = (field ? el : range).getBoundingClientRect();
+      const { x, y, height, right } = (field ? el : range).getBoundingClientRect();
+      // Text that ends in an ellipsis is longer than its box. What is past the end is not behind it.
+      const cut = getComputedStyle(el).overflowX === "hidden" ? el.getBoundingClientRect().right : right;
+      const width = Math.min(right, cut) - x;
       const inset = field ? 6 : 0;
       if (width < 3 || height < 3) continue;
       // Only there for screen readers
@@ -101,10 +136,11 @@ export async function lowTextContrast(page: Page) {
       context.fillStyle = getComputedStyle(el, field && !el.value ? "::placeholder" : undefined).color;
       context.fillRect(0, 0, 1, 1);
       const [r = 0, g = 0, b = 0, a = 0] = context.getImageData(0, 0, 1, 1).data;
+      const [above, below] = field ? [0, 0] : window.aroundLetters(el, range.toString());
       const words = (field ? el.value || el.placeholder : range.toString()).trim().slice(0, 40);
       targets.push({
         name: `${el.tagName.toLowerCase()} "${words}"`,
-        box: [x + inset, y + inset, width - inset * 2, height - inset * 2],
+        box: [x + inset, y + inset + above, width - inset * 2, height - inset * 2 - above - below],
         color: [r, g, b, (a / 255) * opacity],
       });
     }
@@ -157,7 +193,7 @@ export async function lowTextContrast(page: Page) {
   );
 }
 
-/** The left border, as drawn, against what is just inside and just outside it. */
+/** How much a shape stands out from what is around it: its left border or its fill, whichever is clearer. */
 export async function edgeContrast(target: Locator) {
   await target.scrollIntoViewIfNeeded();
   const box = await target.boundingBox();
@@ -216,10 +252,8 @@ function measure(target: Locator, shot: Buffer, options: Kind) {
                 contrast(front.map((v, i) => v * alpha + back[i]! * (1 - alpha)) as Color, back),
               ),
             )
-          : // The edge is the pixel that stands out most from both sides.
-            Math.max(
-              ...pixels.map((edge) => Math.min(contrast(edge, pixels[0]!), contrast(edge, pixels.at(-1)!))),
-            );
+          : // The first pixel is outside the shape.
+            Math.max(...pixels.map((color) => contrast(color, pixels[0]!)));
       return Math.round(ratio * 100) / 100;
     },
     { png: shot.toString("base64"), options },

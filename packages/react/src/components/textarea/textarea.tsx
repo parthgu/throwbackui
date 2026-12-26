@@ -15,7 +15,7 @@ function Textarea({ className, rows = 3, style, ...props }: React.ComponentProps
       // A box that grows with its text ignores `rows`, so the smallest height is worked out here.
       style={{ "--rows": rows, ...style } as React.CSSProperties}
       className={cn(
-        "field-sizing-content min-h-[calc(var(--rows)*1lh+1rem)] w-full min-w-0 rounded-(--tb-radius-field) border border-tb-edge-strong bg-tb-surface px-3.5 py-[calc(0.5rem-1px)] text-base tracking-(--tb-tracking) text-tb-ink transition-[border-color] duration-120 placeholder:text-tb-ink-muted placeholder:opacity-100 focus-visible:border-tb-ring focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-tb-ring disabled:cursor-not-allowed disabled:bg-tb-sunken disabled:text-tb-ink-muted aria-invalid:border-tb-danger aria-invalid:ring-1 aria-invalid:ring-tb-danger aria-invalid:focus-visible:outline-tb-danger motion-reduce:transition-none",
+        "field-sizing-content min-h-[calc(var(--rows)*1lh+1rem)] w-full min-w-0 rounded-(--tb-radius-field) border border-tb-edge-strong bg-tb-surface px-3.5 py-[calc(0.5rem-1px)] text-base tracking-(--tb-tracking) text-tb-ink transition-[border-color] duration-120 placeholder:text-tb-ink-muted placeholder:opacity-100 focus-visible:border-tb-ring focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-tb-ring disabled:cursor-not-allowed disabled:bg-tb-disabled disabled:text-tb-ink-muted aria-invalid:border-tb-danger aria-invalid:ring-1 aria-invalid:ring-tb-danger aria-invalid:focus-visible:outline-tb-danger motion-reduce:transition-none",
         className,
       )}
     />

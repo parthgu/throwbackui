@@ -34,7 +34,7 @@
 }
 
 /*
-  A thin dark edge, a crisp highlight along the top, a deeper band low down and
+  A thin edge, a crisp highlight along the top, a deeper band low down and
   light under it. The highlight is sized in em, so it follows the text size.
 */
 @utility tb-gel {
@@ -59,7 +59,7 @@
     inset: 0.14em 0.62em auto;
     height: 0.78em;
     border-radius: 999px;
-    background-image: linear-gradient(var(--tb-gel-gloss), rgb(255 255 255 / 0.1));
+    background-image: linear-gradient(var(--tb-gel-gloss), var(--tb-gel-gloss-end) var(--tb-gel-gloss-fade));
     pointer-events: none;
   }
 
@@ -87,6 +87,7 @@
   --tb-gel-end: var(--tb-silver-end);
   --tb-gel-shade: var(--tb-silver-shade);
   --tb-gel-lip: var(--tb-silver-lip);
+  --tb-gel-gloss: var(--tb-silver-gloss);
   --tb-gel-glow: var(--tb-silver-glow);
 }
 
@@ -122,7 +123,7 @@
 
 /*
   Anything that opens on top of the page: a popover, a menu, a dialog. It stays
-  flat and white. It grows from the corner nearest its button, if it has one.
+  flat. It grows from the corner nearest its button, if it has one.
 */
 @utility tb-popup {
   border: 1px solid var(--tb-line);

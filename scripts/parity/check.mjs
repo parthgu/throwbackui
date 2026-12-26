@@ -88,7 +88,7 @@ async function shadcnApp() {
   }, "@/components/ui/");
 }
 
-/** The example at rest, and with whatever its first button opens. */
+/** The example at rest, in the dark theme, and with whatever its first button opens. */
 async function shots(page, address, key) {
   await page.goto(`${address}/?${key}`);
   await page.locator("main > *").first().waitFor();
@@ -96,6 +96,15 @@ async function shots(page, address, key) {
   const settle = () => page.evaluate(() => new Promise((done) => setTimeout(done, 100)));
   await settle();
   const out = { closed: await page.screenshot({ animations: "disabled" }) };
+  // shadcn gives the page its own dark background, so both apps get the one from the tokens.
+  const canvas = "background: var(--tb-canvas) !important; color: var(--tb-ink) !important";
+  const styles = await page.addStyleTag({ content: `.dark, .dark body { ${canvas} }` });
+  await page.evaluate(() => document.documentElement.classList.add("dark"));
+  await settle();
+  out.dark = await page.screenshot({ animations: "disabled" });
+  await page.evaluate(() => document.documentElement.classList.remove("dark"));
+  await styles.evaluate((element) => element.remove());
+  await settle();
   const trigger = page.locator("main [aria-haspopup]:not([disabled], [aria-disabled=true])").first();
   if (await trigger.count()) {
     await trigger.click();

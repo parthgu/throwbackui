@@ -34,18 +34,19 @@ Glossy means "press me" or "switched on". Everything else stays flat.
 | `tb-gel tb-gel-silver` | Other buttons and handles you can grab |
 | `tb-gel tb-gel-red` | Deleting |
 | `tb-glass` | Tiles and replies in a chat |
-| `tb-track` with `tb-raised` | A groove, and the white thumb that slides in it |
+| `tb-track` with `tb-raised` | A groove, and the raised thumb that slides in it |
 | `tb-popup` | Anything that opens on top of the page. It includes the edge, the shadow and the fade |
 | `bg-tb-surface border-tb-line` | Content cards. Never glossy |
 
 The materials need `relative isolate` on the same element. `--tb-elevation` changes the shadow of one, for example `[--tb-elevation:0_0_transparent]` inside a container that already has a shadow.
 
 - **Colors, corners and shadows** come from the tokens in `packages/react/src/styles/tokens.css`. Nothing is hard-coded. A new token needs a reason that no existing one covers. For a corner that no token fits, write the size, such as `rounded-[8px]`. The build rejects `rounded-lg` and the like, because shadcn changes their size in the projects it sets up.
+- **Both themes.** `tokens.css` has a light and a dark value for every color. A component never uses `dark:`. Look at screenshots of both.
 - **Form controls** are 40 px high with `rounded-(--tb-radius-field)`, `border-tb-edge-strong` and `bg-tb-surface`. Their states match Input: focus, `aria-invalid`, disabled and placeholder.
 - **Rows in a menu or a list** are `min-h-10`, with `px-3`, `text-base` and corners of `calc(var(--tb-radius-tile) - 6px)` inside a popup that has `p-[5px]` and `rounded-(--tb-radius-tile)`, so both curves share one center. The highlighted row is `bg-tb-track`. The chosen row has a check mark.
 - **Type.** `tracking-(--tb-tracking)`, `text-base` for controls and content, `text-sm text-tb-ink-muted` for supporting text, `font-medium` for titles. Two weights only.
 - **Focus.** `focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-tb-ring`, everywhere.
-- **Disabled.** `opacity-50` on glossy controls, `bg-tb-sunken text-tb-ink-muted` on fields.
+- **Disabled.** `opacity-50` on glossy controls, `bg-tb-disabled text-tb-ink-muted` on fields.
 - **Color is never the only sign.** Red and blue are the only colors, and an icon or a word says the same thing.
 - **Motion.** 120 to 200 ms, only `opacity`, `scale` and `translate`, and always with `motion-reduce:transition-none`.
 - **Touch.** At least 24 by 24 px for every target, and 40 px or more for the main ones. Make a small control's target larger with a pseudo-element.

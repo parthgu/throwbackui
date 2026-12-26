@@ -67,9 +67,9 @@ Controls are glossy. Everything else is flat.
 - **Two colors.** Blue for the main action and active controls, red for destructive actions and errors. No green for success and no yellow for warnings: use an icon and words.
 - **Colors, corners and shadows come from the tokens.** Use `bg-tb-canvas` for the page, `bg-tb-surface` for cards, `border-tb-line` for hairlines, `text-tb-ink` and `text-tb-ink-muted` for text, `rounded-(--tb-radius-tile)` for cards and tiles, `rounded-(--tb-radius-field)` for fields. Don't write a hex value, a Tailwind palette color such as `bg-blue-500`, or a shadow of your own.
 - **Text on the page** is `text-tb-ink`, with `tracking-(--tb-tracking)`. Two weights: regular and medium.
-- **Light theme only for now.** Don't add `dark:` classes to these components.
+- **Light and dark.** Both themes come from the tokens. The dark one is on inside any element with the class `dark`, usually `<html>`. Don't add `dark:` classes for colors that have a token.
 
-To theme the whole app, change the `--tb-*` variables in `:root`, not each component.
+To theme the whole app, change the `--tb-*` variables in `:root` and `.dark`, not each component.
 
 ## 5. Compose the parts correctly
 

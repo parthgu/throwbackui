@@ -66,7 +66,7 @@ The rule: buttons are glossy, tiles are glass, large surfaces stay flat, and one
 - **Edges.** A soft edge is fine on a control that a text label already identifies, which [WCAG accepts](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html). Inputs, checkboxes and switches need 3:1, so they get a darker edge.
 - **No images.** Highlights are drawn in CSS, so any size and color works.
 - **No transparency.** Every surface is opaque, with no blur and no `backdrop-filter`. A control looks the same on any background and in every browser.
-- **Dark mode.** Designed on its own, not inverted from the light theme.
+- **Dark mode.** Designed on its own, not inverted from the light theme. Edges are lighter than what they surround, because a dark one would vanish. Highlights are dimmer, and the pale blue panel turns navy. It is on inside the `dark` class, as in shadcn, and only the tokens change: no component has styles of its own for it.
 - **Dense screens.** Every glossy component also gets a flat variant, for tables and settings pages where shine becomes noise.
 - **Original artwork only.** Nothing is copied from other sites or operating systems: no icons, fonts, images or names.
 
@@ -270,7 +270,3 @@ There are no dates yet. The look proof will show how long one component really t
 - **58 components is a lot for one maintainer.** Each group can ship by itself, and v0.1 is useful even if v1.0 takes a long time.
 - **Gloss gets tiring on dense screens.** The flat variant of each component covers this.
 - **shadcn changes quickly.** It switched its default library this year. Keeping its component API, and not its internals, limits how much each change costs.
-
-## Open questions
-
-- When does dark mode ship? Suggested: v0.5. Tokens allow for it from the start, but the look gets settled in light first.

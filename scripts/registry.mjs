@@ -37,7 +37,7 @@ function toObject(container) {
 }
 
 function registry(address) {
-  const { ":root": light, "@theme inline": theme, ...rest } = toObject(
+  const { ":root": light, ".dark": dark, "@theme inline": theme, ...rest } = toObject(
     postcss.parse(read("packages/react/src/styles/tokens.css")),
   );
   if (Object.keys(rest).length) throw new Error(`tokens.css has more than variables: ${Object.keys(rest)}`);
@@ -61,6 +61,7 @@ function registry(address) {
         cssVars: { theme: themeVars },
         css: {
           ":root": light,
+          ".dark": dark,
           ...toObject(postcss.parse(read("packages/react/src/styles/materials.css"))),
         },
       },

@@ -7,6 +7,7 @@ import { Logo } from "./logo";
 import { REPO } from "./site";
 import { SiteMenu } from "./site-menu";
 import { SiteNav } from "./site-nav";
+import { ThemeToggle } from "./theme-toggle";
 
 /** A bar of glass that floats over the page. The page fades out behind it. */
 export function SiteHeader({ wide = false }: { wide?: boolean }) {
@@ -32,6 +33,7 @@ export function SiteHeader({ wide = false }: { wide?: boolean }) {
         </div>
         <div className="flex items-center gap-1.5 justify-self-end">
           <Search />
+          <ThemeToggle className="max-md:hidden" />
           <a
             href={REPO}
             aria-label="GitHub"

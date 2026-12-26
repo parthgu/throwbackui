@@ -49,7 +49,7 @@ function Switch({
         data-slot="switch-thumb"
         className={cn(
           // A shorter shadow than usual, so it stays inside the groove
-          "tb-raised pointer-events-none h-full rounded-(--tb-radius-control) transition-[translate] duration-150 ease-out [--tb-shadow-low:0_1px_2px_var(--tb-overlay)] [--tb-thumb-edge:var(--tb-edge-strong)] data-checked:[--tb-thumb-edge:var(--tb-gel-edge)] motion-reduce:transition-none forced-colors:bg-[ButtonText] forced-colors:data-checked:bg-[HighlightText]",
+          "tb-raised pointer-events-none h-full rounded-(--tb-radius-control) transition-[translate] duration-150 ease-out [--tb-shadow-low:0_1px_2px_var(--tb-overlay)] [--tb-thumb-edge:var(--tb-edge-strong)] [--tb-thumb-end:var(--tb-knob-end)] [--tb-thumb-top:var(--tb-knob-top)] data-checked:[--tb-thumb-edge:var(--tb-gel-edge)] motion-reduce:transition-none forced-colors:bg-[ButtonText] forced-colors:data-checked:bg-[HighlightText]",
           // As wide as the groove, less the distance it slides
           "group-data-[size=default]/switch:w-[calc(100%-1rem)] group-data-[size=default]/switch:data-checked:translate-x-4 rtl:group-data-[size=default]/switch:data-checked:-translate-x-4",
           "group-data-[size=sm]/switch:w-[calc(100%-0.875rem)] group-data-[size=sm]/switch:data-checked:translate-x-3.5 rtl:group-data-[size=sm]/switch:data-checked:-translate-x-3.5",

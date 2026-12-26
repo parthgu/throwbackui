@@ -20,7 +20,7 @@ const theme: ThemeRegistrationRaw = {
   ],
 };
 
-const highlighter = createHighlighter({ themes: [theme], langs: ["tsx", "css", "bash", "json"] });
+const highlighter = createHighlighter({ themes: [theme], langs: ["tsx", "css", "bash", "json", "html"] });
 
 export async function highlight(code: string, lang: string) {
   const shiki = await highlighter;
