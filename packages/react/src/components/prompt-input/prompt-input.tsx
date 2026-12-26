@@ -23,8 +23,8 @@ function usePromptInput() {
 }
 
 /**
- * The box itself, and a real form. It holds the text, so a suggestion or a saved draft can be put
- * in it with `value`.
+ * The form that contains the text and the buttons. Use `value` to fill in a suggestion or a
+ * saved draft.
  */
 function PromptInput({
   className,
@@ -39,19 +39,19 @@ function PromptInput({
   onClick,
   ...props
 }: Omit<React.ComponentProps<"form">, "onSubmit" | "defaultValue"> & {
-  /** The text, if you keep it yourself. Use it together with `onValueChange`. */
+  /** The controlled text. Use it with `onValueChange`. */
   value?: string;
-  /** The text it starts with, if you don't keep it yourself. */
+  /** The initial text, when uncontrolled. */
   defaultValue?: string;
-  /** Runs when the text changes, and with an empty string after sending. */
+  /** Called when the text changes, and with an empty string after sending. */
   onValueChange?: (value: string) => void;
-  /** Runs when the person sends, never with empty text. The box then clears and keeps focus. */
+  /** Called when the user sends a message, never with empty text. The text then clears and keeps focus. */
   onSubmit?: (text: string, event: React.SubmitEvent<HTMLFormElement>) => void;
-  /** How the answer is going. Nothing can be sent while it is `submitted` or `streaming`. */
+  /** The status of the response. Sending is disabled while it is `submitted` or `streaming`. */
   status?: "ready" | "submitted" | "streaming" | "error";
-  /** Runs when the person stops the answer. Without it, a spinner takes the place of the stop button. */
+  /** Called when the user stops the response. Without it, a spinner is shown instead of the stop button. */
   onStop?: () => void;
-  /** Turns off the text and the send button. */
+  /** Disables the textarea and the send button. */
   disabled?: boolean;
 }) {
   const [ownText, setOwnText] = React.useState(defaultValue);
@@ -169,7 +169,7 @@ function PromptInputFooter({ className, ...props }: React.ComponentProps<"div">)
   );
 }
 
-/** Sends the text. While an answer is being written, the same button stops it. */
+/** Sends the message. While a response is streaming, the same button stops it. */
 function PromptInputSubmit({
   className,
   sendLabel = "Send",
@@ -180,7 +180,7 @@ function PromptInputSubmit({
 }: Omit<React.ComponentProps<typeof Button>, "type" | "loading" | "children"> & {
   /** The name of the button for screen readers. */
   sendLabel?: string;
-  /** Its name while an answer is being written. */
+  /** Its name while a response is streaming. */
   stopLabel?: string;
 }) {
   const { text, busy, disabled: allDisabled, onStop } = usePromptInput();
@@ -234,7 +234,7 @@ function PromptInputAttachment({
 }: React.ComponentProps<"li"> & {
   /** The name of the file. */
   name: string;
-  /** Runs when the person removes it. Leave it out for a file that has to stay. */
+  /** Called when the user removes the file. Leave it out for a file that can't be removed. */
   onRemove?: () => void;
   /** The name of the remove button for screen readers. */
   removeLabel?: string;

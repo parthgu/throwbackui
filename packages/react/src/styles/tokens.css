@@ -9,30 +9,31 @@
   --tb-ink: #15171c;
   --tb-ink-muted: #585e69;
 
-  /* Edges. The strong one is 3:1 or more, for inputs. */
+  /* Borders. The strong one is 3:1 or more, for inputs. */
   --tb-edge: #c9cdd4;
   --tb-dot: #d3d6dc;
   --tb-edge-strong: #7b828e;
   --tb-ring: #0a4fc0;
 
-  /* Error text and edges */
+  /* Error text and borders */
   --tb-danger: #b42318;
 
   /* Flat red behind that text, as --tb-soft is for blue */
   --tb-danger-soft: #ffe9e6;
   --tb-danger-soft-hover: #ffdbd6;
 
-  /* Glass */
-  --tb-glass-top: rgb(255 255 255 / 0.78);
-  --tb-glass-mid: rgb(230 233 238 / 0.5);
-  --tb-glass-end: rgb(253 253 254 / 0.62);
-  --tb-glass-hover: rgb(255 255 255 / 0.7);
-  --tb-glass-press: rgb(208 213 221 / 0.55);
+  /* Glass. Every surface is opaque. */
+  --tb-glass-top: #fdfdfd;
+  --tb-glass-mid: #edeff3;
+  --tb-glass-end: #fafafb;
+  --tb-glass-hover: #f4f5f8;
+  --tb-glass-press: #e0e3e9;
   --tb-gloss: rgb(255 255 255 / 0.95);
   --tb-shade: rgb(24 32 48 / 0.13);
+  --tb-shade-soft: rgb(24 32 48 / 0.055);
   --tb-lip: rgb(255 255 255 / 0.75);
 
-  /* Gel, in blue. For the one main action and anything switched on. */
+  /* Blue gel. For the main action and active controls. */
   --tb-gel-ink: #0b1430;
   --tb-gel-edge: #1f3a93;
   --tb-gel-top: #e6f0ff;
@@ -44,7 +45,7 @@
   --tb-gel-gloss: rgb(255 255 255 / 0.95);
   --tb-gel-glow: rgb(255 255 255 / 0.55);
 
-  /* The same gel in silver, for every other button. Outline buttons use only its edge. */
+  /* Silver gel. For secondary buttons. Outline buttons use only its border. */
   --tb-silver-ink: #15171c;
   --tb-silver-edge: #666b75;
   --tb-silver-top: #eef0f2;
@@ -55,7 +56,7 @@
   --tb-silver-lip: rgb(255 255 255 / 0.7);
   --tb-silver-glow: rgb(255 255 255 / 0.9);
 
-  /* And in red, for deleting and for messages that failed */
+  /* Red gel. For destructive buttons and failed messages. */
   --tb-red-ink: #420a08;
   --tb-red-edge: #98261f;
   --tb-red-top: #ffedea;
@@ -71,13 +72,13 @@
   --tb-soft: #e3eeff;
   --tb-soft-hover: #d3e4ff;
 
-  /* The raised white thumb */
+  /* Raised thumb */
   --tb-thumb-top: #ffffff;
   --tb-thumb-end: #f1f2f5;
   --tb-thumb-edge: #b9bec7;
-  --tb-track: rgb(24 32 48 / 0.055);
+  --tb-track: #eaecef;
 
-  /* Two elevations, no more. Buttons use the low one. */
+  /* Shadows. Buttons use the low one. */
   --tb-shadow-low: 0 1px 2px rgb(24 32 48 / 0.08), 0 6px 16px rgb(24 32 48 / 0.12);
   --tb-shadow-high: 0 2px 4px rgb(24 32 48 / 0.04), 0 10px 24px rgb(24 32 48 / 0.1);
 

@@ -1,38 +1,38 @@
 # Throwback UI
 
-An open source React component library with a soft glass look: pale, see-through controls on a calm, flat page, and one glossy blue button for the main action.
+An open source library of glossy React components, built on [Base UI](https://base-ui.com) and Tailwind CSS.
 
-See the components at [throwbackui.com](https://throwbackui.com).
+Docs and live examples: [throwbackui.com](https://throwbackui.com)
 
 ## Status
 
-This is an early preview, and everything in it can still change. The 29 components of version 0.1 are here, in a light theme, with [docs](https://throwbackui.com/docs) for each of them. [docs/PRD.md](docs/PRD.md) has the full plan.
+This is an early preview, and the API may change. Version 0.1 has 29 components in a light theme. See [docs/PRD.md](docs/PRD.md) for the full plan.
 
 ## Install
 
-Throwback UI needs React 19 and Tailwind CSS 4. It is built on [Base UI](https://base-ui.com) and keeps the component names and props of [shadcn/ui](https://ui.shadcn.com).
+You need React 19 and Tailwind CSS 4. Components that are also in [shadcn/ui](https://ui.shadcn.com) have the same names, parts and props.
 
-In a project where `npx shadcn@latest init` has run, add the components you want:
+To copy the source into your project, run `npx shadcn@latest init` once and then add the components you want:
 
 ```bash
 npx shadcn@latest add parthgu/throwbackui/button
 ```
 
-The source is copied into your project, along with the theme it needs. shadcn's `init` adds a Button of its own, so say yes when it asks to replace that one.
+This also adds the theme variables. `init` adds shadcn's own Button, so choose yes when the CLI asks if you want to overwrite it.
 
-Or install all of them as a package. The [quick start](https://throwbackui.com/docs/quick-start) has the two lines of CSS that go with it.
+Or install the npm package, and add the CSS imports from the [quick start](https://throwbackui.com/docs/quick-start):
 
 ```bash
 npm install @throwbackui/react @base-ui/react
 ```
 
-If you work with a coding agent, this skill teaches it which component to use and how the parts fit together:
+If you use a coding agent, install the skill so it knows how to use the library:
 
 ```bash
 npx skills add parthgu/throwbackui
 ```
 
-## Work on it
+## Development
 
 You need Node 24 and pnpm.
 

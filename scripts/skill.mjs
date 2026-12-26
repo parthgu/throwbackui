@@ -24,7 +24,7 @@ const content = `${[
           `### ${title} (\`${name}\`)`,
           description,
           `Use it when:\n\n${bullets(use)}`,
-          avoid.length && `Use something else:\n\n${bullets(avoid)}`,
+          avoid.length && `When to use something else:\n\n${bullets(avoid)}`,
         ]
           .filter(Boolean)
           .join("\n\n"),

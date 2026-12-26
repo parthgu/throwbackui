@@ -51,7 +51,7 @@ test("a form in it gets focus, checks its field and closes once it is saved", as
 
   await field.fill("");
   await page.keyboard.press("Enter");
-  await expect(page.getByText("Write a name first.")).toBeVisible();
+  await expect(page.getByText("Enter a name.")).toBeVisible();
   await expect(field).toHaveAttribute("aria-invalid", "true");
 
   await field.fill("Summer launch");

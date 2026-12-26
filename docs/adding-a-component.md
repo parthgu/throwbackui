@@ -55,9 +55,16 @@ The materials need `relative isolate` on the same element. `--tb-elevation` chan
 
 ## Words
 
-Write in plain English for someone who is not a specialist. Use full sentences, no jargon, no jokes and no filler. Examples use realistic text, never "Lorem ipsum" or "Foo". Nothing is copied from another company's docs.
+Write for React developers, the way good developer docs do: say what a thing is or does, then stop.
 
-`use` and `avoid` are what a coding agent decides by, so make them concrete: name the situation, and name the component to use instead.
+- **Use the usual terms**: disabled, controlled, border, track, thumb, variant, submit. Don't invent softer words for them, such as "turned off" or "the edge".
+- **No slogans.** Leave out lines that sound clever and say little, such as "Made of light, not images", and contrasts of the form "X, not Y" when X is enough.
+- **Name things by what they are.** Headings say what is under them: "Installation", "Reduced motion".
+- Say "you" for the developer and "the user" for the person using the app.
+- Examples use realistic text, as a real app would write it. Never "Lorem ipsum" or "Foo", and no jokes.
+- Nothing is copied from another company's docs.
+
+Coding agents choose components based on `use` and `avoid`, so make them concrete: name the situation, and name the component to use instead.
 
 ## Checks
 

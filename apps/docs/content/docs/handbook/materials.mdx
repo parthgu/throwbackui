@@ -1,57 +1,57 @@
 ---
 title: Materials
-description: The glass, the gel and the other surfaces, as Tailwind utilities.
+description: The glass, gel and popup styles as Tailwind utilities.
 ---
 
-A material is a border, a gradient, a highlight and a shadow in one class. They are drawn in CSS, without images, so they work at any size and in any color.
+A material combines a border, a gradient, a highlight and a shadow in one class. Materials are pure CSS, so they work at any size.
 
 <Materials />
 
-## Use one yourself
+## Use a material
 
-Put the class on an element that is also `relative isolate`. The highlight is a layer between the background and the content, and it needs both.
+Add the class to an element that also has `relative isolate`. The highlight is a pseudo-element between the background and the content, so it needs both.
 
 ```tsx
 <div className="tb-glass relative isolate rounded-(--tb-radius-tile) p-5">
-  Pale glass
+  Saved
 </div>
 ```
 
-Glass needs something behind it to look like glass. A faint dot grid does that without getting in the way:
+Every material is opaque, so it looks the same on any background. For a dot grid behind it, use `tb-dots`:
 
 ```tsx
 <div className="tb-dots p-8">
-  <div className="tb-glass relative isolate rounded-(--tb-radius-tile) p-5">Pale glass</div>
+  <div className="tb-glass relative isolate rounded-(--tb-radius-tile) p-5">Saved</div>
 </div>
 ```
 
-## Which one to use
+## Classes
 
-| Class | For |
+| Class | Use it for |
 | --- | --- |
-| `tb-gel` | The main action, and anything switched on |
-| `tb-gel tb-gel-silver` | Other buttons |
-| `tb-gel tb-gel-red` | Deleting |
-| `tb-glass` | Tiles, and replies in a chat |
-| `tb-track` | The groove of a switch or a segmented control |
-| `tb-raised` | The white thumb that slides in a groove |
+| `tb-gel` | The main action and active controls |
+| `tb-gel tb-gel-silver` | Secondary buttons |
+| `tb-gel tb-gel-red` | Destructive buttons |
+| `tb-glass` | Tiles and chat replies |
+| `tb-track` | The track of a switch or segmented control |
+| `tb-raised` | The white thumb inside a track |
 | `tb-popup` | Menus, popovers and dialogs |
-| `tb-dots` | A dot grid behind glass |
+| `tb-dots` | A dot grid background |
 
-Don't use gloss or glass on a card, a table or anything else that is large. Use `bg-tb-surface` with `border-tb-line` for those.
+For cards, tables and other large surfaces, use `bg-tb-surface` with `border-tb-line` instead.
 
 ## Change the shadow
 
-`--tb-elevation` sets the shadow of one element. Turn it off for something that already sits inside a raised container:
+`--tb-elevation` sets the shadow of an element. For example, remove the shadow of a button inside a raised container:
 
 ```tsx
 <Button className="[--tb-elevation:0_0_transparent]">Send</Button>
 ```
 
-## The values
+## Tokens
 
 <Tokens group="Glass" />
-<Tokens group="Gel, in blue" />
-<Tokens group="The same gel in silver, for every other button" />
-<Tokens group="And in red, for deleting and for messages that failed" />
-<Tokens group="The raised white thumb" />
+<Tokens group="Blue gel" />
+<Tokens group="Silver gel" />
+<Tokens group="Red gel" />
+<Tokens group="Raised thumb" />

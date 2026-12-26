@@ -1,23 +1,23 @@
 ---
 title: Composition
-description: How to put the parts together, and how to turn one element into another.
+description: Component parts, the render prop, forms and controlled state.
 ---
 
-Bigger components come in parts. You put the parts together yourself, so you can leave one out, move it or add something between them.
+Larger components are split into parts. You compose them yourself, so you can leave parts out, reorder them or add your own elements.
 
 <Example name="popover/basic" />
 
 ## The render prop
 
-Use `render` when a part should be a different element or another component. The trigger of this popover is a Button, and it is still only one element on the page:
+Use `render` to turn a part into another element or component. Here, the popover trigger is rendered as a Button, without an extra wrapper:
 
 ```tsx
 <PopoverTrigger render={<Button variant="secondary" />}>Filters</PopoverTrigger>
 ```
 
-This does the same job as `asChild` in Radix. The part's own props, such as the click handler and the accessibility attributes, are added to the element you pass.
+It works like `asChild` in Radix. The part's props, such as event handlers and ARIA attributes, are merged into the element you pass.
 
-If you pass your own component, it has to accept a `ref` and spread its other props:
+A custom component has to accept a `ref` and spread its props:
 
 ```tsx
 function RouterLink(props: ComponentProps<"a">) {
@@ -29,25 +29,25 @@ function RouterLink(props: ComponentProps<"a">) {
 
 ## Forms
 
-A [Field](/docs/components/field) connects one control with its label, its help text and its error. Give each Field a `name` and put them in Base UI's `Form`. It checks them, moves focus to the first problem and gives you all the values. Send this one empty to see it:
+A [Field](/docs/components/field) connects a control to its label, help text and error message. Give each Field a `name` and wrap them in Base UI's `Form`. The form validates the fields, moves focus to the first invalid one and passes you the values. Submit this example empty to see the errors:
 
 <Example name="field/form" />
 
-Input, Textarea, Select, Checkbox, Radio Group, Switch, Slider and Date Picker all work in a Field.
+Input, Textarea, Select, Checkbox, Radio Group, Switch, Slider and Date Picker all work with Field.
 
 ## Links and buttons
 
-A link goes somewhere and a button does something. People use them differently: they open links in a new tab, copy them and find them in a list of links. So a link that looks like a button is still an `<a>`:
+Use a link for navigation and a button for actions. To make a link look like a button, keep the `<a>` and add the button classes:
 
 ```tsx
 <a href="/signup" className={buttonVariants()}>Create an account</a>
 ```
 
-With Next.js, use `Link` from `next/link` in the same way.
+In Next.js, do the same with `Link` from `next/link`.
 
-## Controlled or not
+## Controlled and uncontrolled
 
-Components keep their own state unless you want to. Use `defaultValue` or `defaultOpen` to set where one starts, and `value` or `open` with the matching change handler to run it yourself:
+Components manage their own state by default. Set the initial state with `defaultValue` or `defaultOpen`. To control a component, use `value` or `open` with its change handler:
 
 ```tsx
 const [range, setRange] = useState("week");
@@ -60,4 +60,4 @@ const [range, setRange] = useState("week");
 
 ## Server components
 
-A page in the Next.js App Router can use every component without `"use client"`. You need it in your own file when you pass a function or keep state. Keep those files small: a page can stay on the server and use one small client component for the interactive part.
+You can use every component in a Next.js server component. Add `"use client"` to your own file only if it uses state or passes a function to a component. Keep those client components small, so the rest of the page stays on the server.

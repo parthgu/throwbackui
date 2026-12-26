@@ -1,30 +1,30 @@
 ---
 title: MCP Server
-description: Let an agent search for components and install them through shadcn's MCP server.
+description: Search and install components from your agent with the shadcn MCP server.
 ---
 
-shadcn has an MCP server that can search and install from any registry, including this one. It is useful if you already work with shadcn.
+The shadcn MCP server can search and install components from any shadcn registry, including Throwback UI.
 
-## Set it up
+## Setup
 
-Tell shadcn where the registry is:
+Add the registry to your project:
 
 ```bash
 npx shadcn@latest registry add @throwbackui=https://throwbackui.com/r/{name}.json
 ```
 
-Then add the server to your agent. Use `cursor`, `vscode` or `codex` in place of `claude` for those:
+Then add the server to your agent. Replace `claude` with `cursor`, `vscode` or `codex` if you use one of those:
 
 ```bash
 npx shadcn@latest mcp init --client claude
 ```
 
-Restart the agent, and ask it for something:
+Restart the agent and try a prompt:
 
 ```text
 Which form components does the @throwbackui registry have? Add the ones I need for a sign-up form.
 ```
 
-## Skill or server
+## MCP server or skill?
 
-The [skill](/docs/agents/skill) teaches an agent how to use the components well. The server finds and installs them. They work together, and if you only want one, take the skill.
+The MCP server finds and installs components. The [agent skill](/docs/agents/skill) explains how to use them. You can use both, but start with the skill if you only want one.

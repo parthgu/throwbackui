@@ -1,1 +1,1 @@
-Throwback UI: Buttons that look like buttons
+Throwback UI: Glossy React components

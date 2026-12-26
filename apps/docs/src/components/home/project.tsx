@@ -13,10 +13,10 @@ import { PlusIcon } from "lucide-react";
 type Task = { title: string; who: string; due: string; done: boolean };
 
 const start: Task[] = [
-  { title: "Write the opening text", who: "MS", due: "Monday", done: true },
-  { title: "Pick photos for the shop", who: "OH", due: "Tuesday", done: true },
-  { title: "Check the form on a phone", who: "LO", due: "Thursday", done: false },
-  { title: "Ask Omar about shipping costs", who: "MS", due: "Friday", done: false },
+  { title: "Write the homepage copy", who: "MS", due: "Monday", done: true },
+  { title: "Choose product photos", who: "OH", due: "Tuesday", done: true },
+  { title: "Test the form on mobile", who: "LO", due: "Thursday", done: false },
+  { title: "Confirm shipping costs", who: "MS", due: "Friday", done: false },
 ];
 
 export function Project() {
@@ -29,14 +29,14 @@ export function Project() {
     <div className="flex flex-col gap-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h3 className="text-2xl font-medium tracking-[-0.03em]">New website</h3>
+          <h3 className="text-2xl font-medium tracking-[-0.03em]">Website redesign</h3>
           <p role="status" className="text-tb-ink-muted">
             {open ? `${open} ${open === 1 ? "task" : "tasks"} left` : "All done"}
           </p>
         </div>
         <SegmentedControl aria-label="Show" value={show} onValueChange={setShow} className="w-56">
           <SegmentedControlItem value="all">All</SegmentedControlItem>
-          <SegmentedControlItem value="open">Left to do</SegmentedControlItem>
+          <SegmentedControlItem value="open">Open</SegmentedControlItem>
         </SegmentedControl>
       </div>
       <ul className="divide-y divide-tb-line border-y border-tb-line">

@@ -53,7 +53,7 @@ export function SiteMenu({ trigger }: { trigger: ReactElement }) {
             </MobileMenuTile>
             <MobileMenuTile size="pill" render={page("components")}>
               <LayoutGridIcon />
-              Browse all
+              All components
             </MobileMenuTile>
             <MobileMenuTile size="pill" render={page("agents/skill")}>
               <BotIcon />

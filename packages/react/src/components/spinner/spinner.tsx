@@ -4,7 +4,7 @@ import { cn } from "cn";
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
 // https://github.com/shadcn-ui/ui/blob/main/LICENSE.md
 
-/** Takes the color of the text around it. It is 16 px, or the icon size of the Button or Badge it is in. */
+/** It inherits the text color. The size is 16 px, or the icon size of the Button or Badge it is in. */
 function Spinner({ className, ...props }: React.ComponentProps<"svg">) {
   return (
     <svg

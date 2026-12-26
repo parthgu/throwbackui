@@ -4,7 +4,7 @@ Last updated December 25, 2026.
 
 ## Summary
 
-Throwback UI is an open source React component library with a soft glass look: pale glass tiles, one glossy blue button and chat bubbles on a calm, flat page. One codebase ships two ways: as an npm package, and as copied source through the shadcn CLI.
+Throwback UI is an open source React component library with a glossy look: pale tiles, one glossy blue button and chat bubbles on a calm, flat page. Every surface is opaque. One codebase ships two ways: as an npm package, and as copied source through the shadcn CLI.
 
 - **Built on Base UI, with shadcn's component names and props.** Base UI has been [shadcn's default since July 2026](https://ui.shadcn.com/docs/changelog/2026-07-base-ui-default), so registry installs need no extra setup. It is also an API that coding agents are likely to know already.
 - **Modern first, glossy second.** Almost no color, soft gray edges and depth made from light.
@@ -48,11 +48,11 @@ The rule: buttons are glossy, tiles are glass, large surfaces stay flat, and one
 
 | Element | Rule |
 | --- | --- |
-| Page | One flat canvas color. A faint dot grid is optional and sits only behind glass. The home page may put glass on a panel of pale blue light, with the colors of the gel |
+| Page | One flat canvas color. A faint dot grid is optional and sits only behind tiles and controls. The home page may put them on a pale blue panel, with the colors of the gel |
 | Type | The same tight tracking everywhere, two weights, and a font that can be swapped. The site uses Inter, and Figtree for its logo and page titles |
-| Glass | A pale see-through gradient with a light gray edge. The default for tiles, tracks and replies in a chat |
+| Glass | A pale, opaque gradient with a highlight along the top and a light gray edge. Nothing shows through it. The default for tiles and replies in a chat |
 | Gel | A solid gradient with a thin dark edge, a crisp white highlight along the top and light along the bottom. Blue is only for the one main action, silver is for every other button, and red is for deleting and for messages that failed. Outline, ghost and link buttons stay flat, and an outline button is only the thin dark edge |
-| Segmented control | Glass track with a raised white thumb |
+| Segmented control | An opaque gray track with a raised white thumb |
 | Chat bubble | Blue gel for the sender, glass for the reply. Tone is a prop, and one tighter corner shows who is speaking |
 | Mobile menu | A full screen grid filled with Tiles of mixed sizes |
 | Calendar | Flat days in a plain grid. Blue gel only on the picked day or the two ends of a range, with a pale blue band between them |
@@ -65,7 +65,7 @@ The rule: buttons are glossy, tiles are glass, large surfaces stay flat, and one
 - **Contrast.** Text is at least 4.5:1. Muted text starts at 55% black on the light canvas.
 - **Edges.** A soft edge is fine on a control that a text label already identifies, which [WCAG accepts](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html). Inputs, checkboxes and switches need 3:1, so they get a darker edge.
 - **No images.** Highlights are drawn in CSS, so any size and color works.
-- **Glass that works everywhere.** Start with a see-through gradient and no blur. Bending the background with an SVG filter inside `backdrop-filter` has open bugs in [Firefox](https://bugzilla.mozilla.org/show_bug.cgi?id=1961378) and [Safari](https://bugs.webkit.org/show_bug.cgi?id=245510), so leave it out.
+- **No transparency.** Every surface is opaque, with no blur and no `backdrop-filter`. A control looks the same on any background and in every browser.
 - **Dark mode.** Designed on its own, not inverted from the light theme.
 - **Dense screens.** Every glossy component also gets a flat variant, for tables and settings pages where shine becomes noise.
 - **Original artwork only.** Nothing is copied from other sites or operating systems: no icons, fonts, images or names.

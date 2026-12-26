@@ -34,14 +34,14 @@ export function componentPage(component, parts, byName, target, unreleased) {
   }
 
   add("## When to use it", bullets(component.use, text));
-  if (component.avoid.length) add("Use something else:", bullets(component.avoid, text));
+  if (component.avoid.length) add("When to use something else:", bullets(component.avoid, text));
 
   if (more.length) add("## Examples");
   for (const example of more) {
     add(`### ${example.title}`, example.description && text(example.description), show(example));
   }
 
-  if (component.anatomy) add("## Parts", "How the parts fit together:", fence(component.anatomy.trim()));
+  if (component.anatomy) add("## Parts", "The structure of the component:", fence(component.anatomy.trim()));
 
   add("## Customizing");
   for (const { text: line, code } of component.customize) {
@@ -50,7 +50,7 @@ export function componentPage(component, parts, byName, target, unreleased) {
 
   add("## Keyboard and screen readers");
   if (component.keyboard?.length) {
-    add(table(["Key", "What it does"], component.keyboard.map((row) => row.map(text))));
+    add(table(["Key", "Action"], component.keyboard.map((row) => row.map(text))));
   }
   add(bullets(component.accessibility, text));
 
@@ -63,7 +63,7 @@ export function componentPage(component, parts, byName, target, unreleased) {
         const cell = (value) => value.replaceAll("|", "\\|");
         add(
           table(
-            ["Prop", "Type", "Default", "What it does"],
+            ["Prop", "Type", "Default", "Description"],
             part.props.map((prop) => [
               `\`${prop.name}\`${prop.required ? " (required)" : ""}`,
               `\`${cell(prop.type)}\``,
@@ -76,7 +76,7 @@ export function componentPage(component, parts, byName, target, unreleased) {
     }
     if (part.inherits.length) {
       const names = part.inherits.map((from) => from.replace(/^(Base UI )?(.*)$/, (_, base, of) => `${base ? "Base UI's " : ""}\`${of}\``)).join(" and ");
-      add(`${part.props.length ? "It also takes" : "Takes"} every prop of ${names}.`);
+      add(`${part.props.length ? "Also accepts" : "Accepts"} all props of ${names}.`);
     }
   }
 
@@ -96,7 +96,7 @@ export function componentPage(component, parts, byName, target, unreleased) {
     ),
   );
   if (shadcn?.differences?.length) {
-    add("What is different from shadcn/ui:", bullets(shadcn.differences, text));
+    add("Differences from shadcn/ui:", bullets(shadcn.differences, text));
   }
 
   return `${out.join("\n\n")}\n`;
@@ -106,9 +106,9 @@ export function componentPage(component, parts, byName, target, unreleased) {
 export function componentPrompt({ name, title, description }) {
   return [
     `Use the ${title} component from Throwback UI in this project. ${description}`,
-    `Read ${site}/docs/components/${name}.md first. It has the props, the examples and when to use something else.`,
+    `Read ${site}/docs/components/${name}.md first. It has the props, examples and usage notes.`,
     `Install it with \`npx shadcn@latest add parthgu/throwbackui/${name}\`, unless this project already uses the \`@throwbackui/react\` package.`,
-    `Take colors, corners and shadows from the \`--tb-*\` tokens, not from hard-coded values.`,
+    `Use the \`--tb-*\` tokens for colors, corners and shadows. Don't hard-code values.`,
   ].join("\n");
 }
 

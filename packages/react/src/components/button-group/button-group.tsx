@@ -86,7 +86,7 @@ function ButtonGroupText({ className, render, ...props }: useRender.ComponentPro
   });
 }
 
-/** Only for ghost buttons. Every other button already has an edge that divides them. */
+/** Only for ghost buttons. The other variants already have a border. */
 function ButtonGroupSeparator({
   className,
   orientation = "vertical",

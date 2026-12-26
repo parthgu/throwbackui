@@ -3,33 +3,33 @@ import type { ComponentMeta } from "../../meta";
 export default {
   title: "Spinner",
   group: "Feedback",
-  description: "Shows that something is loading when there is no way to tell how long it takes.",
+  description: "Shows that something is loading.",
   use: [
-    "Something takes longer than about a second, and you don't know when it ends.",
-    "Put it where the result will appear, or next to the words that say what is happening.",
-    "Put it inside a Badge or a line of text for one thing that is still working.",
+    "When something takes longer than about a second and you can't tell how long.",
+    "Put it where the result will appear, or next to a short message.",
+    "Inside a Badge or a line of text, to show that one item is still in progress.",
   ],
   avoid: [
-    "For a button that is working, use the `loading` prop of Button. It draws the same spinner.",
-    "If you know how far along it is, say so, for example \"3 of 10 files\".",
-    "For something that is nearly instant, show nothing. A spinner that flashes makes it feel slower.",
+    "For a loading button, use the `loading` prop of Button. It shows the same spinner.",
+    "If you know the progress, show it, for example \"3 of 10 files\".",
+    "For something nearly instant, show nothing. A spinner that only flashes makes it feel slower.",
   ],
   examples: [
     { name: "basic", title: "Basic" },
-    { name: "with-text", title: "With text", description: "The words already say it, so the spinner is hidden from screen readers." },
-    { name: "announced", title: "Read out from start to end", description: "The `status` element stays on the page and only its text changes, so each step is read out." },
-    { name: "sizes", title: "Sizes and color", description: "It takes any `size-*` class and the color of the text." },
-    { name: "in-components", title: "In a button and a badge", description: "It takes the icon size of the component around it." },
+    { name: "with-text", title: "With text", description: "The text already says it, so the spinner is hidden from screen readers." },
+    { name: "announced", title: "Announced to screen readers", description: "Keep the `status` element mounted and change its text, so each step is announced." },
+    { name: "sizes", title: "Sizes and color", description: "Set the size with a `size-*` class. The color comes from the text." },
+    { name: "in-components", title: "In a button and a badge", description: "It uses the icon size of the component around it." },
   ],
   customize: [
     { text: "Set the size and color with classes.", code: `<Spinner className="size-8 text-tb-link" />` },
-    { text: "Turn it slower or faster.", code: `<Spinner className="[animation-duration:2s]" />` },
+    { text: "Change the speed.", code: `<Spinner className="[animation-duration:2s]" />` },
   ],
   accessibility: [
-    "It has the role `status` and the name \"Loading\". Change the name with `aria-label` if something more exact is true, or if the page is in another language.",
+    "It has the role `status` and the name \"Loading\". Change the name with `aria-label` to be more specific or to translate it.",
     "If text next to it says the same thing, add `aria-hidden=\"true\"`, so it isn't read twice.",
-    "Screen readers announce a `status` when its text changes, and often miss one that has just been added. If people have to hear it, keep a `<p role=\"status\">` on the page and change its text.",
-    "When someone prefers reduced motion, it stands still and slowly fades in and out instead.",
+    "Screen readers announce a `status` when its text changes, and often miss one that has just been added. If it has to be announced, keep a `<p role=\"status\">` on the page and change its text.",
+    "With reduced motion turned on, it fades in and out instead of spinning.",
   ],
   props: {
     Spinner: [
@@ -39,7 +39,7 @@ export default {
   },
   shadcn: {
     page: "spinner",
-    differences: ["Inside a Button or a Badge it takes their icon size, without a class of its own."],
+    differences: ["Inside a Button or a Badge it uses their icon size automatically."],
   },
   related: ["button", "badge"],
 } satisfies ComponentMeta;

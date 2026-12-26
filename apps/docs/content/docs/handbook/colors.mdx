@@ -1,40 +1,40 @@
 ---
 title: Colors
-description: Every color in the library, and what each one is for.
+description: The color tokens and their Tailwind classes.
 ---
 
-There are grays, one blue and one red. Each color is a CSS variable that starts with `--tb-`, and the ones you use in your own screens are also Tailwind colors.
+The palette has grays, one blue and one red. Every color is a CSS variable that starts with `--tb-`. The most common ones are also Tailwind colors.
 
-## Use these in your own screens
+## Tailwind classes
 
-| Class | For |
+| Class | Use it for |
 | --- | --- |
-| `bg-tb-canvas` | The page |
-| `bg-tb-surface` | Cards, menus and anything white |
-| `bg-tb-sunken` | An area set back from the page, or a field that is turned off |
-| `bg-tb-track` | The highlight on a row under the pointer |
-| `border-tb-line` | Hairlines and the edges of cards |
-| `border-tb-edge` | The edge of a tile |
-| `border-tb-edge-strong` | The edge of anything you type in or tick |
+| `bg-tb-canvas` | The page background |
+| `bg-tb-surface` | Cards, menus and other white surfaces |
+| `bg-tb-sunken` | Inset areas and disabled fields |
+| `bg-tb-track` | The hover background of rows and menu items |
+| `border-tb-line` | Dividers and card borders |
+| `border-tb-edge` | Tile borders |
+| `border-tb-edge-strong` | Borders of inputs and checkboxes |
 | `text-tb-ink` | Text |
-| `text-tb-ink-muted` | Supporting text |
+| `text-tb-ink-muted` | Secondary text |
 | `text-tb-link` | Links |
 | `text-tb-danger` | Error text |
-| `bg-tb-soft` | A pale blue background, for something chosen but not important |
+| `bg-tb-soft` | A pale blue background for selected items |
 
-They work with every Tailwind color utility, so `fill-tb-ink-muted` and `outline-tb-ring` are fine too.
+They work with every Tailwind color utility, such as `fill-tb-ink-muted` and `outline-tb-ring`.
 
 ## Contrast
 
-Text is at least 4.5:1 against its background, also on top of gloss. The edges of inputs, checkboxes and switches are at least 3:1. The tests measure this from pictures of the real page, because a gradient can't be read from CSS.
+Text has a contrast of at least 4.5:1, including on glossy buttons. The borders of inputs, checkboxes and switches have at least 3:1. The automated tests check this from screenshots.
 
-If you change a color, check these pairs: ink on canvas, muted ink on canvas, muted ink on sunken, and gel ink on the darkest part of the gel.
+If you change a color, check the contrast of `ink` on `canvas`, `ink-muted` on `canvas`, `ink-muted` on `sunken`, and `gel-ink` on `gel-low`.
 
-## All of them
+## All color tokens
 
 <Tokens group="Flat surfaces and text" />
-<Tokens group="Edges" />
-<Tokens group="Error text and edges" />
+<Tokens group="Borders" />
+<Tokens group="Error text and borders" />
 <Tokens group="Flat blue" />
 
-The colors that make up the glass and the gel are on the [Materials](/docs/handbook/materials) page.
+The glass and gel colors are on the [Materials](/docs/handbook/materials) page.

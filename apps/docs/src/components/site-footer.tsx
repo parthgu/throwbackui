@@ -14,8 +14,8 @@ export function SiteFooter() {
         <div className="max-md:col-span-2">
           <Logo />
           <p className="mt-4 max-w-xs leading-relaxed text-tb-ink-muted">
-            Open source React components, under the MIT license.
-            {release.unreleased ? " It is an early preview, so things can still change." : ""}
+            Open source React components. MIT licensed.
+            {release.unreleased ? " This is an early preview, and the API may change." : ""}
           </p>
         </div>
         {sidebar

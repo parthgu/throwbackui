@@ -11,20 +11,20 @@ import {
 } from "@throwbackui/react/prompt-input";
 
 const answers: Record<string, string> = {
-  "Which button saves?": "The blue one. It marks the main action, so there is only one of it on a screen.",
-  "Is it blurred?":
-    "No. It is a see-through gradient with a light edge, so it looks the same in every browser and costs nothing to draw.",
+  "Which button should I use?": "Use the default blue button for the main action, and secondary buttons for everything else.",
+  "Does it use backdrop blur?":
+    "No. Every surface is opaque, and the gloss is made of CSS gradients.",
 };
-const other = "This chat only knows two answers. In your app, the reply comes from your own server.";
+const other = "This demo only has two answers. In your app, the reply comes from your own server.";
 
 type Message = { id: number; mine: boolean; text: string };
 
 export function Chat() {
   const [messages, setMessages] = useState<Message[]>([
-    { id: 0, mine: true, text: "What is this made of?" },
-    { id: 1, mine: false, text: "Bubble and Prompt Input. They work together." },
-    { id: 2, mine: true, text: "And it works on a phone?" },
-    { id: 3, mine: false, text: "Yes. Ask me something else." },
+    { id: 0, mine: true, text: "What is this chat built with?" },
+    { id: 1, mine: false, text: "Bubble for the messages and Prompt Input for the text box." },
+    { id: 2, mine: true, text: "Does it work on mobile?" },
+    { id: 3, mine: false, text: "Yes. Try one of the questions below." },
   ]);
   const [status, setStatus] = useState<"ready" | "submitted" | "streaming">("ready");
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -52,9 +52,9 @@ export function Chat() {
   }
 
   return (
-    <div className="flex h-98 flex-col md:h-full md:min-h-98">
-      {/* The newest message stays in view, because the list starts from the bottom. */}
-      <div className="-mx-4 flex min-h-0 flex-1 flex-col-reverse overflow-y-auto px-4 pb-5">
+    <div className="flex h-122 flex-col md:h-full md:min-h-98">
+      {/* The newest message stays in view, because the list starts from the bottom. Older ones fade out at the top. */}
+      <div className="-mx-4 -mb-2 flex min-h-0 flex-1 flex-col-reverse overflow-y-auto mask-t-from-[calc(100%-1rem)] px-4 pb-7">
         <div role="log" aria-label="Example chat" aria-busy={status !== "ready"} className="flex flex-col gap-3">
           {messages.map(({ id, mine, text }) => (
             <Bubble key={id} align={mine ? "end" : "start"} variant={mine ? "default" : "secondary"}>

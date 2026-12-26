@@ -1,3 +1,4 @@
+import { tileVariants } from "@throwbackui/react/tile";
 import { expect, test } from "../test";
 import { textContrast } from "../contrast";
 import { expectFocusRing } from "../focus-ring";
@@ -57,11 +58,27 @@ test("text is at least 4.5:1, on glass and on blue", async ({ page }) => {
   await measure("Good night");
 
   // A description takes the color of the blue tile. Gray would be too faint.
-  await page.locator("[data-slot=tile]", { hasText: "Heating" }).evaluate((el) => {
+  await page.locator("[data-slot=tile]", { hasText: "Heating" }).evaluate((el, blue) => {
     el.dataset.variant = "primary";
-    el.classList.replace("tb-glass", "tb-gel");
-  });
+    el.setAttribute("class", blue);
+  }, tileVariants({ variant: "primary", size: "tall" }));
   await measure("20° until ten");
+});
+
+test("the highlight of a blue tile stays inside its corners", async ({ page }) => {
+  await page.goto("/preview/tile/basic");
+  const tile = page.locator("[data-slot=tile]");
+  await tile.evaluate((el, blue) => {
+    el.setAttribute("class", blue);
+    return document.fonts.ready;
+  }, tileVariants({ variant: "primary", size: "tall", className: "max-w-52 transition-none" }));
+  await expect(tile).toHaveCSS("border-top-left-radius", "32px");
+  const { x, y } = (await tile.boundingBox())!;
+  // Just outside the curve of the corner
+  const corner = () => page.screenshot({ clip: { x, y, width: 13, height: 6 } });
+  const before = await corner();
+  await page.addStyleTag({ content: "[data-slot=tile]::before { display: none !important }" });
+  expect(before.equals(await corner())).toBe(true);
 });
 
 test("a long word breaks instead of leaving the tile", async ({ page }) => {

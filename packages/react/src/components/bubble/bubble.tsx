@@ -7,7 +7,7 @@ import { cn } from "cn";
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
 // https://github.com/shadcn-ui/ui/blob/main/LICENSE.md
 
-/** Keeps several messages in a row from the same person close together. */
+/** Groups consecutive messages from the same person. */
 function BubbleGroup({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -22,7 +22,7 @@ const bubbleVariants = cva(
   "group/bubble relative flex w-fit max-w-[80%] min-w-0 flex-col gap-1 group-data-[align=end]/message:self-end data-[align=end]:self-end data-[variant=ghost]:max-w-full",
   {
     variants: {
-      /** The tone. Blue is the person using the app, glass is the reply, red is a message that failed. */
+      /** Use `default` for the current user, `secondary` for replies and `destructive` for a message that failed. */
       variant: {
         default: "*:data-[slot=bubble-content]:tb-gel",
         secondary: "*:data-[slot=bubble-content]:tb-glass",
@@ -52,7 +52,7 @@ function Bubble({
   ...props
 }: React.ComponentProps<"div"> &
   VariantProps<typeof bubbleVariants> & {
-    /** The side it sits on. Use `end` for the person using the app. */
+    /** The side it sits on. Use `end` for the current user. */
     align?: "start" | "end";
   }) {
   return (
@@ -66,7 +66,7 @@ function Bubble({
   );
 }
 
-/** The text. Pass `render={<button />}` or `render={<a />}` to make the whole bubble one. */
+/** The message itself. Pass `render={<button />}` or `render={<a />}` to make the whole bubble clickable. */
 function BubbleContent({ className, render, ...props }: useRender.ComponentProps<"div">) {
   return useRender({
     defaultTagName: "div",
@@ -109,7 +109,7 @@ const bubbleReactionsVariants = cva(
   },
 );
 
-/** A small row on the edge of the bubble. Leave room for it, because it overlaps what comes next. */
+/** A row of reactions on the edge of the bubble. It overlaps the content below, so leave some space. */
 function BubbleReactions({
   side = "bottom",
   align = "end",

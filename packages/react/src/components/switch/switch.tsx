@@ -8,8 +8,7 @@ import { useFormReset } from "@/registry/throwbackui/hooks/use-form-reset";
 // https://github.com/shadcn-ui/ui/blob/main/LICENSE.md
 
 /**
- * Turns one thing on or off, right away. Name it with a `<label>` around it, a Field, or an
- * `aria-label`.
+ * Turns a setting on or off. Name it with a `<label>` around it, a Field, or an `aria-label`.
  */
 function Switch({
   className,
@@ -18,7 +17,7 @@ function Switch({
   ...props
 }: Omit<SwitchPrimitive.Root.Props, "className"> & {
   className?: string;
-  /** The height: 28 px, or 20 px for crowded places. Both can be pressed well outside their edge. */
+  /** The height: 28 px, or 20 px for dense layouts. The clickable area is larger than the switch. */
   size?: "sm" | "default";
 }) {
   const [key, resetRef] = useFormReset(ref);
@@ -32,7 +31,7 @@ function Switch({
       className={cn(
         "peer group/switch relative isolate inline-flex shrink-0 cursor-pointer rounded-(--tb-radius-control) p-0.5 transition-[opacity] duration-120 select-none",
         // The groove. Less shade than usual, so its edge is 3:1 on the inside too.
-        "data-checked:tb-gel data-unchecked:tb-track [--tb-edge:var(--tb-edge-strong)] [--tb-elevation:0_0_transparent] [--tb-shade:var(--tb-track)]",
+        "data-checked:tb-gel data-unchecked:tb-track [--tb-edge:var(--tb-edge-strong)] [--tb-elevation:0_0_transparent] [--tb-shade:var(--tb-shade-soft)]",
         // The highlight runs the whole length, and the thumb covers its end.
         "data-checked:before:inset-x-1.5 data-checked:before:top-0.5 data-checked:before:h-1/4",
         "data-[size=default]:h-7 data-[size=default]:w-12 data-[size=sm]:h-5 data-[size=sm]:w-9",

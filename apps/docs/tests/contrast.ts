@@ -82,6 +82,10 @@ export async function lowTextContrast(page: Page) {
       if (!top || !(el.contains(top) || top.contains(el))) continue;
       // Only there for screen readers
       if (el.offsetWidth <= 1) continue;
+      // Partly under an open menu, so some of the pixels are not behind the text
+      const portal = "[data-base-ui-portal]";
+      const corners = [document.elementFromPoint(x + 1, y + 1), document.elementFromPoint(x + width - 1, y + height - 1)];
+      if (!el.closest(portal) && corners.some((corner) => corner?.closest(portal))) continue;
       // Partly scrolled out of its box, so some of the pixels are not behind the text
       const scroller = scrollerOf(el);
       if (scroller) {

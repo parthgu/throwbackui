@@ -55,7 +55,7 @@ function registry(address) {
         name: "theme",
         type: "registry:theme",
         title: "Throwback UI theme",
-        description: "The colors, corners and shadows, plus the glass and gel materials. Every component needs it.",
+        description: "The theme variables and material classes that every component uses.",
         // The CLI fails on an "@theme inline" block in css, so that part goes in cssVars. The
         // values stay in css, because cssVars would add a theme color for every one of them.
         cssVars: { theme: themeVars },
@@ -68,7 +68,7 @@ function registry(address) {
         name: "use-form-reset",
         type: "registry:hook",
         title: "useFormReset",
-        description: "Puts a control back to its default value when its form is reset. Comes along with the form controls.",
+        description: "Resets a control to its default value when its form is reset. Installed with the form controls.",
         files: [{ path: "packages/react/src/hooks/use-form-reset.ts", type: "registry:hook" }],
       },
       ...components.map(({ name, title, description, path, source }) => {

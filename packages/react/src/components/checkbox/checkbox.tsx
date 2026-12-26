@@ -66,7 +66,7 @@ function Checkbox({
   );
 }
 
-/** Several checkboxes that share one value: the list of what is checked. */
+/** A group of checkboxes that share one value, which is a list of the checked items. */
 function CheckboxGroup({
   className,
   ref,

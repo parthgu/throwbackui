@@ -11,7 +11,7 @@ const problems = async (page: Page) =>
 const errors: string[] = [];
 test.beforeEach(async ({ page }) => {
   errors.length = 0;
-  page.on("pageerror", (error) => errors.push(String(error)));
+  page.on("pageerror", (error) => errors.push(`${error}\n${error.stack}`));
   page.on("console", (message) => {
     // Firefox gives this advice whenever a popup follows its button while the page scrolls.
     if (message.text().includes("scroll-linked positioning effect")) return;
@@ -48,7 +48,7 @@ test("the main menu opens, works by keyboard and closes on the way to a page", a
   await page.keyboard.press("Enter");
   const link = page.getByRole("link", { name: "Date Picker", exact: true }).first();
   await expect(link).toBeVisible();
-  await expect(page.locator("[data-slot=tile]").filter({ hasText: "Made of tiles" })).toBeInViewport({ ratio: 1 });
+  await expect(page.locator("[data-slot=tile]").filter({ hasText: "Full screen, for phones" })).toBeInViewport({ ratio: 1 });
   await expect(page.locator("nav[data-side]")).toHaveCSS("opacity", "1");
   // The links fade in after the panel. The spinner on this page never ends, so leave it out.
   await page.waitForFunction(() =>
@@ -67,6 +67,32 @@ test("the main menu opens, works by keyboard and closes on the way to a page", a
   await expect(components).toHaveAttribute("aria-expanded", "false");
 });
 
+test("a link to another page opens it at the top", async ({ page }) => {
+  const header = page.getByRole("banner");
+  // How far down the page is while it settles. It can start at the top and then scroll away.
+  const furthest = () =>
+    page.evaluate(async () => {
+      let y = 0;
+      for (let frame = 0; frame < 30; frame++) {
+        await new Promise(requestAnimationFrame);
+        y = Math.max(y, scrollY);
+      }
+      return y;
+    });
+  for (const start of [0, 900]) {
+    await page.goto("/docs/components/button");
+    await page.evaluate((top) => scrollTo({ top, behavior: "instant" }), start);
+    await header.getByRole("link", { name: "Throwback UI" }).click();
+    await expect(page.getByRole("heading", { level: 1, name: "Glossy React components" })).toBeAttached();
+    expect(await furthest(), `home page, from ${start}px down`).toBe(0);
+
+    await page.evaluate((top) => scrollTo({ top, behavior: "instant" }), start);
+    await page.getByRole("main").getByRole("link", { name: "Get started" }).first().dispatchEvent("click");
+    await expect(page.getByRole("heading", { level: 1, name: "Quick start" })).toBeAttached();
+    expect(await furthest(), `docs page, from ${start}px down`).toBe(0);
+  }
+});
+
 test("the tiles at the top work", async ({ page }) => {
   const alerts = page.getByRole("button", { name: "Alerts" });
   await expect(alerts).toHaveAttribute("aria-pressed", "true");
@@ -78,12 +104,12 @@ test("the tiles at the top work", async ({ page }) => {
 test("a task can be checked and added", async ({ page }) => {
   const project = page.getByRole("region", { name: "Project" });
   await expect(project.getByRole("status")).toHaveText("2 tasks left");
-  await project.getByRole("checkbox", { name: "Check the form on a phone" }).click();
+  await project.getByRole("checkbox", { name: "Test the form on mobile" }).click();
   await expect(project.getByRole("status")).toHaveText("1 task left");
   await project.getByRole("textbox", { name: "New task" }).fill("Send the invoice");
   await page.keyboard.press("Enter");
   await expect(project.getByRole("listitem")).toHaveCount(5);
-  await project.getByRole("radio", { name: "Left to do" }).click();
+  await project.getByRole("radio", { name: "Open", exact: true }).click();
   await expect(project.getByRole("listitem")).toHaveCount(2);
 });
 
@@ -144,14 +170,14 @@ test("the chat answers", async ({ page }) => {
 
 test("the booking form asks for dates, and then goes through", async ({ page }) => {
   const form = page.getByRole("form", { name: "Find a place to stay" });
-  await form.getByRole("button", { name: "Show places" }).click();
-  await expect(form.getByText("Pick your dates.")).toBeVisible();
+  await form.getByRole("button", { name: "Find stays" }).click();
+  await expect(form.getByText("Select your dates.")).toBeVisible();
   const [from, to] = [form.getByRole("textbox").nth(0), form.getByRole("textbox").nth(1)];
   await expect(from).toBeFocused();
   await from.fill("1/12/2027");
   await to.fill("1/15/2027");
-  await form.getByRole("button", { name: "Show places" }).click();
-  await expect(page.getByText("There are no real places to book here.")).toBeVisible();
+  await form.getByRole("button", { name: "Find stays" }).click();
+  await expect(page.getByText("There are no real listings to search.")).toBeVisible();
 });
 
 test("a person can be removed from the team and brought back, or invited", async ({ page }) => {
@@ -202,6 +228,6 @@ test("a page that doesn't exist has a way back", async ({ page }) => {
   expect(await problems(page)).toEqual([]);
   // The browser logs the 404 itself.
   errors.length = 0;
-  await page.getByRole("link", { name: "Go to the home page" }).click();
+  await page.getByRole("link", { name: "Go to the homepage" }).click();
   await expect(page).toHaveURL("/");
 });

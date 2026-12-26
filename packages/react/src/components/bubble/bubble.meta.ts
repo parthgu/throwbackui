@@ -3,26 +3,26 @@ import type { ComponentMeta } from "../../meta";
 export default {
   title: "Bubble",
   group: "AI",
-  description: "A chat message. Blue for the sender, glass for the reply.",
+  description: "A chat message bubble, with variants for sent and received messages.",
   use: [
-    "You show a conversation: between people, with support or with an assistant.",
-    "Use the default with `align=\"end\"` for the person using the app, and secondary for every reply.",
-    "Use ghost for long answers from an assistant, with headings, lists or code.",
-    "Use destructive for a message that failed, and say so in words next to it.",
+    "For conversations between people, with support or with an AI assistant.",
+    "Use the default variant with `align=\"end\"` for the current user, and secondary for replies.",
+    "Use ghost for long assistant answers with headings, lists or code.",
+    "Use destructive for a message that failed to send, and explain what happened next to it.",
   ],
   avoid: [
-    "For the box people type in, use Prompt Input.",
-    "For news that comes and goes, such as \"Saved\", use Toast.",
+    "For the text box, use Prompt Input.",
+    "For a short notification, such as \"Saved\", use Toast.",
     "For a note about a control, use Tooltip.",
-    "For content that nobody said, use Card.",
+    "For content that isn't a message, use Card.",
   ],
   examples: [
     { name: "basic", title: "Basic" },
-    { name: "variants", title: "Tones", description: "Three glossy or glass ones, three flat ones, and one with no frame." },
-    { name: "failed", title: "A message that failed", description: "The words next to it say what the red means." },
-    { name: "streaming", title: "Text that streams in", description: "Render the text you have so far. The bubble starts one line high and grows with it." },
-    { name: "long-text", title: "Long text and links", description: "Links are underlined, and a long address breaks instead of making the page wider." },
-    { name: "suggestions", title: "Suggested questions", description: "`render` turns the whole bubble into a button or a link." },
+    { name: "variants", title: "Variants", description: "Default, secondary and destructive are glossy. Outline, muted and tinted are flat. Ghost has no background." },
+    { name: "failed", title: "Failed message", description: "Explain the error in text next to the message." },
+    { name: "streaming", title: "Streaming text", description: "Render the text as it arrives, and the bubble grows with it." },
+    { name: "long-text", title: "Long text and links", description: "Links are underlined, and long URLs wrap instead of overflowing." },
+    { name: "suggestions", title: "Suggested questions", description: "Use `render` to turn the whole bubble into a button or a link." },
     { name: "reactions", title: "Reactions" },
   ],
   anatomy: `
@@ -35,7 +35,7 @@ export default {
   customize: [
     { text: "A bubble is at most 80% as wide as the space it is in. Change that on `Bubble`.", code: `<Bubble className="max-w-full">…</Bubble>` },
     { text: "Classes for the padding and the text go on `BubbleContent`.", code: `<BubbleContent className="px-3 py-1.5 text-sm">On my way</BubbleContent>` },
-    { text: "Change the corners with tokens. The tight one is on the side of the person speaking.", code: `:root {\n  --tb-radius-bubble: 14px;\n  --tb-radius-bubble-tight: 4px;\n}` },
+    { text: "Change the corners with tokens. The smaller corner is on the sender's side.", code: `:root {\n  --tb-radius-bubble: 14px;\n  --tb-radius-bubble-tight: 4px;\n}` },
   ],
   keyboard: [
     ["Tab", "Moves to a bubble that is a button or a link, and to links in the text."],
@@ -43,7 +43,7 @@ export default {
   ],
   accessibility: [
     "Put the messages in an element with `role=\"log\"` and an `aria-label`, so new ones are read out. While text streams in, set `aria-busy` on it, so it is read once at the end.",
-    "Only the color and the side show who is speaking. If the text doesn't make it clear, start the message with a hidden name: `<span className=\"sr-only\">You: </span>`.",
+    "Color and position show who sent a message, but screen readers can't see either. If the text doesn't make it clear, add a hidden name: `<span className=\"sr-only\">You: </span>`.",
     "Give reactions `role=\"img\"` and an `aria-label` that says what they are.",
   ],
   props: {

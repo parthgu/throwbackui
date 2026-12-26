@@ -49,6 +49,7 @@ function Dates() {
           mode="range"
           aria-label="Your stay"
           defaultMonth={new Date(2027, 1)}
+          fixedWeeks
           selected={stay}
           onSelect={setStay}
           className="p-1"
@@ -56,13 +57,13 @@ function Dates() {
       </Pane>
       <Pane className="flex items-center justify-between gap-3 py-3.5 pr-3.5 pl-5">
         <span role="status" className="font-medium">
-          {nights ? `${nights} ${nights === 1 ? "night" : "nights"}` : "Pick two days"}
+          {nights ? `${nights} ${nights === 1 ? "night" : "nights"}` : "Select your dates"}
         </span>
         <Button
           variant="secondary"
           disabled={!nights}
           focusableWhenDisabled
-          onClick={() => toast.add({ title: "That worked", description: "There is nothing real to book here." })}
+          onClick={() => toast.add({ title: "This is a demo", description: "No booking was made." })}
         >
           Book
         </Button>
@@ -97,7 +98,7 @@ function Controls() {
       <Pane className="flex items-center justify-between gap-3 px-5 py-4">
         <span id="board-public" className="flex items-center gap-2.5 font-medium">
           <EyeIcon aria-hidden="true" className="size-5" />
-          Visible to anyone
+          Public profile
         </span>
         <Switch aria-labelledby="board-public" defaultChecked />
       </Pane>
@@ -112,7 +113,7 @@ function Controls() {
             +4<span className="sr-only"> more</span>
           </AvatarGroupCount>
         </AvatarGroup>
-        <Button variant="secondary" onClick={() => toast.add({ title: "Nothing was copied", description: "This is only an example." })}>
+        <Button variant="secondary" onClick={() => toast.add({ title: "This is a demo", description: "No link was copied." })}>
           <LinkIcon />
           Share
         </Button>

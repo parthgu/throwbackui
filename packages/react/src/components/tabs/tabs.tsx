@@ -28,7 +28,7 @@ const tabsListVariants = cva(
   "group/tabs-list relative isolate flex max-w-full shrink-0 font-medium tracking-(--tb-tracking) outline-none data-[orientation=horizontal]:scroll-px-10 data-[orientation=horizontal]:overflow-x-auto data-[orientation=horizontal]:overflow-y-hidden data-[orientation=horizontal]:overscroll-x-contain data-[orientation=vertical]:flex-col data-[orientation=vertical]:self-start [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
   {
     variants: {
-      /** Default is a groove with a white thumb. Line is flat, for pages with a lot of content. */
+      /** Default is a track with a sliding thumb. Line is a flat underline. */
       variant: {
         default:
           "tb-track w-fit rounded-(--tb-radius-control) p-[3px] text-sm data-[orientation=horizontal]:h-10 data-[orientation=vertical]:rounded-(--tb-radius-tile)",
@@ -41,7 +41,7 @@ const tabsListVariants = cva(
   },
 );
 
-/** Holds the tabs. Give it an `aria-label`. When the tabs don't fit, it scrolls sideways. */
+/** Contains the tabs. Give it an `aria-label`. It scrolls sideways when the tabs don't fit. */
 function TabsList({
   className,
   variant = "default",

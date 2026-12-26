@@ -1,6 +1,6 @@
 # Throwback UI
 
-An open source React component library. Small controls look like pale glass, large surfaces stay flat, and one glossy blue marks the main action. Read [docs/PRD.md](docs/PRD.md) before changing behavior, design or scope.
+An open source React component library. Small controls are glossy, large surfaces stay flat, nothing is see-through, and one glossy blue marks the main action. Read [docs/PRD.md](docs/PRD.md) before changing behavior, design or scope.
 
 - `.local/` holds private notes and reference material. It is ignored by git. Never commit, quote or link its contents.
 - Nothing from another company's site or operating system goes into this repo: no code, images, icons, fonts, copy or brand names. The credit in the README is the only exception.
