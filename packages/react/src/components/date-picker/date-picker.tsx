@@ -71,7 +71,10 @@ type DatePickerProps = Omit<PropsBase, "mode" | "required" | "role" | keyof Inpu
         value?: Date;
         /** The initial date, which is also restored when the form is reset. */
         defaultValue?: Date;
-        /** Called with the new date, or with `undefined` when the text is empty or invalid. */
+        /**
+         * Called with the new date as soon as it is picked or completely typed. Called with
+         * `undefined` when the input loses focus and its text is empty or invalid.
+         */
         onValueChange?: (date: Date | undefined) => void;
       }
     | ({
@@ -82,7 +85,7 @@ type DatePickerProps = Omit<PropsBase, "mode" | "required" | "role" | keyof Inpu
       } & Pick<PropsRange, "min" | "max" | "excludeDisabled">)
   );
 
-/** What is in the text boxes until it becomes a date, and why it can't. */
+/** What is in the text boxes until they are left, and why it can't be a date. */
 type Typed = { days: string; boxes: ({ text: string; error?: string } | undefined)[] };
 
 /**
@@ -187,17 +190,20 @@ function DatePicker(props: DatePickerProps) {
     (onValueChange as ((value?: Date | DateRange) => void) | undefined)?.(result);
   };
 
-  /** Turns the text into dates, or says why it can't. */
-  const settle = () => {
-    if (!boxes.length) return;
+  /**
+   * Turns the text into dates, or says why it can't. While someone is `typing` in a box, it waits
+   * for a complete date and leaves the text as it is.
+   */
+  const settle = (now = boxes, typing?: number) => {
+    if (!now.length) return;
     const off = [disabled, hidden].flat() as Matcher[];
     const next = days.map((day, at) => {
-      const text = boxes[at]?.text.trim();
+      const text = now[at]?.text.trim();
       return text ? (readDate(text, language) ?? "") : text === "" ? "" : day;
     });
     const wrong = next.map((day, at) =>
       !day
-        ? boxes[at]?.text.trim() && words.invalid
+        ? now[at]?.text.trim() && words.invalid
         : (dateMatchModifiers(toDate(day), off, lib) ||
             (startMonth && day.slice(0, 7) < toDay(startMonth).slice(0, 7)) ||
             (endMonth && day.slice(0, 7) > toDay(endMonth).slice(0, 7))) &&
@@ -213,6 +219,14 @@ function DatePicker(props: DatePickerProps) {
               length > max ||
               (excludeDisabled && rangeContainsModifiers(range, off, lib))) &&
             words.unavailable;
+    }
+    // An error goes away here, and not when the box is left. That would move a button while it is
+    // being pressed, and the click would miss it.
+    if (typing !== undefined) {
+      const day = next[typing];
+      return day && !wrong.some(Boolean) && !canGrow(now[typing]!.text, day, language)
+        ? change(next, now.map((box, at) => (at === typing ? box : undefined)))
+        : change(days, now);
     }
     // Right away, because a form reads the result during the same event.
     flushSync(() =>
@@ -352,9 +366,9 @@ function DatePicker(props: DatePickerProps) {
               onChange={(event) => {
                 const next = [...boxes];
                 next[at] = { text: event.target.value };
-                setTyped({ ...typed, boxes: next });
+                settle(next, at);
               }}
-              onBlur={settle}
+              onBlur={() => settle()}
               onKeyDown={(event) => {
                 if (event.key === "Enter") settle();
                 onKeyDown?.({ ...event, currentTarget: control.current! });
@@ -465,7 +479,7 @@ function DatePicker(props: DatePickerProps) {
   );
 }
 
-/** Sorts out what goes to the text box. The rest is for the calendar. */
+// Sorts out what goes to the text box. The rest is for the calendar.
 function splitProps<Props extends object>(props: Props) {
   const forBox = (name: string) => /^(aria|data)-/.test(name);
   const pick = (wanted: boolean) =>
@@ -475,7 +489,7 @@ function splitProps<Props extends object>(props: Props) {
 
 const gregorian = { calendar: "gregory", numberingSystem: "latn" } as const;
 
-/** A date in numbers, in parts, in the order people in that language write it. */
+// A date in numbers, in parts, in the order people in that language write it.
 const numberParts = (language: string) =>
   new Intl.DateTimeFormat(language, {
     ...gregorian,
@@ -484,7 +498,7 @@ const numberParts = (language: string) =>
     day: "2-digit",
   }).formatToParts();
 
-/** How to type a date in a language, such as MM/DD/YYYY, TT.MM.JJJJ or 年/月/日. */
+// How to type a date in a language, such as MM/DD/YYYY, TT.MM.JJJJ or 年/月/日.
 function dateHint(language: string) {
   const names = new Intl.DisplayNames(language, { type: "dateTimeField", style: "narrow" });
   return numberParts(language)
@@ -498,7 +512,7 @@ function dateHint(language: string) {
     .join("");
 }
 
-/** Lower case, without accents, and with the digits 0 to 9 in every script. */
+// Lower case, without accents, and with the digits 0 to 9 in every script.
 const simplify = (text: string, language: string) =>
   text
     .toLocaleLowerCase(language)
@@ -560,6 +574,10 @@ function readDate(text: string, language = "en-US") {
     date.toISOString().startsWith(iso);
   return isReal && months.includes(+month!) ? iso : undefined;
 }
+
+// Whether more digits could make it another day: 2026-12-2 the 25th, or 12/25/20 the year 2026.
+const canGrow = (text: string, day: string, language: string) =>
+  readDate(`${text}0`, language) || (/^20(19|20)/.test(day) && readDate(`${text}00`, language));
 
 function CalendarIcon() {
   return (

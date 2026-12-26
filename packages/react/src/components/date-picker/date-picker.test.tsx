@@ -45,6 +45,77 @@ test("a typed date becomes neat, and is reported once", async () => {
   expect(start().getAttribute("aria-invalid")).not.toBe("true");
 });
 
+test("a complete date counts while it is typed, and the text stays as it is", async () => {
+  const onValueChange = vi.fn();
+  const typing = async (text: string, locale?: DatePickerProps["locale"]) => {
+    cleanup();
+    onValueChange.mockClear();
+    render(<DatePicker aria-label="Due" locale={locale} onValueChange={onValueChange} />);
+    await userEvent.type(start(), text);
+    expect(start().value).toBe(text);
+    return onValueChange.mock.calls.map(([date]) => date?.toDateString());
+  };
+  expect(await typing("12/25/2026")).toEqual(["Fri Dec 25 2026"]);
+  expect(await typing("12/25/26")).toEqual(["Fri Dec 25 2026"]);
+  expect(await typing("Dec 25 2026")).toEqual(["Fri Dec 25 2026"]);
+  expect(await typing("2026-12-25")).toEqual(["Fri Dec 25 2026"]);
+  expect(await typing("2026-12-4")).toEqual(["Fri Dec 04 2026"]);
+  expect(await typing("25.12.2026", de)).toEqual(["Fri Dec 25 2026"]);
+  // These could still become the year 2026 and the 25th, so they wait until the box is left.
+  expect(await typing("12/25/20")).toEqual([]);
+  act(() => start().blur());
+  expect(onValueChange).toHaveBeenLastCalledWith(new Date(2020, 11, 25));
+  expect(await typing("2026-12-2")).toEqual([]);
+  act(() => start().blur());
+  expect(onValueChange).toHaveBeenLastCalledWith(new Date(2026, 11, 2));
+});
+
+test("typing never shows an error, and keeps the old date until there is a new one", async () => {
+  const onValueChange = vi.fn();
+  render(
+    <DatePicker
+      aria-label="Due"
+      mode="range"
+      disabled={{ before: new Date(2026, 11, 5) }}
+      defaultValue={{ from: new Date(2026, 11, 9), to: new Date(2026, 11, 12) }}
+      onValueChange={onValueChange}
+    />,
+  );
+  // Not a date, not available, and after the end.
+  for (const text of ["soon", "12/4/2026", "12/14/2026"]) {
+    await userEvent.clear(start());
+    await userEvent.type(start(), text);
+    expect(start().validationMessage, text).toBe("");
+    expect(onValueChange, text).not.toHaveBeenCalled();
+  }
+  act(() => start().blur());
+  expect(end().validationMessage).toBe("The end can't be before the start.");
+  // Now the end is wrong, and a new start makes it right.
+  await userEvent.clear(start());
+  await userEvent.type(start(), "12/10/2026");
+  expect(end().validationMessage).toBe("");
+  expect([start().value, end().value]).toEqual(["12/10/2026", "Dec 12, 2026"]);
+  expect(onValueChange).toHaveBeenLastCalledWith({ from: new Date(2026, 11, 10), to: new Date(2026, 11, 12) });
+});
+
+test("a Field's error goes away while the date is typed, before the button is pressed", async () => {
+  render(
+    <Form>
+      <Field.Root name="due">
+        <Field.Label>Due</Field.Label>
+        <DatePicker required />
+        <Field.Error data-testid="error" />
+      </Field.Root>
+      <button type="submit">Send</button>
+    </Form>,
+  );
+  await userEvent.click(screen.getByText("Send"));
+  expect(screen.queryByTestId("error")).not.toBeNull();
+  await userEvent.type(start(), "12/25/2026");
+  await waitFor(() => expect(screen.queryByTestId("error")).toBeNull());
+  expect(document.activeElement).toBe(start());
+});
+
 test("text that is not a date stays, with a reason, and is not the old date any more", async () => {
   const onValueChange = vi.fn();
   render(
