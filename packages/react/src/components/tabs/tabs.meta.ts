@@ -12,7 +12,7 @@ export default {
   avoid: [
     "To choose a value or change how one list is shown, use Segmented Control. Tabs always have panels.",
     "When people need to compare or read all of the content, show it under headings or use Accordion.",
-    "When each part has its own URL, use links in a `<nav>`.",
+    "When each part has its own URL, use links in a `<nav>`, or Sidebar for a whole app.",
     "For steps that have to be done in order, use a page for each step.",
   ],
   examples: [

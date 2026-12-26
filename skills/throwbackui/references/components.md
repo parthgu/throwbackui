@@ -399,7 +399,7 @@ When to use something else:
 
 - To confirm that something should be deleted, use Alert Dialog.
 - For a short form on a wide screen, use Dialog.
-- For the main menu on a phone, use Mobile Menu.
+- For the main menu on a phone, use Mobile Menu, or Sidebar for an app that shows it beside the page on a wide screen.
 - For a list of actions, use Dropdown Menu.
 - For a long form with several steps, use a page with its own URL.
 
@@ -450,6 +450,7 @@ Use it when:
 When to use something else:
 
 - For form errors, show the message next to the field. A toast may disappear before the user has fixed the problem.
+- For a message that has to stay on the page, use Alert.
 - For something that needs a decision, use Dialog.
 - When the result is already visible on the page, show nothing.
 - Don't put the only way to do something in a toast, because it disappears.
@@ -461,7 +462,7 @@ A small label that appears on hover or keyboard focus.
 Use it when:
 
 - To show the name of an icon button.
-- To show a keyboard shortcut.
+- To show a keyboard shortcut, with Kbd.
 - Keep it to a few words.
 
 When to use something else:
@@ -561,6 +562,22 @@ When to use something else:
 - For a list of actions, use Dropdown Menu.
 - Don't put an accordion inside another one. Give the part its own page.
 
+### Breadcrumb (`breadcrumb`)
+
+Shows where the current page is in the site, with a link to each level above it.
+
+Use it when:
+
+- On pages at least two levels deep, such as a file in a folder or a product in a category.
+- At the top of the page, above the title.
+
+When to use something else:
+
+- To switch between views of the same page, use Tabs.
+- For the main navigation of an app, use Sidebar.
+- For the steps of a form, use a heading such as "Step 2 of 4", or Progress.
+- On a site with one level of pages, leave it out.
+
 ### Mobile Menu (`mobile-menu`)
 
 A full-screen navigation menu for phones, built from tiles.
@@ -573,10 +590,44 @@ Use it when:
 
 When to use something else:
 
+- For the navigation of an app that also has a sidebar on a wide screen, use Sidebar. On phones it opens as a drawer.
 - For the links in a header on a wide screen, use plain links.
 - For a short list of actions on one thing, use Dropdown Menu.
 - To ask a question or show a form on top of the page, use Dialog or Drawer.
 - To switch between two to five views of the same page, use Tabs.
+
+### Pagination (`pagination`)
+
+Links to the pages of a long list.
+
+Use it when:
+
+- Below a table, a list or search results that are split into pages.
+- When people need to come back to the same page, because each page has its own URL.
+
+When to use something else:
+
+- To switch between views, use Tabs.
+- For the steps of a form, use buttons named Back and Continue.
+- For a feed that nobody reads to the end, use a button named "Show more".
+- For a list that fits on one page, leave it out.
+
+### Sidebar (`sidebar`)
+
+The navigation at the side of an app. It can be closed, and on phones it opens as a drawer.
+
+Use it when:
+
+- For the main navigation of an app with more than about five places, such as an admin panel, a mail app or a docs site.
+- For a list that stays open next to its content, such as folders, projects or chats.
+- Use `collapsible="icon"` when every row has a clear icon and people switch often.
+
+When to use something else:
+
+- For the menu of a marketing site on a phone, use Mobile Menu.
+- For two to five views of one page, use Tabs.
+- For details or a form beside the page, use Drawer.
+- For the commands of an app, use Menubar or Dropdown Menu.
 
 ### Tabs (`tabs`)
 
@@ -592,7 +643,7 @@ When to use something else:
 
 - To choose a value or change how one list is shown, use Segmented Control. Tabs always have panels.
 - When people need to compare or read all of the content, show it under headings or use Accordion.
-- When each part has its own URL, use links in a `<nav>`.
+- When each part has its own URL, use links in a `<nav>`, or Sidebar for a whole app.
 - For steps that have to be done in order, use a page for each step.
 
 ## Layout
@@ -612,7 +663,38 @@ When to use something else:
 - If the whole thing is one link or button, use Tile. A Card isn't clickable.
 - For a grid of features or a menu, use Tile.
 - For something that opens on top of the page, use Popover or Dialog.
-- Don't put a Card inside a Card. Use a divider or spacing instead.
+- Don't put a Card inside a Card. Use a Separator or spacing instead.
+
+### Scroll Area (`scroll-area`)
+
+A scrolling container with the same scroll bars in every browser.
+
+Use it when:
+
+- For a list or a log with a fixed height inside a panel, such as a Card, a Window or a Popover.
+- For a row of items that is wider than its container, with a horizontal ScrollBar.
+- When the scroll bar should stay visible, so people see that there is more.
+
+When to use something else:
+
+- For the whole page, use the scrolling of the browser.
+- Dialog, Drawer, Select, Command and Table already scroll by themselves.
+- For very long lists, use a library that only renders the visible rows.
+
+### Separator (`separator`)
+
+A thin line between two pieces of content.
+
+Use it when:
+
+- To divide sections inside a Card, a Popover or a page where spacing alone isn't clear enough.
+- Between short items in a row, such as links or facts, with `orientation="vertical"`.
+
+When to use something else:
+
+- Between the rows of a list, use the `divide-y divide-tb-line` classes on the list.
+- In a menu, a toolbar or a field group, use the separator of that component, such as DropdownMenuSeparator.
+- If more space between the sections is enough, leave the line out.
 
 ### Tile (`tile`)
 
@@ -651,6 +733,56 @@ When to use something else:
 
 ## Feedback
 
+### Alert (`alert`)
+
+A message on the page that needs attention.
+
+Use it when:
+
+- For a problem or a notice that affects the whole page or section, such as a failed payment or planned maintenance.
+- Above a form, when it couldn't be submitted.
+- Use destructive for errors, and the default for everything else.
+
+When to use something else:
+
+- To confirm that something worked, use Toast.
+- For a question the user has to answer first, use Alert Dialog.
+- For an error in one field, use FieldError in Field.
+- For a status in a list, use Badge.
+
+### Progress (`progress`)
+
+A bar that shows how much of a task is done.
+
+Use it when:
+
+- For a task that takes more than a few seconds and has a known length, such as an upload or an import.
+- For steps that are done, such as lessons or tasks in a project.
+- With `value={null}`, for a long task whose length isn't known yet.
+- Use the flat variant in tables and other dense screens.
+
+When to use something else:
+
+- For a short wait of unknown length, use Spinner.
+- For content that is loading, use Skeleton.
+- To let the user change a value, use Slider.
+
+### Skeleton (`skeleton`)
+
+A gray placeholder in the shape of content that is still loading.
+
+Use it when:
+
+- While a page or a list loads and you know what its layout will be.
+- To stop the page from moving when the content arrives. Give each block the size of what replaces it.
+
+When to use something else:
+
+- If you don't know the layout, or for a short wait inside a control, use Spinner.
+- If you know how far along it is, use Progress.
+- For something that loads in less than about half a second, show nothing.
+- For an empty list, write a message.
+
 ### Spinner (`spinner`)
 
 Shows that something is loading.
@@ -664,7 +796,8 @@ Use it when:
 When to use something else:
 
 - For a loading button, use the `loading` prop of Button. It shows the same spinner.
-- If you know the progress, show it, for example "3 of 10 files".
+- If you know how much is done, use Progress.
+- For a page or a list whose layout you know, use Skeleton.
 - For something nearly instant, show nothing. A spinner that only flashes makes it feel slower.
 
 ## Data display
@@ -701,6 +834,39 @@ When to use something else:
 - To start an action or switch a filter on, use Button. A badge doesn't look clickable.
 - For a sentence, write normal text. A badge holds one to three words.
 - To pick one of a few options, use Segmented Control.
+- To show a key or a shortcut, use Kbd.
+
+### Kbd (`kbd`)
+
+Shows a key or a keyboard shortcut.
+
+Use it when:
+
+- To show a shortcut in help text, a Tooltip, a Button or a search field.
+- For a list of all the shortcuts in an app.
+
+When to use something else:
+
+- In a menu, use its shortcut part, such as DropdownMenuShortcut or CommandShortcut.
+- For a status or a count, use Badge.
+- It only shows the shortcut. Handle the key press in your own code.
+
+### Table (`table`)
+
+Rows and columns of data, with a header, a footer and a caption.
+
+Use it when:
+
+- To compare the same details of several things, such as invoices, files or members.
+- For numbers that people scan or add up.
+- Use the plain variant inside a Card or a Window.
+
+When to use something else:
+
+- For a list with one or two details per item, use a list.
+- For a few facts about one thing, use a description list in a Card.
+- To pick one option from a list, use Radio Group or Select.
+- To arrange a page, use grid or flex classes.
 
 ## AI
 

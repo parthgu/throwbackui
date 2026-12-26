@@ -3,15 +3,16 @@ title: Animation
 description: The default transitions, and how to change them.
 ---
 
-All animations are CSS transitions, so you don't need an animation library.
+Almost all animations are CSS transitions, so you don't need an animation library.
 
 - Color and border changes take 120 ms.
 - Popovers, menus and dialogs fade in and scale up from 98% in 150 ms.
 - Thumbs, such as the one in a switch, slide in 200 ms.
+- A Spinner, a Skeleton and a Progress bar without a value repeat a CSS animation until the content is there.
 
 ## Reduced motion
 
-The components turn off their transitions when the user prefers reduced motion. If you add your own transition classes, prefix them with `motion-safe:`.
+The components turn off their transitions when the user prefers reduced motion. A Spinner and a Progress bar without a value fade in and out instead of moving. If you add your own transition classes, prefix them with `motion-safe:`.
 
 ## Customize a transition
 

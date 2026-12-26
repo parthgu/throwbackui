@@ -6,7 +6,7 @@ export default {
   description: "A small label that appears on hover or keyboard focus.",
   use: [
     "To show the name of an icon button.",
-    "To show a keyboard shortcut.",
+    "To show a keyboard shortcut, with Kbd.",
     "Keep it to a few words.",
   ],
   avoid: [
@@ -61,5 +61,5 @@ export default {
     ],
   },
   baseUi: "tooltip",
-  related: ["hover-card", "popover", "button", "dropdown-menu"],
+  related: ["hover-card", "popover", "kbd", "button", "dropdown-menu"],
 } satisfies ComponentMeta;

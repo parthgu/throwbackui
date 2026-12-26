@@ -183,16 +183,16 @@ The colors are grays, one blue and one red. The names are the same in both theme
 | `surface` | Cards, tables, menus, dialogs and fields |
 | `sunken` | Avatars, badges and other gray areas |
 | `disabled` | Disabled fields |
-| `track` | The hover background of rows and menu items, and the groove of a segmented control |
+| `track` | The hover background of rows and menu items, and the groove of a segmented control or a progress bar |
 | `overlay` | Covers the page behind a dialog or a drawer |
-| `line` | Dividers, and the borders of cards |
+| `line` | Dividers, the borders of cards and tables, and placeholders for content that is loading |
 | `edge` | The borders of tiles |
 | `dot` | An optional grid of dots behind tiles and controls |
 | `edge-strong` | The borders of fields and checkboxes, with a contrast of at least 3:1 |
 | `ink`, `ink-muted` | Text, and secondary text |
 | `ring` | The focus ring |
 | `link` | Links |
-| `soft`, `soft-hover` | The flat blue background of selected items |
+| `soft`, `soft-hover` | The flat blue background of selected items, such as a row or the open page in a sidebar |
 | `danger`, `danger-soft`, `danger-soft-hover` | Error text and borders, and the background behind the text |
 | `gel-*` | The glossy blue of the main action, active controls and the user's own chat messages |
 | `silver-*` | The glossy gray of the other buttons |
@@ -276,7 +276,7 @@ When one rounded element sits inside another, subtract the gap from the outer co
 
 Transitions are short, and things only move a little. Color changes take 120 ms. Popups fade in and grow from 98% in 150 ms. The thumb of a switch or a segmented control slides in up to 200 ms.
 
-Nothing moves for decoration. Turn off all transitions when the user prefers reduced motion.
+Only things that show waiting move on their own: a spinner, a placeholder that pulses and a progress bar without a value. Nothing moves for decoration. Turn off all transitions when the user prefers reduced motion.
 
 ## Components
 
@@ -286,6 +286,12 @@ The `components` in the tokens use the light colors. For the dark theme, use the
 - **Selection:** a checked checkbox, a switch that is on and a selected day are blue gel. The selected part of a segmented control is a raised thumb in a gray groove. Larger selected areas, such as a range of days or a row, are flat in `soft`.
 - **Fields:** flat, with a border in `edge-strong`. An error adds a border in `danger` and a message below the field.
 - **Cards and tables:** flat, in `surface` with a border in `line`.
+- **Tables:** the header is `body-sm` in `ink-muted`. Rows are 48 px high with a line between them. Numbers are aligned to the end. Inside a card, a table has no border of its own.
+- **Progress:** a blue gel bar in a gray groove, 14 px high. In a table it is a flat line in `link` on `line`, 6 px high.
+- **Messages on the page:** flat, in `surface` with a border in `line`. An error is in `danger-soft` with a title in `danger` and an icon.
+- **Sidebars:** flat, in `surface` with a border in `line`. Rows are 40 px high. The open page is in `soft` with text in `link`.
+- **Scroll bars:** a thin silver thumb without a groove.
+- **Keys:** a small box in `surface` with a border that is thicker at the bottom.
 - **Toolbars and menubars:** one row of small flat buttons on glass, or on `surface` in a dense screen. A button that stays on is flat in `soft`.
 - **Windows:** a frame for a screenshot, an editor or a demo. The title bar is glass and the content is flat, in `surface`.
 - **Menus, dialogs and drawers:** flat, in `surface` with a border in `line` and the high shadow.

@@ -10,7 +10,7 @@ import { findColors } from "./colors.mjs";
 import { attribute, elementName, isPlain, lineAt, readCode, reachable, walk } from "./source.mjs";
 
 const inputs = { checkbox: "Checkbox or Switch", radio: "Radio Group", range: "Slider", date: "Date Picker", hidden: undefined };
-const elements = { button: "Button", select: "Select", textarea: "Textarea", dialog: "Dialog", details: "Accordion" };
+const elements = { button: "Button", select: "Select", textarea: "Textarea", dialog: "Dialog", details: "Accordion", progress: "Progress", table: "Table" };
 const roles = {
   button: "Button",
   checkbox: "Checkbox",
@@ -24,10 +24,11 @@ const roles = {
   listbox: "Select",
   combobox: "Select",
   tooltip: "Tooltip",
+  progressbar: "Progress",
 };
 const otherLibraries =
   /^(?:@radix-ui\/|radix-ui$|@headlessui\/|@mui\/|@chakra-ui\/|@mantine\/|@heroui\/|@nextui-org\/|@ariakit\/|@ark-ui\/|react-aria-components|react-aria|antd$|sonner$|vaul$|cmdk$|react-day-picker$|react-datepicker|react-hot-toast)/;
-// Base UI is fine for parts the library doesn't have, such as Form and Progress.
+// Base UI is fine for parts the library doesn't have, such as Form and Meter.
 const baseParts = {
   "alert-dialog": "dialog",
   menu: "dropdown-menu",

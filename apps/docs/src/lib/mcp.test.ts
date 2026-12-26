@@ -20,7 +20,7 @@ describe("searchDocs", () => {
     ["dates", "date-picker"],
     ["a button that deletes something", "button"],
     ["a short notification after saving", "toast"],
-    ["upload progress spinner", "spinner"],
+    ["loading spinner", "spinner"],
     ["dropdown", "dropdown-menu"],
     ["chat message", "bubble"],
     ["change the colors of the theme", "handbook/theming"],
@@ -30,6 +30,13 @@ describe("searchDocs", () => {
     ["pick a country", "combobox"],
     ["bottom sheet", "drawer"],
     ["right click menu", "context-menu"],
+    ["upload progress bar", "progress"],
+    ["loading placeholder", "skeleton"],
+    ["pages of a long list", "pagination"],
+    ["app navigation at the side", "sidebar"],
+    ["notice about a failed payment", "alert"],
+    ["keyboard shortcut", "kbd"],
+    ["rows and columns of data", "table"],
   ])("finds %s", (query, name) => {
     expect(firstHit(query)).toBe(name);
   });

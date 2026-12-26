@@ -10,7 +10,7 @@
 <br>
 <br>
 
-An open source library of <!-- count -->42 React components, built on [Base UI](https://base-ui.com) and [Tailwind CSS](https://tailwindcss.com).<br>
+An open source library of <!-- count -->52 React components, built on [Base UI](https://base-ui.com) and [Tailwind CSS](https://tailwindcss.com).<br>
 Install the npm package, or copy the source into your project with the shadcn CLI.
 
 <a href="https://throwbackui.com/docs/quick-start"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/get-started-dark.webp"><img src="docs/images/get-started-light.webp" alt="Get started" height="56"></picture></a>
@@ -115,7 +115,10 @@ Select a name to see live examples and props.
       <p><b>Navigation</b><br>
       <!-- components: Navigation -->
       <a href="https://throwbackui.com/docs/components/accordion">Accordion</a>&nbsp;·
+      <a href="https://throwbackui.com/docs/components/breadcrumb">Breadcrumb</a>&nbsp;·
       <a href="https://throwbackui.com/docs/components/mobile-menu">Mobile&nbsp;Menu</a>&nbsp;·
+      <a href="https://throwbackui.com/docs/components/pagination">Pagination</a>&nbsp;·
+      <a href="https://throwbackui.com/docs/components/sidebar">Sidebar</a>&nbsp;·
       <a href="https://throwbackui.com/docs/components/tabs">Tabs</a>
       <!-- /components --></p>
     </td>
@@ -127,11 +130,18 @@ Select a name to see live examples and props.
       <p><b>Layout, status and chat</b><br>
       <!-- components: Layout, Feedback, Data display, AI -->
       <a href="https://throwbackui.com/docs/components/card">Card</a>&nbsp;·
+      <a href="https://throwbackui.com/docs/components/scroll-area">Scroll&nbsp;Area</a>&nbsp;·
+      <a href="https://throwbackui.com/docs/components/separator">Separator</a>&nbsp;·
       <a href="https://throwbackui.com/docs/components/tile">Tile</a>&nbsp;·
       <a href="https://throwbackui.com/docs/components/window">Window</a>&nbsp;·
+      <a href="https://throwbackui.com/docs/components/alert">Alert</a>&nbsp;·
+      <a href="https://throwbackui.com/docs/components/progress">Progress</a>&nbsp;·
+      <a href="https://throwbackui.com/docs/components/skeleton">Skeleton</a>&nbsp;·
       <a href="https://throwbackui.com/docs/components/spinner">Spinner</a>&nbsp;·
       <a href="https://throwbackui.com/docs/components/avatar">Avatar</a>&nbsp;·
       <a href="https://throwbackui.com/docs/components/badge">Badge</a>&nbsp;·
+      <a href="https://throwbackui.com/docs/components/kbd">Kbd</a>&nbsp;·
+      <a href="https://throwbackui.com/docs/components/table">Table</a>&nbsp;·
       <a href="https://throwbackui.com/docs/components/bubble">Bubble</a>&nbsp;·
       <a href="https://throwbackui.com/docs/components/prompt-input">Prompt&nbsp;Input</a>
       <!-- /components --></p>
