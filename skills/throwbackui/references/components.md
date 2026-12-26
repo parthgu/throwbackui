@@ -444,6 +444,25 @@ Use something else:
 - If you know how far along it is, say so, for example "3 of 10 files".
 - For something that is nearly instant, show nothing. A spinner that flashes makes it feel slower.
 
+## Data display
+
+### Badge (`badge`)
+
+A short, flat label for a status, a count or a category.
+
+Use it when:
+
+- Something in a list or a card has a status, such as Paid, Draft or Late.
+- A number belongs to something, such as unread messages next to a folder.
+- Use destructive only when something is wrong and someone should look at it.
+- Use secondary or outline when many are on the screen, so the blue ones keep their meaning.
+
+Use something else:
+
+- To start an action or switch a filter on, use Button. A badge is flat with small corners, so nobody expects it to do something.
+- For a sentence, write normal text. A badge holds one to three words.
+- To pick one of a few options, use Segmented Control.
+
 ## AI
 
 ### Bubble (`bubble`)
