@@ -41,6 +41,24 @@ Use something else:
 - For actions that have nothing to do with each other, such as Cancel and Save, use separate buttons with a gap.
 - For more than four actions, use Dropdown Menu. The group stays on one line, so a long one doesn't fit on a phone.
 
+### Toggle Group (`toggle-group`)
+
+A set of buttons that stay pressed in. Any number of them can be on, or none.
+
+Use it when:
+
+- Several options can be on at the same time, and they take effect at once: bold, italic and underline, or filters above a list. Add `multiple`.
+- One option can be on, and pressing it again turns it off: helpful or not helpful.
+- The options are short, a word or an icon, and there are two to seven of them.
+
+Use something else:
+
+- When exactly one option is always chosen, such as day, week or month, use Segmented Control. Toggle Group can end up with nothing chosen.
+- When the choice is part of a form that is sent later, or when the options need a sentence each, use Radio Group for one answer and Checkbox for several.
+- For one setting that is on or off, use Switch.
+- For buttons that do something and don't stay on, use Button Group.
+- To switch between parts of a page, use Tabs.
+
 ## Forms
 
 ### Checkbox (`checkbox`)
