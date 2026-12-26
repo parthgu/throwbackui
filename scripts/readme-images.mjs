@@ -73,7 +73,7 @@ async function render(theme) {
   const hero = page.locator("#content section").first();
   await hero.evaluate((section) => {
     section.style.padding = "8px 0 0";
-    for (const el of [...section.children]) if (el.matches("p, div:not(.site-light)")) el.remove();
+    for (const el of section.querySelectorAll(":scope > p, :scope > div:not(.site-light)")) el.remove();
     section.querySelector(".site-light").style.marginTop = "56px";
   });
   await save(`hero-${theme}`, await hero.screenshot({ omitBackground: true }));
@@ -83,7 +83,7 @@ async function render(theme) {
   await screens.getByText("Pricing", { exact: true }).first().click();
   await screens.getByText("Choose Team").waitFor();
   await screens.evaluate((el) => {
-    for (const child of [...el.children]) if (child.matches("h2, p, [aria-label='Example screen']")) child.remove();
+    for (const child of el.querySelectorAll(":scope > h2, :scope > p, [aria-label='Example screen']")) child.remove();
     el.style.cssText = "max-width: 68rem; padding: 40px 24px 44px";
     el.firstElementChild.style.margin = "0 auto";
   });
