@@ -302,10 +302,22 @@
       "name": "use-early-text",
       "type": "registry:hook",
       "title": "useEarlyText",
-      "description": "Keeps text that was typed before the page was ready. Installed with Number Field and Input OTP.",
+      "description": "Keeps text that was typed before the page was ready. Installed with the controls that keep their own text, such as Number Field and Combobox.",
       "files": [
         {
           "path": "packages/react/src/hooks/use-early-text.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-dialog-viewport",
+      "type": "registry:hook",
+      "title": "useDialogViewport",
+      "description": "Keeps a dialog above the on-screen keyboard and picks what gets focus first. Installed with Dialog and Drawer.",
+      "files": [
+        {
+          "path": "packages/react/src/hooks/use-dialog-viewport.ts",
           "type": "registry:hook"
         }
       ]
@@ -660,6 +672,28 @@
       ]
     },
     {
+      "name": "combobox",
+      "type": "registry:ui",
+      "title": "Combobox",
+      "description": "An input that filters a list of options, to pick one or several.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "parthgu/throwbackui/theme",
+        "parthgu/throwbackui/input-group",
+        "parthgu/throwbackui/use-early-text",
+        "parthgu/throwbackui/use-form-reset"
+      ],
+      "files": [
+        {
+          "path": "packages/react/src/components/combobox/combobox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "date-picker",
       "type": "registry:ui",
       "title": "Date Picker",
@@ -703,21 +737,83 @@
       ]
     },
     {
-      "name": "dialog",
+      "name": "alert-dialog",
       "type": "registry:ui",
-      "title": "Dialog",
-      "description": "A modal window for a short task or a confirmation.",
+      "title": "Alert Dialog",
+      "description": "A modal window that asks for a decision before anything else can be done.",
       "dependencies": [
         "@base-ui/react@^1.10.0",
         "cn@^0.5.2"
       ],
       "registryDependencies": [
         "parthgu/throwbackui/theme",
-        "parthgu/throwbackui/button"
+        "parthgu/throwbackui/button",
+        "parthgu/throwbackui/dialog"
+      ],
+      "files": [
+        {
+          "path": "packages/react/src/components/alert-dialog/alert-dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "A modal window for a short task.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "parthgu/throwbackui/theme",
+        "parthgu/throwbackui/button",
+        "parthgu/throwbackui/use-dialog-viewport"
       ],
       "files": [
         {
           "path": "packages/react/src/components/dialog/dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "drawer",
+      "type": "registry:ui",
+      "title": "Drawer",
+      "description": "A panel that slides in from an edge of the screen and can be swiped away.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "parthgu/throwbackui/theme",
+        "parthgu/throwbackui/dialog",
+        "parthgu/throwbackui/use-dialog-viewport"
+      ],
+      "files": [
+        {
+          "path": "packages/react/src/components/drawer/drawer.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "hover-card",
+      "type": "registry:ui",
+      "title": "Hover Card",
+      "description": "A preview of a link that appears on hover or keyboard focus.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "parthgu/throwbackui/theme"
+      ],
+      "files": [
+        {
+          "path": "packages/react/src/components/hover-card/hover-card.tsx",
           "type": "registry:ui"
         }
       ]
@@ -781,6 +877,48 @@
       ]
     },
     {
+      "name": "command",
+      "type": "registry:ui",
+      "title": "Command",
+      "description": "A search field with a list of commands that gets shorter as you type.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "parthgu/throwbackui/theme",
+        "parthgu/throwbackui/dialog",
+        "parthgu/throwbackui/input-group",
+        "parthgu/throwbackui/use-early-text"
+      ],
+      "files": [
+        {
+          "path": "packages/react/src/components/command/command.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "context-menu",
+      "type": "registry:ui",
+      "title": "Context Menu",
+      "description": "A menu of actions that opens with a right click or a long press.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "parthgu/throwbackui/theme",
+        "parthgu/throwbackui/dropdown-menu"
+      ],
+      "files": [
+        {
+          "path": "packages/react/src/components/context-menu/context-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "dropdown-menu",
       "type": "registry:ui",
       "title": "Dropdown Menu",
@@ -795,6 +933,28 @@
       "files": [
         {
           "path": "packages/react/src/components/dropdown-menu/dropdown-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "menubar",
+      "type": "registry:ui",
+      "title": "Menubar",
+      "description": "A row of menus with the commands of an app.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "class-variance-authority@^0.7.1",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "parthgu/throwbackui/theme",
+        "parthgu/throwbackui/button",
+        "parthgu/throwbackui/dropdown-menu"
+      ],
+      "files": [
+        {
+          "path": "packages/react/src/components/menubar/menubar.tsx",
           "type": "registry:ui"
         }
       ]

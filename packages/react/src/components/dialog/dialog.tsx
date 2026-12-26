@@ -1,9 +1,10 @@
 "use client";
 
-import * as React from "react";
+import type * as React from "react";
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog";
 import { cn } from "cn";
 import { Button } from "@/registry/throwbackui/ui/button";
+import { useDialogViewport } from "@/registry/throwbackui/hooks/use-dialog-viewport";
 
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
 // https://github.com/shadcn-ui/ui/blob/main/LICENSE.md
@@ -52,24 +53,20 @@ function DialogContent({
   /** Shows a close button in the top corner. */
   showCloseButton?: boolean;
 }) {
-  const viewport = React.useRef<HTMLDivElement>(null);
-  const setViewport = React.useCallback((element: HTMLDivElement | null) => {
-    viewport.current = element;
-    return stayAboveKeyboard(element);
-  }, []);
+  const viewport = useDialogViewport();
 
   return (
     <DialogPortal>
       <DialogOverlay />
       <DialogPrimitive.Viewport
-        ref={setViewport}
+        ref={viewport.ref}
         data-slot="dialog-viewport"
         className="pointer-events-none fixed inset-x-0 top-(--tb-visible-top,0px) z-50 flex h-(--tb-visible-height,100dvh) items-center justify-center px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1rem,env(safe-area-inset-bottom))] [container-type:size]"
       >
         <DialogPrimitive.Popup
           data-slot="dialog-content"
           data-dismissible={showCloseButton ? "" : undefined}
-          initialFocus={(openedBy) => firstFocus(viewport.current, openedBy)}
+          initialFocus={viewport.initialFocus}
           className={cn(
             "group/dialog tb-popup relative top-auto! [--inset:24px] flex max-h-full w-full max-w-md flex-col gap-4 overflow-y-auto overscroll-contain rounded-(--tb-radius-tile-lg) p-(--inset) text-base tracking-(--tb-tracking) outline-none data-open:pointer-events-auto motion-reduce:transition-none",
             // Keeps a field that gets focus clear of the title and the buttons.
@@ -164,41 +161,6 @@ function DialogDescription({
       {...props}
     />
   );
-}
-
-const controls = "a[href], button, input, select, textarea, [tabindex='0']";
-
-/**
- * The first field or button, as usual. The panel itself on a touch screen, where a field would open
- * the keyboard, and when only buttons follow a long text, which has to be read from the top.
- */
-function firstFocus(viewport: HTMLElement | null, openedBy: string) {
-  const panel = viewport?.querySelector<HTMLElement>("[data-slot=dialog-content]");
-  if (!panel || openedBy === "touch") return panel;
-  const first = panel.querySelector(controls);
-  const isLong = panel.scrollHeight > panel.clientHeight;
-  return isLong && first?.closest("[data-slot=dialog-footer], [data-slot=dialog-close]") ? panel : true;
-}
-
-/**
- * Phones slide the keyboard over the page without telling CSS, so the part that is still visible
- * is measured. Zooming in changes the same numbers, and there the dialog has to stay as it is.
- */
-function stayAboveKeyboard(element: HTMLElement | null) {
-  const visible = window.visualViewport;
-  if (!element || !visible) return;
-  const update = () => {
-    if (visible.scale > 1.01) return;
-    element.style.setProperty("--tb-visible-top", `${visible.offsetTop}px`);
-    element.style.setProperty("--tb-visible-height", `${visible.height}px`);
-  };
-  update();
-  visible.addEventListener("resize", update);
-  visible.addEventListener("scroll", update);
-  return () => {
-    visible.removeEventListener("resize", update);
-    visible.removeEventListener("scroll", update);
-  };
 }
 
 function CloseIcon() {

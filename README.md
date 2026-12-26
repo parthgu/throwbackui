@@ -6,7 +6,7 @@ Docs and live examples: [throwbackui.com](https://throwbackui.com)
 
 ## Status
 
-This is an early preview, and the API may change. The library has 35 components, each with a light and a dark theme. See [docs/PRD.md](docs/PRD.md) for the full plan.
+This is an early preview, and the API may change. The library has 42 components, each with a light and a dark theme. See [docs/PRD.md](docs/PRD.md) for the full plan.
 
 ## Install
 

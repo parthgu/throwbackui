@@ -59,5 +59,5 @@ export default {
     ],
   },
   baseUi: "toolbar",
-  related: ["button-group", "toggle-group", "toggle", "window", "dropdown-menu"],
+  related: ["button-group", "toggle-group", "toggle", "window", "dropdown-menu", "menubar"],
 } satisfies ComponentMeta;

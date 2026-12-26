@@ -57,5 +57,5 @@ export default {
       "Pressing an addon also focuses a textarea.",
     ],
   },
-  related: ["input", "textarea", "button-group", "number-field", "field"],
+  related: ["input", "combobox", "textarea", "button-group", "number-field", "field"],
 } satisfies ComponentMeta;

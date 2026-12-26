@@ -12,6 +12,8 @@ export default {
   avoid: [
     "To pick a value in a form, use Select.",
     "For two to five choices that fit on the page, use Segmented Control or Radio Group.",
+    "For actions that open with a right click, use Context Menu.",
+    "For a row of menus, use Menubar. For a long list that needs a search field, use Command.",
     "For text, fields or anything else that is not a list of actions, use Popover.",
     "Don't hide the main action of a page in a menu. Use Button.",
   ],
@@ -90,5 +92,5 @@ export default {
     ],
   },
   baseUi: "menu",
-  related: ["popover", "dialog", "tooltip", "select"],
+  related: ["context-menu", "menubar", "command", "popover", "dialog", "tooltip", "select"],
 } satisfies ComponentMeta;

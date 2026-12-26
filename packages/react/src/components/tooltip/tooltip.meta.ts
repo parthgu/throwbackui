@@ -12,6 +12,7 @@ export default {
   avoid: [
     "Don't put essential information in a tooltip. Touch screens don't show it.",
     "For more than one line, or for anything with a link or a button in it, use Popover.",
+    "To preview the page behind a link, use Hover Card.",
     "To explain a field, write the text under the field.",
     "A button with a text label rarely needs one.",
   ],
@@ -60,5 +61,5 @@ export default {
     ],
   },
   baseUi: "tooltip",
-  related: ["popover", "button", "dropdown-menu"],
+  related: ["hover-card", "popover", "button", "dropdown-menu"],
 } satisfies ComponentMeta;

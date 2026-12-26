@@ -3,6 +3,7 @@ import { act, cleanup, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { Checkbox, CheckboxGroup } from "../components/checkbox/checkbox";
+import { Combobox, ComboboxInput } from "../components/combobox/combobox";
 import { Field, FieldError, FieldLabel } from "../components/field/field";
 import { InputOTP, InputOTPSlot } from "../components/input-otp/input-otp";
 import { NumberField, NumberFieldInput } from "../components/number-field/number-field";
@@ -166,4 +167,19 @@ test("refs still work, and are cleaned up", () => {
   unmount();
   expect(object.current).toBe(null);
   expect(clean).toHaveBeenCalledOnce();
+});
+
+test("a reset puts a Combobox back", async () => {
+  const user = userEvent.setup();
+  const { sent, reset } = setup(
+    <Combobox name="city" items={["Lima", "Oslo"]} defaultValue="Lima">
+      <ComboboxInput aria-label="City" showClear />
+    </Combobox>,
+  );
+  const input = () => screen.getByRole<HTMLInputElement>("combobox").value;
+  expect([input(), sent()]).toEqual(["Lima", "city=Lima"]);
+  await user.click(screen.getByRole("button", { name: "Clear" }));
+  expect(input()).toBe("");
+  await reset();
+  expect([input(), sent()]).toEqual(["Lima", "city=Lima"]);
 });

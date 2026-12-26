@@ -12,6 +12,7 @@ export default {
   avoid: [
     "For a list of actions, use Dropdown Menu. It has the right keyboard behavior and roles.",
     "To choose one value from a list, use Select.",
+    "To preview the page behind a link, use Hover Card.",
     "To label an icon button, use Tooltip.",
     "For a long form, or a decision the user has to make first, use Dialog.",
     "For a date, use Date Picker. It is a Popover with a Calendar already inside.",
@@ -76,5 +77,5 @@ export default {
     ],
   },
   baseUi: "popover",
-  related: ["date-picker", "dialog", "dropdown-menu", "tooltip", "select"],
+  related: ["date-picker", "dialog", "dropdown-menu", "tooltip", "hover-card", "select"],
 } satisfies ComponentMeta;

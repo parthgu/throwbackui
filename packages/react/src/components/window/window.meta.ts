@@ -44,5 +44,5 @@ export default {
     "Dots without a handler are hidden from screen readers. With one, they are buttons named Close, Minimize and Zoom. Change the names with `closeLabel`, `minimizeLabel` and `zoomLabel`.",
     "Each button is 24 by 24 px and has an icon, so its meaning doesn't rely on color.",
   ],
-  related: ["card", "dialog", "toolbar", "tile"],
+  related: ["card", "dialog", "toolbar", "menubar", "tile"],
 } satisfies ComponentMeta;

@@ -294,6 +294,24 @@ When to use something else:
 - For a date people already know, such as a date of birth, use Date Picker so they can type it.
 - For a few preset periods, such as this week or this month, use Segmented Control.
 
+### Combobox (`combobox`)
+
+An input that filters a list of options, to pick one or several.
+
+Use it when:
+
+- To pick from a long list of known options, such as a country, a city or a person.
+- For an input with autocomplete, when only the listed options are allowed.
+- To pick several options, which are then shown as chips.
+- Next to inputs in a form. It has the same height, corners and border.
+
+When to use something else:
+
+- For fewer than about fifteen options, use Select.
+- For two to four short options, use Segmented Control or Radio Group, so all of them are visible.
+- For text that doesn't have to be in the list, use Input.
+- To run an action instead of picking a value, use Command.
+
 ### Date Picker (`date-picker`)
 
 A date input with a calendar popup, for a single date or a range.
@@ -317,36 +335,88 @@ Picks one option from a dropdown list.
 
 Use it when:
 
-- To pick one of about five or more known options, such as a role, a country or a time zone.
+- To pick one of about five to fifteen known options, such as a role, a status or a language.
 - Next to inputs in a form. It has the same height, corners and border.
 - Use the small size in toolbars and above tables.
 
 When to use something else:
 
 - For two to four short options, use Segmented Control, so all of them are visible.
+- For a long list that people search by typing, use Combobox.
 - When each option needs a sentence of explanation, use Radio Group.
 - To run an action from a list, such as rename or delete, use Dropdown Menu.
 - To pick a date, use Date Picker.
 
 ## Overlays
 
+### Alert Dialog (`alert-dialog`)
+
+A modal window that asks for a decision before anything else can be done.
+
+Use it when:
+
+- To confirm a destructive action, or one that can't be undone.
+- Before the user loses their input, such as when they leave a form with unsaved changes.
+- Ask one question in the title, and name the item. Label the main button with the same verb, such as Delete project.
+
+When to use something else:
+
+- For a form or any other content, use Dialog. It also closes with a click outside.
+- To say that something worked, use Toast.
+- For an action that can be undone, do it right away and show a Toast with an Undo button.
+- For an error in a field, use Field, which shows it under the field.
+
 ### Dialog (`dialog`)
 
-A modal window for a short task or a confirmation.
+A modal window for a short task.
 
 Use it when:
 
 - For a short task that has to be finished before going on, such as renaming a file.
-- To confirm a destructive action. Name the item in the title.
 - Put the main action last in the footer, and label it with a verb, such as Delete project.
 
 When to use something else:
 
+- To confirm a destructive action, use Alert Dialog. A click outside doesn't close it.
 - For a few details next to a button, use Popover.
+- For a panel that slides in from an edge and can be swiped away, use Drawer.
 - For a list of actions, use Dropdown Menu.
 - To confirm that something worked, use Toast, which doesn't interrupt the user.
 - For the main menu on a phone, use Mobile Menu.
 - For a long form or several steps, use a page with its own URL.
+
+### Drawer (`drawer`)
+
+A panel that slides in from an edge of the screen and can be swiped away.
+
+Use it when:
+
+- On phones, for details or a short task that opens from the bottom, near the thumb.
+- On wide screens, for a form or details beside the page, from the right.
+- For a list that starts low and can be dragged up to fill the screen, with `snapPoints`.
+
+When to use something else:
+
+- To confirm that something should be deleted, use Alert Dialog.
+- For a short form on a wide screen, use Dialog.
+- For the main menu on a phone, use Mobile Menu.
+- For a list of actions, use Dropdown Menu.
+- For a long form with several steps, use a page with its own URL.
+
+### Hover Card (`hover-card`)
+
+A preview of a link that appears on hover or keyboard focus.
+
+Use it when:
+
+- To preview the page behind a link, such as a profile, an article or an issue.
+- Only for content that is also on that page, because many people never see the card.
+
+When to use something else:
+
+- For the name of an icon button, use Tooltip.
+- For content that everyone needs, or with buttons and fields in it, use Popover. It opens with a click.
+- Don't use it on buttons. The trigger has to be a link.
 
 ### Popover (`popover`)
 
@@ -362,6 +432,7 @@ When to use something else:
 
 - For a list of actions, use Dropdown Menu. It has the right keyboard behavior and roles.
 - To choose one value from a list, use Select.
+- To preview the page behind a link, use Hover Card.
 - To label an icon button, use Tooltip.
 - For a long form, or a decision the user has to make first, use Dialog.
 - For a date, use Date Picker. It is a Popover with a Calendar already inside.
@@ -397,10 +468,43 @@ When to use something else:
 
 - Don't put essential information in a tooltip. Touch screens don't show it.
 - For more than one line, or for anything with a link or a button in it, use Popover.
+- To preview the page behind a link, use Hover Card.
 - To explain a field, write the text under the field.
 - A button with a text label rarely needs one.
 
 ## Menus
+
+### Command (`command`)
+
+A search field with a list of commands that gets shorter as you type.
+
+Use it when:
+
+- For a command palette that opens with a shortcut, such as ⌘K, in an app with many pages and actions.
+- For a list of actions that is too long to read through.
+- Put it in a CommandDialog to open it over the page.
+
+When to use something else:
+
+- To pick a value in a form, use Combobox. It submits the value and works with Field.
+- For up to about ten actions, use Dropdown Menu.
+- Don't make it the only way to reach a page or an action. Many people never open it.
+
+### Context Menu (`context-menu`)
+
+A menu of actions that opens with a right click or a long press.
+
+Use it when:
+
+- As a shortcut to the actions on an item, such as a file, a row or a photo.
+- On a canvas or an editor, where the pointer is already in the right place.
+- Together with a visible button that has the same actions, because nothing on the page shows that the menu is there.
+
+When to use something else:
+
+- For actions that people need to find, use Dropdown Menu on a button.
+- For the commands of a whole app, use Menubar or Command.
+- Don't replace the browser's own menu on text or links, where people expect to copy or open them.
 
 ### Dropdown Menu (`dropdown-menu`)
 
@@ -416,8 +520,27 @@ When to use something else:
 
 - To pick a value in a form, use Select.
 - For two to five choices that fit on the page, use Segmented Control or Radio Group.
+- For actions that open with a right click, use Context Menu.
+- For a row of menus, use Menubar. For a long list that needs a search field, use Command.
 - For text, fields or anything else that is not a list of actions, use Popover.
 - Don't hide the main action of a page in a menu. Use Button.
+
+### Menubar (`menubar`)
+
+A row of menus with the commands of an app.
+
+Use it when:
+
+- For an app with many commands, such as an editor, at the top of its window.
+- To group commands under short names, such as File, Edit and View.
+- Use the flat variant inside a card or a window.
+
+When to use something else:
+
+- For the pages of a website, use links or Mobile Menu.
+- For one menu, use Dropdown Menu.
+- For buttons that act with one click, use Toolbar.
+- To find a command by typing, add Command.
 
 ## Navigation
 
@@ -452,7 +575,7 @@ When to use something else:
 
 - For the links in a header on a wide screen, use plain links.
 - For a short list of actions on one thing, use Dropdown Menu.
-- To ask a question or show a form on top of the page, use Dialog.
+- To ask a question or show a form on top of the page, use Dialog or Drawer.
 - To switch between two to five views of the same page, use Tabs.
 
 ### Tabs (`tabs`)

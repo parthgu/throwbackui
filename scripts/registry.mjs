@@ -76,8 +76,15 @@ function registry(address) {
         name: "use-early-text",
         type: "registry:hook",
         title: "useEarlyText",
-        description: "Keeps text that was typed before the page was ready. Installed with Number Field and Input OTP.",
+        description: "Keeps text that was typed before the page was ready. Installed with the controls that keep their own text, such as Number Field and Combobox.",
         files: [{ path: "packages/react/src/hooks/use-early-text.ts", type: "registry:hook" }],
+      },
+      {
+        name: "use-dialog-viewport",
+        type: "registry:hook",
+        title: "useDialogViewport",
+        description: "Keeps a dialog above the on-screen keyboard and picks what gets focus first. Installed with Dialog and Drawer.",
+        files: [{ path: "packages/react/src/hooks/use-dialog-viewport.ts", type: "registry:hook" }],
       },
       ...components.map(({ name, title, description, path, source }) => {
         // The shadcn CLI drops comments above the first import, and this one has to survive.

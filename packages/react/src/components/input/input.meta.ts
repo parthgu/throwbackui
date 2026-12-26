@@ -46,5 +46,5 @@ export default {
   },
   shadcn: { page: "input", differences: ["It is 40 px high and the text is always 16 px, so phones don't zoom in on it.", "Focus is shown as an outline instead of a ring. Inside shadcn's Input Group, which draws its own, add `focus-visible:outline-none`."] },
   baseUi: "input",
-  related: ["field", "input-group", "number-field", "input-otp", "textarea", "select", "date-picker", "button"],
+  related: ["field", "input-group", "number-field", "input-otp", "textarea", "select", "combobox", "date-picker", "button"],
 } satisfies ComponentMeta;

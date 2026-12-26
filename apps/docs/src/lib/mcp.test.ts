@@ -25,7 +25,11 @@ describe("searchDocs", () => {
     ["chat message", "bubble"],
     ["change the colors of the theme", "handbook/theming"],
     ["install in next.js", "quick-start"],
-    ["AlertDialog", "dialog"],
+    ["AlertDialog", "alert-dialog"],
+    ["command palette", "command"],
+    ["pick a country", "combobox"],
+    ["bottom sheet", "drawer"],
+    ["right click menu", "context-menu"],
   ])("finds %s", (query, name) => {
     expect(firstHit(query)).toBe(name);
   });
