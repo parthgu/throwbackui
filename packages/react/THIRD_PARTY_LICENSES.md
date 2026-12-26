@@ -1,6 +1,6 @@
 # Third-party licenses
 
-Bubble, Button, Calendar, Input, Popover and Spinner are adapted from [shadcn/ui](https://github.com/shadcn-ui/ui), under this license:
+Bubble, Button, Calendar, Field, Input, Popover and Spinner are adapted from [shadcn/ui](https://github.com/shadcn-ui/ui), under this license:
 
 ```text
 MIT License

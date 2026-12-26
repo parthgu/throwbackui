@@ -25,6 +25,23 @@ Use something else:
 
 ## Forms
 
+### Field (`field`)
+
+Puts a label, help text and an error message around one form control, and links them to it.
+
+Use it when:
+
+- Any control in a form that needs a visible label. That is almost every one.
+- Use FieldGroup to stack several fields, and FieldSet with FieldLegend when they belong together, such as the parts of an address.
+- Put a Field inside a FieldLabel to make a choice card, where the whole card can be pressed.
+- Give each Field a `name` and put them in Base UI's Form to get checking, messages and focus on the first problem.
+
+Use something else:
+
+- For a search box in a toolbar, use Input with an `aria-label`.
+- To put content in a box that is not a form control, use Card.
+- For a message about the whole page or a finished action, use Toast.
+
 ### Input (`input`)
 
 A flat, white text field with a clear edge.
