@@ -162,8 +162,8 @@ function Sidebar({
   // The shortcut can close it from the inside. What had focus is hidden then.
   React.useEffect(() => {
     const focused = document.activeElement;
-    if (state === "expanded" || !panel.current?.contains(focused)) return;
-    if (collapsible === "icon" && focused!.checkVisibility()) return;
+    const visible = state === "expanded" || (collapsible === "icon" && focused?.checkVisibility());
+    if (visible || !panel.current?.contains(focused)) return;
     document.querySelector<HTMLElement>("[data-slot=sidebar-trigger]")?.focus();
   }, [state, collapsible]);
 
@@ -260,15 +260,26 @@ function Sidebar({
 }
 
 /** Opens and closes the sidebar. */
-function SidebarTrigger({ onClick, children, ...props }: React.ComponentProps<typeof Button>) {
+function SidebarTrigger({
+  className,
+  variant = "ghost",
+  onClick,
+  children,
+  ...props
+}: React.ComponentProps<typeof Button>) {
   const { toggleSidebar, isMobile, open, openMobile } = useSidebar();
   return (
     <Button
       aria-expanded={isMobile ? openMobile : open}
       data-sidebar="trigger"
       data-slot="sidebar-trigger"
-      variant="ghost"
+      variant={variant}
       size="icon"
+      // A ghost button looks pressed while its menu is open. A sidebar is open most of the time.
+      className={cn(
+        variant === "ghost" && "aria-expanded:not-hover:border-transparent aria-expanded:not-hover:bg-transparent",
+        className,
+      )}
       onClick={(event) => {
         onClick?.(event);
         toggleSidebar();
@@ -492,10 +503,6 @@ const sidebarMenuButtonVariants = cva(
         sm: "text-sm",
         lg: "ps-[3px] group-data-[collapsible=icon]:p-[3px]!",
       },
-    },
-    defaultVariants: {
-      variant: "default",
-      size: "default",
     },
   },
 );

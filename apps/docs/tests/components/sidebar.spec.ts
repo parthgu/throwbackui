@@ -171,3 +171,14 @@ test("the Close button of the drawer shows when the keyboard reaches it", async 
   expect((await close.boundingBox())!.height).toBeGreaterThanOrEqual(24);
   await expect(close).toBeInViewport({ ratio: 1 });
 });
+
+test("the button only looks pressed under the pointer, not while the sidebar is open", async ({ page }) => {
+  await page.goto("/preview/sidebar/basic");
+  const trigger = page.locator("[data-slot=sidebar-trigger]");
+  await expect(trigger).toHaveAttribute("aria-expanded", "true");
+  await expect(trigger).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+  await expect(trigger).toHaveCSS("border-top-color", "rgba(0, 0, 0, 0)");
+  await page.mouse.move(5, 5);
+  await trigger.hover();
+  await expect(trigger).not.toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+});
