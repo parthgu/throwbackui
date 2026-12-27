@@ -144,7 +144,7 @@ test("in a part of the page, its rows react after the page has scrolled", async 
   await page.evaluate(() => window.scrollTo({ top: 250, behavior: "instant" }));
   await expect(row).toBeInViewport();
   await row.hover({ timeout: 5000 });
-  expect(await row.evaluate((element) => element.matches(":hover"))).toBe(true);
+  await expect.poll(() => row.evaluate((element) => element.matches(":hover"))).toBe(true);
 });
 
 test("the button says whether it is open, and gets the focus that the shortcut would hide", async ({ page }) => {
