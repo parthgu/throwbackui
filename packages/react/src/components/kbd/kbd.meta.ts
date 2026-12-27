@@ -32,6 +32,7 @@ export default {
     "Screen readers read symbols such as ⌘ in different ways, or not at all. Write \"Ctrl\" and \"Esc\", or add the word with `sr-only` text next to a symbol.",
     "Shortcuts differ between systems. Show the key that works on the user's computer.",
     "In a button, the key becomes part of the button's name. If that reads badly, hide it with `aria-hidden=\"true\"` and set `aria-keyshortcuts` on the button.",
+    "Screen readers don't announce a tooltip. For a shortcut in one, set `aria-keyshortcuts` on the button too.",
   ],
   shadcn: { page: "kbd", differences: ["It has a border, with a thicker one at the bottom."] },
   related: ["tooltip", "command", "dropdown-menu", "input-group"],

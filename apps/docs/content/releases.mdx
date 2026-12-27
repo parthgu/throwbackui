@@ -1,17 +1,23 @@
 ---
 title: Releases
-description: The changelog and the roadmap.
+description: The changelog, and what stays the same between versions.
 ---
 
 <Releases />
 
 ## Versioning
 
-Until version 1.0, minor versions such as 0.2 can include breaking changes. Patch versions such as 0.1.1 can't. Breaking changes are listed first in the release notes, with upgrade steps.
+Version numbers follow [semantic versioning](https://semver.org):
 
-## What stays the same after 1.0
+- **Major**, such as 2.0: can break your code. Breaking changes are listed first in the release notes, with upgrade steps.
+- **Minor**, such as 1.1: adds something new or changes the look.
+- **Patch**, such as 1.0.1: fixes something.
 
-From version 1.0, these only change in a way that can break your code in a new major version, such as 2.0:
+Before version 1.0, minor versions could include breaking changes too.
+
+## What stays the same
+
+These only change in a way that can break your code in a new major version:
 
 - the import paths, such as `@throwbackui/react/button`, and the names of the shadcn registry items
 - everything a component's file exports, including types
@@ -20,7 +26,7 @@ From version 1.0, these only change in a way that can break your code in a new m
 - the `--tb-*` tokens, and the `tb-*` classes on the [Materials](/docs/handbook/materials) page
 - the CSS variables that a docs page mentions, such as `--inset` on Dialog or `--cell-size` on Calendar
 
-These can change in any version:
+These can change without a new major version:
 
 - the elements inside a component, their order and their classes
 - colors, sizes, spacing and animations, including the values of the tokens
@@ -33,15 +39,15 @@ A new major version of React, Tailwind CSS or Base UI can need a new major versi
 
 To update components that you added with shadcn, run the same `add` command again. Add `--diff` to preview the changes.
 
-## Roadmap
+## Versions up to 1.0
 
-| Version | Planned |
+| Version | Added |
 | --- | --- |
 | 0.1 | 29 components in a light theme, docs and an agent skill |
 | 0.5 | Dark mode, our own MCP server, and tests of how well coding agents use the library |
 | 0.6 | 23 more components, for 52 in total |
 | 0.7 | Six components for AI apps, for 58 in total, and a new finish for badges, alerts and menu rows |
-| 0.8 | Fixes for keyboards and screen readers, and the names and props that 1.0 keeps |
-| 1.0 | A stable API and no open accessibility bugs |
+| 0.8 | Fixes for keyboards and screen readers, and the last changes to names and props |
+| 1.0 | Names and props that stay the same until 2.0 |
 
-There are no fixed dates. See the [full plan on GitHub](https://github.com/parthgu/throwbackui/blob/main/docs/PRD.md).
+The [plan on GitHub](https://github.com/parthgu/throwbackui/blob/main/docs/PRD.md) has the details. To ask for a component or a change, [open an issue](https://github.com/parthgu/throwbackui/issues).

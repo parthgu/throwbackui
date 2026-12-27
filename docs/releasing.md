@@ -10,7 +10,7 @@ A pull request that changes the package adds a changeset, which says what change
 pnpm changeset
 ```
 
-While the version is below 1.0, a `minor` can break things and a `patch` can't. From 1.0, only a `major` can.
+Only a `major` can break things.
 
 A change breaks things when it removes, renames or changes the meaning of something people can rely on. The [Releases page](https://throwbackui.com/docs/releases) lists what that is, and it is the only definition:
 
@@ -27,7 +27,7 @@ Before you start, run the [agent evals](../evals/README.md) with `pnpm build && 
 2. Tag the merged commit and push the tag:
 
    ```bash
-   git tag v0.2.0 && git push origin v0.2.0
+   git tag v1.1.0 && git push origin v1.1.0
    ```
 
 3. The Release workflow runs every check, sends the package to npm's staging area, writes a draft release on GitHub and moves the `production` branch, which puts the docs online.

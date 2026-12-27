@@ -1,6 +1,6 @@
 # Throwback UI: product requirements
 
-Last updated December 26, 2026.
+Last updated December 27, 2026.
 
 ## Summary
 
@@ -198,7 +198,7 @@ Build the site with this library, so the docs prove the look. The structure foll
 ### Sidebar
 
 1. **Getting Started:** Introduction, Quick Start, All Components, Design Principles, Frameworks, Releases
-2. **Handbook:** Colors, Materials, Theming, Dark Mode, Styling, Animation, Composition
+2. **Handbook:** Colors, Materials, Theming, Dark Mode, Styling, Animation, Composition, Right to Left
 3. **For Agents:** llms.txt, Agent Skill, MCP Server, DESIGN.md
 4. **Components:** the same groups as the component table above, in the same order
 
