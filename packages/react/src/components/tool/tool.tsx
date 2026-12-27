@@ -160,7 +160,11 @@ function Value({ label, value, error }: { label: React.ReactNode; value: unknown
             error && "bg-tb-danger-soft text-tb-danger",
           )}
         >
-          <pre className="px-3 py-2.5 font-mono text-[0.8125rem] leading-normal tracking-normal wrap-anywhere whitespace-pre-wrap">
+          <pre
+            // JSON runs from left to right in every language.
+            dir={typeof value === "string" ? "auto" : "ltr"}
+            className="px-3 py-2.5 font-mono text-[0.8125rem] leading-normal tracking-normal wrap-anywhere whitespace-pre-wrap"
+          >
             {typeof value === "string" ? value : JSON.stringify(value, null, 2)}
           </pre>
         </ScrollArea>

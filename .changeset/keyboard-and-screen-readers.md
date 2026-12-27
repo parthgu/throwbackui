@@ -14,3 +14,4 @@ Fixes for people who use a keyboard or a screen reader:
 - Combobox: in a Field, the arrow button is called "Show options" again. A chip is a `group`.
 - Calendar and Date Picker: the arrow keys follow `DirectionProvider`.
 - Voice Wave can be named with `aria-labelledby`, and ConfirmationTitle can have an `id`.
+- Tool: JSON keeps its direction in a right-to-left page.
