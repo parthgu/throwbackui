@@ -230,7 +230,7 @@ function CommandList({
         aria-label="Suggestions"
         {...(isEmpty && noHighlight)}
         className={cn(
-          "max-h-80 min-h-0 scroll-py-[5px] overflow-y-auto overscroll-contain p-[5px] outline-none",
+          "max-h-80 min-h-0 scroll-py-[5px] overflow-y-auto p-[5px] outline-none",
           isEmpty && "p-0",
           className,
         )}

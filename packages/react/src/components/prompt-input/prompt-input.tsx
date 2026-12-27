@@ -148,7 +148,7 @@ function PromptInputTextarea({
             event.currentTarget.form?.requestSubmit();
           }}
           className={cn(
-            "field-sizing-content max-h-77 min-h-11 w-full min-w-0 resize-none overflow-y-auto overscroll-contain bg-transparent px-3 py-2.5 text-base wrap-break-word outline-none placeholder:text-tb-ink-muted placeholder:opacity-100 disabled:cursor-not-allowed",
+            "field-sizing-content max-h-77 min-h-11 w-full min-w-0 resize-none overflow-y-auto bg-transparent px-3 py-2.5 text-base wrap-break-word outline-none placeholder:text-tb-ink-muted placeholder:opacity-100 disabled:cursor-not-allowed",
             className,
           )}
           {...props}

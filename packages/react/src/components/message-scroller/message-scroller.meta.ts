@@ -35,6 +35,7 @@ export default {
     { text: "MessageScroller fills its parent, so the parent needs a height.", code: `<div className="flex h-dvh flex-col">\n  <MessageScrollerProvider>\n    <MessageScroller className="flex-1">…</MessageScroller>\n  </MessageScrollerProvider>\n</div>` },
     { text: "The gap between messages and the space around them are classes on the content. Keep some padding, or the shadows of the bubbles are cut off.", code: `<MessageScrollerContent className="gap-3 p-6">` },
     { text: "A part of the row before a new question stays visible. Change how much on the provider.", code: `<MessageScrollerProvider scrollPreviousItemPeek={24}>` },
+    { text: "At either end of the list, scrolling continues on the page. For a chat that fills the screen, turn that off on the viewport. On a phone, it also keeps a pull at the top from reloading the page.", code: `<MessageScrollerViewport className="overscroll-contain">` },
     { text: "The frame and the viewport have a `data-scrollable` attribute with `start`, `end` or both. Use it for a line at the edge, for example.", code: `<MessageScroller className="border-b border-transparent data-[scrollable~=end]:border-tb-line">` },
   ],
   keyboard: [
@@ -56,6 +57,7 @@ export default {
       "It doesn't need the `@shadcn/react` package. The scroll behavior is part of the component.",
       "It includes our scroll bar, and the content has 16 px of padding.",
       "The page scrolls smoothly to a new `scrollAnchor` row, unless the user prefers reduced motion.",
+      "At either end of the list, scrolling continues on the page. Add `overscroll-contain` to the viewport to turn that off.",
       "There is no `spacerClassName` and no `data-autoscrolling`. The space below a new question is a minimum height on the content.",
       "Rows outside the viewport are rendered normally, because `content-visibility` would cut off the shadows of bubbles.",
     ],

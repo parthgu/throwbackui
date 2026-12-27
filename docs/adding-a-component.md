@@ -52,6 +52,7 @@ Gel and glass need `relative isolate` on the same element. `--tb-elevation` chan
 - **Color is never the only sign.** Red and blue are the only colors, and an icon or a word says the same thing.
 - **Motion.** 120 to 200 ms, only `opacity`, `scale` and `translate`, and always with `motion-reduce:transition-none`.
 - **Touch.** At least 24 by 24 px for every target, and 40 px or more for the main ones. Make a small control's target larger with a pseudo-element.
+- **Scrolling.** `overscroll-contain` is only for popups, such as a menu or a dialog. In a box that is part of the page, it stops the page from scrolling while the pointer is over the box.
 - **High contrast mode.** Backgrounds and shadows disappear there, so a border has to carry the shape, and a chosen state needs `forced-colors:bg-[Highlight]` or something as clear.
 - **Right to left.** Use `ps-`, `me-`, `start-` and `text-start`, not left and right.
 - **Long text** wraps or is cut off with an ellipsis. It never pushes a layout wider than the screen.
