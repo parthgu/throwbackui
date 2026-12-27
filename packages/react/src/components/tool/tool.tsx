@@ -71,7 +71,11 @@ function ToolHeader({
   /** The text for the state. Use it to translate it, or to add how long the call took. */
   stateLabel?: React.ReactNode;
 }) {
-  const { label, light, icon } = states[state];
+  // A library can have a state that isn't in the list yet.
+  const { label, light, icon } = (states as Partial<typeof states>)[state] ?? {
+    label: state,
+    light: "tb-gel tb-gel-silver",
+  };
   return (
     <Collapsible.Trigger
       data-slot="tool-header"
@@ -147,6 +151,10 @@ function ToolContent({
   );
 }
 
+// JSON has no BigInt.
+const toJson = (value: unknown) =>
+  JSON.stringify(value, (_, part) => (typeof part === "bigint" ? `${part}` : part), 2);
+
 function Value({ label, value, error }: { label: React.ReactNode; value: unknown; error?: boolean }) {
   return (
     <>
@@ -165,7 +173,7 @@ function Value({ label, value, error }: { label: React.ReactNode; value: unknown
             dir={typeof value === "string" ? "auto" : "ltr"}
             className="px-3 py-2.5 font-mono text-[0.8125rem] leading-normal tracking-normal wrap-anywhere whitespace-pre-wrap"
           >
-            {typeof value === "string" ? value : JSON.stringify(value, null, 2)}
+            {typeof value === "string" ? value : toJson(value)}
           </pre>
         </ScrollArea>
       )}
@@ -207,7 +215,7 @@ function ToolOutput({
   label?: React.ReactNode;
 }) {
   const value = errorText || output;
-  if (value === undefined || value === null) return null;
+  if (value === undefined || value === null || value === "") return null;
   return (
     <div data-slot="tool-output" {...props}>
       <Value label={label} value={value} error={!!errorText} />
@@ -215,4 +223,4 @@ function ToolOutput({
   );
 }
 
-export { Tool, ToolHeader, ToolContent, ToolInput, ToolOutput };
+export { Tool, ToolHeader, ToolContent, ToolInput, ToolOutput, type ToolState };

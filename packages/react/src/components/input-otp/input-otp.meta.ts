@@ -68,6 +68,7 @@ export default {
     differences: [
       "It uses Base UI instead of the `input-otp` package. The parts and the main props are the same. `render`, `pasteTransformer` and `pushPasswordManagerStrategy` don't exist, and `normalizeValue` changes pasted text.",
       "Without a `pattern` it only accepts digits.",
+      "`ref` is the first slot, and the ref of a slot is an input too. There is no `placeholder`, `textAlign` or `data-active`.",
       "Every slot is a real input, and the slots are 40 px.",
     ],
   },

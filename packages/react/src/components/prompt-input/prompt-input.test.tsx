@@ -182,3 +182,35 @@ test("a Field around it names it and passes on its error", () => {
   expect(text.getAttribute("aria-invalid")).toBe("true");
   expect(text.getAttribute("aria-describedby")).toBe(screen.getByText(/first/).id);
 });
+
+test("sends attachments without text", async () => {
+  const onSubmit = vi.fn();
+  const example = (files: string[]) => (
+    <PromptInput onSubmit={onSubmit}>
+      <PromptInputAttachments>
+        {files.map((name) => <PromptInputAttachment key={name} name={name} />)}
+      </PromptInputAttachments>
+      <PromptInputTextarea aria-label="Message" />
+      <PromptInputSubmit />
+    </PromptInput>
+  );
+  const { rerender } = render(example(["plan.pdf"]));
+  await userEvent.click(button());
+  expect(onSubmit).toHaveBeenCalledExactlyOnceWith("", expect.anything());
+  rerender(example([]));
+  await userEvent.type(box(), "{Enter}");
+  expect(onSubmit).toHaveBeenCalledOnce();
+});
+
+test("a label in a Field finds the textarea by its own id", () => {
+  render(
+    <Field>
+      <FieldLabel>Message</FieldLabel>
+      <PromptInput>
+        <PromptInputTextarea id="own" />
+      </PromptInput>
+    </Field>,
+  );
+  expect(box().id).toBe("own");
+  expect([...box().labels].map((label) => label.textContent)).toEqual(["Message"]);
+});

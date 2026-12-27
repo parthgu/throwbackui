@@ -23,7 +23,9 @@ export default function ComboboxDisabled() {
       </Combobox>
       <Combobox disabled multiple defaultValue={["Baking"]}>
         <ComboboxChips>
-          <ComboboxChip aria-label="Baking">Baking</ComboboxChip>
+          <ComboboxChip aria-label="Baking" removeLabel="Remove Baking">
+            Baking
+          </ComboboxChip>
           <ComboboxChipsInput aria-label="Interests" />
         </ComboboxChips>
       </Combobox>

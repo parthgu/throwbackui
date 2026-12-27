@@ -498,3 +498,15 @@ test("ref and data attributes reach the text box, style the field, and blur wait
   await userEvent.click(document.body);
   expect(onBlur).toHaveReturnedWith("Write the date as MM/DD/YYYY.");
 });
+
+test("null is an empty value, and the calendar can be controlled", () => {
+  const onOpenChange = vi.fn();
+  const { rerender } = render(<DatePicker aria-label="Due" value={null} onOpenChange={onOpenChange} />);
+  expect(screen.getByRole<HTMLInputElement>("textbox").value).toBe("");
+  fireEvent.click(screen.getByRole("button"));
+  expect(onOpenChange).toHaveBeenLastCalledWith(true);
+  rerender(<DatePicker aria-label="Due" value={null} open={false} onOpenChange={onOpenChange} />);
+  expect(screen.queryByRole("grid")).toBeNull();
+  rerender(<DatePicker aria-label="Due" value={null} open onOpenChange={onOpenChange} />);
+  expect(screen.getByRole("grid")).toBeTruthy();
+});

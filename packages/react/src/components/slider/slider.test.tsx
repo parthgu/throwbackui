@@ -68,3 +68,9 @@ test("does not report a name from aria-label, aria-labelledby or a Field", async
   await later();
   expect(error).not.toHaveBeenCalled();
 });
+
+test("a width of your own replaces the full width", () => {
+  const { container } = render(<Slider aria-label="Volume" className="w-48" />);
+  expect(container.firstElementChild!.classList).toContain("w-48");
+  expect(container.firstElementChild!.classList).not.toContain("w-full");
+});

@@ -1,7 +1,7 @@
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, expect, test } from "vitest";
 import { Toggle } from "../toggle/toggle";
-import { Toolbar, ToolbarButton, ToolbarGroup } from "./toolbar";
+import { Toolbar, ToolbarButton, ToolbarGroup, ToolbarInput } from "./toolbar";
 
 afterEach(cleanup);
 
@@ -32,4 +32,10 @@ test("a disabled group disables its buttons but lets them have focus", () => {
   const button = screen.getByRole<HTMLButtonElement>("button");
   expect(button.getAttribute("aria-disabled")).toBe("true");
   expect(button.disabled).toBe(false);
+});
+
+test("the input keeps its class and slot with render", () => {
+  render(<Toolbar><ToolbarInput aria-label="Find" className="mine" render={<input />} /></Toolbar>);
+  const { className, dataset } = screen.getByRole("textbox");
+  expect([className, dataset.slot]).toEqual(["mine", "toolbar-input"]);
 });

@@ -120,6 +120,7 @@ function Dot({ kind, label, onPress }: { kind: keyof typeof dots; label: string;
   return onPress ? (
     <button
       type="button"
+      data-slot={`window-${kind}`}
       aria-label={label}
       onClick={() => onPress()}
       className={cn(
@@ -130,7 +131,7 @@ function Dot({ kind, label, onPress }: { kind: keyof typeof dots; label: string;
       {dot}
     </button>
   ) : (
-    <span aria-hidden="true" className={box}>
+    <span data-slot={`window-${kind}`} aria-hidden="true" className={box}>
       {dot}
     </span>
   );

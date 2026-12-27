@@ -19,6 +19,7 @@
   "exports": {
     "./styles.css": "./dist/styles/index.css",
     "./package.json": "./package.json",
+    "./internal/*": null,
     "./*": {
       "types": "./dist/*.d.ts",
       "default": "./dist/*.js"

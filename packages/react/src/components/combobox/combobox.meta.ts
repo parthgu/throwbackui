@@ -37,7 +37,7 @@ export default {
   customize: [
     { text: "It fills its container, like an Input. Set a width with a class.", code: `<ComboboxInput className="max-w-xs" />` },
     { text: "Highlight the first match while typing, so Enter picks it.", code: `<Combobox items={items} autoHighlight>…</Combobox>` },
-    { text: "Items with other property names need functions for their label and value.", code: `<Combobox\n  items={users}\n  itemToStringLabel={(user) => user.name}\n  itemToStringValue={(user) => user.id}\n>…</Combobox>` },
+    { text: "Items with other property names need functions for their label and value.", code: `<Combobox\n  items={users}\n  itemToStringLabel={(user: User) => user.name}\n  itemToStringValue={(user: User) => user.id}\n>…</Combobox>` },
     { text: "The list is at most 320 px high. Change it with a class.", code: `<ComboboxContent className="max-h-60">…</ComboboxContent>` },
   ],
   keyboard: [
@@ -52,8 +52,8 @@ export default {
     "Give it an accessible name. Use a Field, connect a `<label>` with `htmlFor` and an `id` on the input, or add an `aria-label` to the input. A placeholder doesn't count as a name.",
     "With the input inside the popup, name both: the ComboboxTrigger with what it picks, and the ComboboxInput with what it searches.",
     "ComboboxEmpty is announced when nothing matches. Put it next to the ComboboxList, not inside it.",
-    "Give each ComboboxChip an `aria-label` with its text, so it is read without the remove button.",
-    "The buttons in the input are named Clear and Show options. In another language, build the input from ComboboxPrimitive parts with your own labels.",
+    "Give each ComboboxChip an `aria-label` with its text, so it is read without the remove button, and a `removeLabel` that says what it removes, such as `Remove Baking`.",
+    "The buttons in the input are named Clear and Show options. Change them with `triggerLabel` and `clearLabel`.",
     "Each chip is a `group`, which the arrow keys can reach.",
     "With `aria-invalid`, or an error in the Field, the border turns red and thicker. Always show an error message too.",
   ],

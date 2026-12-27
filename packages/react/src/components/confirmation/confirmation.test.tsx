@@ -1,3 +1,4 @@
+import { createRef } from "react";
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, expect, test } from "vitest";
 import {
@@ -55,4 +56,13 @@ test("focus moves from a button to the answer, and stays put when it was somewhe
   const other = render(example({ approval: {} }));
   other.rerender(example({ approval: { approved: true } }));
   expect(document.activeElement).toBe(document.body);
+});
+
+test("keeps the focus after the answer, also with a ref", () => {
+  const ref = createRef<HTMLDivElement>();
+  const { rerender } = render(example({ ref, approval: {} }));
+  screen.getByRole("button", { name: "Send" }).focus();
+  rerender(example({ ref, approval: { approved: true } }));
+  expect(ref.current).toBe(screen.getByRole("group"));
+  expect(document.activeElement).toBe(ref.current);
 });

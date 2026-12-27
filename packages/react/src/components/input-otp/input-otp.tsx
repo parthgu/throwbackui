@@ -34,8 +34,10 @@ function InputOTP({
   ...props
 }: Omit<
   OTPFieldPrimitive.Root.Props,
-  "className" | "length" | "onChange" | "onValueChange" | "onValueComplete" | "autoFocus"
+  "ref" | "className" | "length" | "onChange" | "onValueChange" | "onValueComplete" | "autoFocus"
 > & {
+  /** The first slot, for example to focus it. */
+  ref?: React.Ref<HTMLInputElement>;
   className?: string;
   /** The same as `className`, for code written for shadcn/ui. */
   containerClassName?: string;
@@ -50,7 +52,13 @@ function InputOTP({
   /** Focuses the first empty slot when the page loads. */
   autoFocus?: boolean;
 }) {
-  const [key, resetRef] = useFormReset(ref);
+  const root = React.useRef<HTMLDivElement>(null);
+  const [key, resetRef] = useFormReset(root);
+  React.useImperativeHandle(ref, () => root.current!.querySelector("input")!);
+  React.useLayoutEffect(() => {
+    // Base UI only checks the length of its own types of code. This is the input that is sent.
+    if (pattern) (root.current!.nextElementSibling as HTMLInputElement).pattern = `.{${maxLength}}`;
+  }, [key, pattern, maxLength]);
   const slots = React.useMemo(
     () => ({ "aria-label": label, "aria-labelledby": labelledBy, "aria-invalid": invalid, autoFocus }),
     [label, labelledBy, invalid, autoFocus],

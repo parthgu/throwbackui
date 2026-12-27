@@ -132,13 +132,14 @@ function Command({
   );
 }
 
-/** A Command in a Dialog. Open it with state, from a button and from a shortcut. */
+/** A Command in a Dialog. Open it with state, from a button or a shortcut. */
 function CommandDialog({
   title = "Command Palette",
   description = "Search for a command to run...",
   children,
   className,
   showCloseButton = false,
+  closeLabel,
   ...props
 }: Omit<React.ComponentProps<typeof Dialog>, "children"> & {
   /** Names the dialog for screen readers. */
@@ -148,12 +149,14 @@ function CommandDialog({
   className?: string;
   /** Shows a close button in the top corner. */
   showCloseButton?: boolean;
+  /** The name of the close button for screen readers. */
+  closeLabel?: string;
   children: React.ReactNode;
 }) {
   return (
     <Dialog {...props}>
       <DialogContent
-        showCloseButton={showCloseButton}
+        {...{ showCloseButton, closeLabel }}
         className={cn(
           // It keeps its place while the list gets shorter.
           "mt-[12cqh] max-h-[calc(100%-12cqh)] max-w-lg gap-0 self-start overflow-hidden rounded-(--tb-radius-tile) p-0 *:border-0",
@@ -316,6 +319,7 @@ function CommandItem({
   onSelect,
   onClick,
   forceMount = false,
+  ref,
   ...props
 }: Omit<Autocomplete.Item.Props, "className" | "onSelect" | "value"> & {
   className?: string;
@@ -332,6 +336,7 @@ function CommandItem({
 }) {
   const { matches, count } = useCommand();
   const element = React.useRef<HTMLDivElement>(null);
+  React.useImperativeHandle(ref, () => element.current!);
   const [text, setText] = React.useState("");
   const own = value ?? text;
   // The text is only known once the item has been on the page.

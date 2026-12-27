@@ -141,6 +141,8 @@ function Sidebar({
   className,
   children,
   dir,
+  label = "Sidebar",
+  closeLabel = "Close",
   ...props
 }: React.ComponentProps<"div"> & {
   /** The side of the screen. */
@@ -149,6 +151,10 @@ function Sidebar({
   variant?: "sidebar" | "floating" | "inset";
   /** What happens when it closes: it slides away, only the icons stay, or it can't be closed. */
   collapsible?: "offcanvas" | "icon" | "none";
+  /** Names the drawer on phones for screen readers. */
+  label?: string;
+  /** The text of the button that closes the drawer on phones. */
+  closeLabel?: string;
 }) {
   const { isMobile, state, openMobile, setOpenMobile } = useSidebar();
   const panel = React.useRef<HTMLDivElement>(null);
@@ -188,7 +194,7 @@ function Sidebar({
           data-mobile="true"
           className={cn("data-[swipe-axis=x]:w-[min(18rem,85%)] [--inset:0px] [--tb-radius-tile-lg:var(--tb-radius-tile)]", nested)}
         >
-          <DrawerTitle className="sr-only">Sidebar</DrawerTitle>
+          <DrawerTitle className="sr-only">{label}</DrawerTitle>
           <div
             data-slot="sidebar"
             className={cn("flex min-h-0 flex-1 flex-col", className)}
@@ -205,7 +211,7 @@ function Sidebar({
             render={<Button variant="secondary" size="sm" />}
             className="absolute end-2 bottom-2 z-20 not-focus-visible:sr-only"
           >
-            Close
+            {closeLabel}
           </DrawerClose>
         </DrawerContent>
       </Drawer>
@@ -368,7 +374,7 @@ function SidebarSeparator({ className, ...props }: React.ComponentProps<typeof S
     <Separator
       data-slot="sidebar-separator"
       data-sidebar="separator"
-      className={cn("mx-4 w-auto data-[orientation=horizontal]:w-auto", className)}
+      className={cn("mx-4 w-auto", className)}
       {...props}
     />
   );
@@ -602,8 +608,9 @@ function SidebarMenuSkeleton({
       className={cn("flex h-10 items-center gap-3 px-3", className)}
       {...props}
     >
-      {showIcon ? <Skeleton className="size-4 shrink-0 rounded-[4px]" /> : null}
+      {showIcon ? <Skeleton data-sidebar="menu-skeleton-icon" className="size-4 shrink-0 rounded-[4px]" /> : null}
       <Skeleton
+        data-sidebar="menu-skeleton-text"
         className="h-4 group-data-[collapsible=icon]:hidden"
         style={{ width: `${width}%` }}
       />

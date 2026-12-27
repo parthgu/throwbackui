@@ -29,7 +29,7 @@ export default function ComboboxMultiple() {
             {(chosen: string[]) => (
               <>
                 {chosen.map((topic) => (
-                  <ComboboxChip key={topic} aria-label={topic}>
+                  <ComboboxChip key={topic} aria-label={topic} removeLabel={`Remove ${topic}`}>
                     {topic}
                   </ComboboxChip>
                 ))}

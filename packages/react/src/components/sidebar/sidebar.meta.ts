@@ -72,7 +72,7 @@ export default {
     "SidebarInset is the `<main>` of the page. If the page already has one, pass `render={<div />}`.",
     "`isActive` also marks the row with `aria-current=\"page\"`.",
     "A closed sidebar can't be reached with the keyboard. Always include a SidebarTrigger, because SidebarRail only works with the mouse. It says whether the sidebar is open, and gets focus when the shortcut closes the sidebar from the inside.",
-    "On phones it is a dialog, and closes when a link in it is pressed. A Close button at the end shows up when the keyboard reaches it.",
+    "On phones it is a dialog, and closes when a link in it is pressed. A Close button at the end shows up when the keyboard reaches it. `label` names the dialog, and `closeLabel` is the text of the button.",
     "SidebarMenuAction and SidebarGroupAction only have an icon, so they need an `aria-label`.",
   ],
   props: {

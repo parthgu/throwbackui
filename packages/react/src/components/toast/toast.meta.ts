@@ -53,7 +53,7 @@ export default {
     ["Escape", "Closes the toast that has focus."],
   ],
   accessibility: [
-    "The toasts are in a region called Notifications. Screen readers read a new toast without moving focus, and can jump to the region by name.",
+    "The toasts are in a region called Notifications. Change that with `label` on Toaster, and the name of the close buttons with `closeLabel`. Screen readers read a new toast without moving focus, and can jump to the region by name.",
     "Screen readers finish what they are saying before they read a toast. For something urgent, such as a failed payment, add `priority: \"high\"` to interrupt.",
     "The timer stops while the pointer or keyboard focus is on a toast, and while the window is in the background.",
     "The icon is hidden from screen readers, so the title has to make sense alone: \"Couldn't save your changes\", not \"Error\".",

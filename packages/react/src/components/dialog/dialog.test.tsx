@@ -63,3 +63,19 @@ test("fits the part of the page that the keyboard leaves free, but ignores zoom"
   visible.dispatchEvent(new Event("resize"));
   expect(height()).toBe("420px");
 });
+
+test("has an overlay only while it is modal", () => {
+  const example = (modal?: boolean) => (
+    <Dialog open modal={modal}>
+      <DialogContent closeLabel="Schließen">
+        <DialogTitle>Rename</DialogTitle>
+      </DialogContent>
+    </Dialog>
+  );
+  const overlay = () => document.querySelector("[data-slot=dialog-overlay]");
+  const { rerender } = render(example());
+  expect(overlay()).toBeTruthy();
+  expect(screen.getByRole("button", { name: "Schließen" })).toBeTruthy();
+  rerender(example(false));
+  expect(overlay()).toBeNull();
+});

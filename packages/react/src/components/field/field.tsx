@@ -98,6 +98,12 @@ function Field({
   "data-invalid": dataInvalid,
   "data-disabled": dataDisabled,
   invalid,
+  dirty,
+  touched,
+  actionsRef,
+  validate,
+  validationMode,
+  validationDebounceTime,
   disabled,
   ref,
   ...props
@@ -134,7 +140,12 @@ function Field({
       {isChoice ? (
         <FieldPrimitive.Item {...(shared as FieldPrimitive.Item.Props)} />
       ) : (
-        <FieldPrimitive.Root key={key} name={name} invalid={invalid ?? isOn(dataInvalid)} {...shared} />
+        <FieldPrimitive.Root
+          key={key}
+          {...{ name, dirty, touched, actionsRef, validate, validationMode, validationDebounceTime }}
+          invalid={invalid ?? isOn(dataInvalid)}
+          {...shared}
+        />
       )}
     </FieldContext>
   );
