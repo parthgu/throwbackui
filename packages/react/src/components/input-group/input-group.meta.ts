@@ -46,8 +46,8 @@ export default {
     "Pressing an icon or text in an addon focuses the input.",
   ],
   props: {
-    InputGroupInput: [["type", "The kind of text, as on Input."], "disabled"],
-    InputGroupTextarea: [["rows", "The smallest number of rows. It is 3 by default."], "disabled"],
+    InputGroupInput: [["type", "The kind of text, as on Input."], ["disabled", "Disables the input."]],
+    InputGroupTextarea: [["rows", "The smallest number of rows. It is 3 by default."], ["disabled", "Disables the textarea."]],
   },
   shadcn: {
     page: "input-group",

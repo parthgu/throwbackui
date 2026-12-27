@@ -66,7 +66,7 @@ export default {
       ["timeout", "How long a toast stays open, in milliseconds. 0 keeps it open until it is closed."],
       ["limit", "How many toasts show at once. Older ones wait behind them."],
       ["toastManager", "The toast manager to use. The default is the shared `toast`."],
-      "children",
+      ["children", "Your app, if it uses `useToastManager`. The Toaster is then its provider."],
     ],
     Toast: ["toast", "swipeDirection"],
   },

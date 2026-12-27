@@ -23,7 +23,7 @@ export default {
     { name: "flat", title: "Flat", description: "No gloss and no shadow, for a long list of calls." },
   ],
   anatomy: `<Tool>
-  <ToolHeader />
+  <ToolHeader state="output-available" />
   <ToolContent>
     <ToolInput />
     <ToolOutput />
@@ -44,7 +44,10 @@ export default {
     "A change of the state isn't read out by itself. If it matters, say it in the next message or in an element with `role=\"status\"`.",
     "A long input or output scrolls at 256 px, and can have focus then.",
   ],
-  props: { Tool: ["open", "defaultOpen", "onOpenChange", "disabled"] },
+  props: {
+    Tool: ["open", "defaultOpen", "onOpenChange", "disabled"],
+    ToolContent: [["className", "Applies to the content inside the panel. `style`, `ref` and `data-*` go to the panel."]],
+  },
   baseUi: "collapsible",
   related: ["reasoning", "confirmation", "message-scroller", "accordion"],
 } satisfies ComponentMeta;

@@ -53,7 +53,7 @@ export default {
   ],
   props: {
     CommandDialog: ["open", "defaultOpen", "onOpenChange"],
-    CommandInput: ["placeholder", "disabled"],
+    CommandInput: [["placeholder", "A hint shown while the field is empty. It doesn't replace the `label` on Command."], "disabled"],
     CommandItem: ["disabled"],
   },
   shadcn: {

@@ -35,7 +35,18 @@ export default {
     "Inside an element with `role=\"log\"`, set `aria-busy` while the model thinks, so the thoughts aren't read out word by word.",
     "The height isn't animated with reduced motion.",
   ],
-  props: { Reasoning: ["open", "onOpenChange", "disabled"] },
+  props: {
+    Reasoning: [
+      ["open", "The controlled open state. It then doesn't open or close by itself."],
+      ["defaultOpen", "Whether it is open at first. It then stays as it is until the user changes it."],
+      ["onOpenChange", "Called when the user opens or closes it. It isn't called when it opens or closes by itself."],
+      "disabled",
+    ],
+    ReasoningTrigger: [
+      ["getThinkingMessage", "Gives the text of the button. The default says \"Thinking…\" and then how long it took."],
+    ],
+    ReasoningContent: [["className", "Applies to the text inside the panel. `style`, `ref` and `data-*` go to the panel."]],
+  },
   baseUi: "collapsible",
   related: ["tool", "bubble", "message-scroller", "spinner", "accordion"],
 } satisfies ComponentMeta;

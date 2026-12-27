@@ -42,7 +42,7 @@ export default {
   ],
   props: {
     HoverCard: ["open", "defaultOpen", "onOpenChange"],
-    HoverCardTrigger: ["href", "render", "delay", "closeDelay"],
+    HoverCardTrigger: [["href", "The address of the link."], "render", "delay", "closeDelay"],
   },
   shadcn: {
     page: "hover-card",

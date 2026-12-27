@@ -20,7 +20,7 @@ export default {
     { name: "target", title: "Point at an element", description: "Measure the element and pass its position in pixels." },
   ],
   anatomy: `<div className="relative">
-  <AgentCursor>
+  <AgentCursor x="40%" y={120}>
     <AgentCursorLabel />
   </AgentCursor>
 </div>`,

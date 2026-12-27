@@ -21,7 +21,7 @@ export default {
     { name: "indeterminate", title: "Indeterminate", description: "With `value={null}`, a piece of the bar moves through the track." },
     { name: "flat", title: "Flat", description: "A thin line without gloss. Without a visible label it needs an `aria-label`." },
   ],
-  anatomy: `<Progress>
+  anatomy: `<Progress value={40}>
   <ProgressLabel />
   <ProgressValue />
 </Progress>`,

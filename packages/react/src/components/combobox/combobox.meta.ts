@@ -77,7 +77,7 @@ export default {
       "open",
       "onOpenChange",
     ],
-    ComboboxInput: ["placeholder", "disabled"],
+    ComboboxInput: [["placeholder", "A hint shown while the input is empty. It doesn't replace a label."], ["disabled", "Disables the input and its buttons."]],
     ComboboxValue: [["placeholder", "Shown until an option is picked."], ["children", "A function that renders the value."]],
     ComboboxItem: [["value", "The item it stands for, from `items`."], ["disabled", "Disables the option."]],
     ComboboxTrigger: ["render"],

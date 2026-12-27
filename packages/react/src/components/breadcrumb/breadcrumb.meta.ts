@@ -48,7 +48,7 @@ export default {
     "Separators and BreadcrumbEllipsis are hidden from screen readers. A button with an ellipsis needs an `aria-label`.",
   ],
   props: {
-    BreadcrumbLink: ["href", ["render", "Uses another element or component, such as the link of a router."]],
+    BreadcrumbLink: [["href", "The address of the page."], ["render", "Uses another element or component, such as the link of a router."]],
     BreadcrumbSeparator: [["children", "Replaces the arrow."]],
   },
   shadcn: { page: "breadcrumb" },

@@ -9,6 +9,28 @@ description: The changelog and the roadmap.
 
 Until version 1.0, minor versions such as 0.2 can include breaking changes. Patch versions such as 0.1.1 can't. Breaking changes are listed first in the release notes, with upgrade steps.
 
+## What stays the same after 1.0
+
+From version 1.0, these only change in a way that can break your code in a new major version, such as 2.0:
+
+- the import paths, such as `@throwbackui/react/button`, and the names of the shadcn registry items
+- everything a component's file exports, including types
+- the props, their values and their defaults
+- the `data-slot` names, and the data attributes that a docs page mentions
+- the `--tb-*` tokens, and the `tb-*` classes on the [Materials](/docs/handbook/materials) page
+- the CSS variables that a docs page mentions, such as `--inset` on Dialog or `--cell-size` on Calendar
+
+These can change in any version:
+
+- the elements inside a component, their order and their classes
+- colors, sizes, spacing and animations, including the values of the tokens
+- the English texts, and what screen readers read out, when that makes a component easier to use
+- the files in `internal`, and anything else that no docs page mentions
+
+A new major version of React, Tailwind CSS or Base UI can need a new major version of this library. Components that you added with shadcn are your own files, so they only change when you add them again.
+
+## Update a shadcn install
+
 To update components that you added with shadcn, run the same `add` command again. Add `--diff` to preview the changes.
 
 ## Roadmap

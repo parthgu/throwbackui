@@ -81,7 +81,10 @@ export default {
   },
   shadcn: {
     page: "context-menu",
-    differences: ["The parts are those of Dropdown Menu, so both menus always look the same."],
+    differences: [
+      "The parts are those of Dropdown Menu, so both menus always look the same.",
+      "Menus open to `inline-end` instead of `right`, so they also work right to left. `data-side` has that value too. Submenus have an `alignOffset` of -6 and a `sideOffset` of 2.",
+    ],
   },
   baseUi: "context-menu",
   related: ["dropdown-menu", "menubar", "command"],
