@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Bubble, BubbleContent } from "@throwbackui/react/bubble";
 import { Button } from "@throwbackui/react/button";
 import { Card } from "@throwbackui/react/card";
@@ -30,21 +30,23 @@ const conversation = [
 
 export default function MessageScrollerHistory() {
   const [first, setFirst] = useState(6);
+  const viewport = useRef<HTMLDivElement>(null);
+
+  function loadEarlier() {
+    setFirst(first - 3);
+    // The button disappears with the first message, and focus with it.
+    if (first === 3) viewport.current!.focus({ preventScroll: true });
+  }
 
   return (
     <Card className="h-80 w-full max-w-sm gap-0 overflow-hidden p-0">
       <MessageScrollerProvider defaultScrollPosition="end">
         <MessageScroller>
-          <MessageScrollerViewport aria-label="Conversation with Noor">
+          <MessageScrollerViewport ref={viewport} aria-label="Conversation with Noor">
             <MessageScrollerContent className="gap-3">
               {first > 0 ? (
                 <MessageScrollerItem key="earlier">
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    className="self-center"
-                    onClick={() => setFirst(first - 3)}
-                  >
+                  <Button variant="outline" size="sm" className="self-center" onClick={loadEarlier}>
                     Load earlier messages
                   </Button>
                 </MessageScrollerItem>
@@ -52,7 +54,10 @@ export default function MessageScrollerHistory() {
               {conversation.slice(first).map(({ id, text, mine }) => (
                 <MessageScrollerItem key={id} messageId={id}>
                   <Bubble align={mine ? "end" : "start"} variant={mine ? "default" : "secondary"}>
-                    <BubbleContent>{text}</BubbleContent>
+                    <BubbleContent>
+                      <span className="sr-only">{mine ? "You: " : "Noor: "}</span>
+                      {text}
+                    </BubbleContent>
                   </Bubble>
                 </MessageScrollerItem>
               ))}

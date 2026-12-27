@@ -71,12 +71,18 @@ export default function MessageScrollerJump() {
                 {turns.flatMap(({ id, question, answer }) => [
                   <MessageScrollerItem key={id} messageId={id} scrollAnchor>
                     <Bubble align="end">
-                      <BubbleContent>{question}</BubbleContent>
+                      <BubbleContent>
+                        <span className="sr-only">You: </span>
+                        {question}
+                      </BubbleContent>
                     </Bubble>
                   </MessageScrollerItem>,
                   <MessageScrollerItem key={`${id}-answer`} messageId={`${id}-answer`}>
                     <Bubble variant="secondary">
-                      <BubbleContent>{answer}</BubbleContent>
+                      <BubbleContent>
+                        <span className="sr-only">Assistant: </span>
+                        {answer}
+                      </BubbleContent>
                     </Bubble>
                   </MessageScrollerItem>,
                 ])}

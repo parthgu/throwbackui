@@ -10,10 +10,12 @@ const rows = ["Water the plants", "Reply to Jonas", "Book the train"];
 export default function AgentCursorTarget() {
   const list = useRef<HTMLUListElement>(null);
   const [position, setPosition] = useState({ x: 150, y: 24 });
+  const [target, setTarget] = useState("");
 
   function pointAt(index: number) {
     const area = list.current!.getBoundingClientRect();
     const row = list.current!.children[index]!.getBoundingClientRect();
+    setTarget(rows[index]!);
     setPosition({ x: row.width / 2, y: row.top - area.top + row.height / 2 });
   }
 
@@ -35,6 +37,9 @@ export default function AgentCursorTarget() {
             <AgentCursorLabel>Assistant</AgentCursorLabel>
           </AgentCursor>
         </div>
+        <p role="status" className="sr-only">
+          {target && `The assistant points at: ${target}`}
+        </p>
         <div className="flex flex-wrap gap-2">
           {rows.map((row, index) => (
             <Button key={row} variant="secondary" size="sm" onClick={() => pointAt(index)}>

@@ -8,18 +8,19 @@ import { Input } from "@throwbackui/react/input";
 import { CircleAlertIcon } from "lucide-react";
 
 export default function AlertInForm() {
-  const [failed, setFailed] = useState(false);
+  const [failures, setFailures] = useState(0);
 
   return (
     <form
       className="grid w-full max-w-sm gap-5"
       onSubmit={(event) => {
         event.preventDefault();
-        setFailed(true);
+        setFailures(failures + 1);
       }}
     >
-      {failed && (
-        <Alert variant="destructive">
+      {failures > 0 && (
+        // With a new key it is a new element, so it is read out again.
+        <Alert key={failures} variant="destructive">
           <CircleAlertIcon aria-hidden="true" />
           <AlertTitle>You’re not signed in</AlertTitle>
           <AlertDescription>The email or the password is wrong.</AlertDescription>

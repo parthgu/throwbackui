@@ -10,7 +10,6 @@ import {
   Drawer,
   DrawerClose,
   DrawerContent,
-  DrawerDescription,
   DrawerTitle,
 } from "@/registry/throwbackui/ui/drawer";
 import { Input } from "@/registry/throwbackui/ui/input";
@@ -157,8 +156,8 @@ function Sidebar({
   // The shortcut can close it from the inside. What had focus is hidden then.
   React.useEffect(() => {
     const focused = document.activeElement;
-    if (state === "expanded" || !focused || !panel.current?.contains(focused)) return;
-    if (collapsible === "icon" && focused.checkVisibility()) return;
+    if (state === "expanded" || !panel.current?.contains(focused)) return;
+    if (collapsible === "icon" && focused!.checkVisibility()) return;
     document.querySelector<HTMLElement>("[data-slot=sidebar-trigger]")?.focus();
   }, [state, collapsible]);
 
@@ -190,7 +189,6 @@ function Sidebar({
           className={cn("data-[swipe-axis=x]:w-[min(18rem,85%)] [--inset:0px] [--tb-radius-tile-lg:var(--tb-radius-tile)]", nested)}
         >
           <DrawerTitle className="sr-only">Sidebar</DrawerTitle>
-          <DrawerDescription className="sr-only">Displays the mobile sidebar.</DrawerDescription>
           <div
             data-slot="sidebar"
             className={cn("flex min-h-0 flex-1 flex-col", className)}
@@ -584,7 +582,7 @@ function SidebarMenuBadge({ className, ...props }: React.ComponentProps<"div">) 
   );
 }
 
-/** A row that is still loading. */
+/** A row that is loading. */
 function SidebarMenuSkeleton({
   className,
   showIcon = false,

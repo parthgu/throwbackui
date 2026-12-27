@@ -37,7 +37,7 @@ export default {
   accessibility: [
     "When the avatar stands alone, put the person's name in `alt`.",
     "When the name is next to it, use `alt=\"\"` and put `aria-hidden=\"true\"` on the fallback. Otherwise the name is read twice.",
-    "Until the image has loaded, screen readers read the fallback, for example \"M R\". If that matters, put `role=\"img\"` and `aria-label=\"Maya Rao\"` on the Avatar, and leave `alt` empty. The group example does this.",
+    "Until the image has loaded, and when there is none, screen readers read the fallback, for example \"M R\". If that matters, put `role=\"img\"` and `aria-label=\"Maya Rao\"` on the Avatar, and leave `alt` empty. The group example does this.",
     "The dot of AvatarBadge is only a color, so also describe it in nearby text or with `sr-only` text.",
     "The fallback waits 0.3 seconds while an image loads, so it doesn't flash.",
   ],

@@ -48,7 +48,12 @@ export default function PromptInputChat() {
   return (
     <div className="flex h-112 w-full max-w-xl flex-col">
       {/* The newest message stays in view, because the list starts from the bottom. */}
-      <div className="flex min-h-0 flex-1 flex-col-reverse -mx-4 overflow-y-auto px-4 pt-2 pb-6">
+      <div
+        role="region"
+        aria-label="Messages"
+        tabIndex={0}
+        className="flex min-h-0 flex-1 flex-col-reverse -mx-4 overflow-y-auto rounded-(--tb-radius-tile) px-4 pt-2 pb-6 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-tb-ring"
+      >
         <div role="log" aria-label="Chat" aria-busy={status !== "ready"} className="flex flex-col gap-3">
           {messages.map(({ id, from, text }) => (
             <Bubble
@@ -56,7 +61,10 @@ export default function PromptInputChat() {
               align={from === "you" ? "end" : "start"}
               variant={from === "you" ? "default" : "secondary"}
             >
-              <BubbleContent className="whitespace-pre-wrap">{text}</BubbleContent>
+              <BubbleContent className="whitespace-pre-wrap">
+                <span className="sr-only">{from === "you" ? "You: " : "Assistant: "}</span>
+                {text}
+              </BubbleContent>
             </Bubble>
           ))}
         </div>

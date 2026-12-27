@@ -49,7 +49,7 @@ export default {
     "It is a real `<table>`, so screen readers can move by row and column.",
     "Name it with a TableCaption, or with `aria-label` or `aria-labelledby`.",
     "A heading without visible text, such as the one above the actions, needs `sr-only` text.",
-    "When it is too wide, the frame around it can have focus, so it can be scrolled with the keyboard.",
+    "When it is too wide, the frame around it can have focus, so it can be scrolled with the keyboard. It is then a region with the name of the table.",
     "A row isn't a button. Put a link or a button in one of its cells.",
   ],
   shadcn: {

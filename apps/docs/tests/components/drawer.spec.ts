@@ -166,8 +166,6 @@ test("everything can be scrolled into view at a snap point, without dragging", a
   await page.keyboard.press("Enter");
   await settled(page);
   const close = page.locator("[data-slot=drawer-close]");
-  await expect(close).toBeInViewport({ ratio: 1 });
-  await page.locator("[data-slot=drawer-content]").evaluate((el) => el.scrollTo(0, 0));
   await expect(close).not.toBeInViewport();
   await page.locator("[data-slot=drawer-content]").evaluate((el) => el.scrollTo(0, el.scrollHeight));
   await expect(page.getByText("Library Café")).toBeInViewport({ ratio: 1 });

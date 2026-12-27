@@ -29,8 +29,8 @@ export default {
   ],
   keyboard: [
     ["Arrow keys", "Scroll while the area has focus."],
-    ["Page Up, Page Down", "Scroll by one screen."],
-    ["Home, End", "Go to the start or the end."],
+    ["Page Up, Page Down", "Scroll up or down by one screen."],
+    ["Home, End", "Go to the top or the bottom."],
   ],
   accessibility: [
     "It can have focus when there is something to scroll, so it works with the keyboard.",

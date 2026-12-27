@@ -31,7 +31,7 @@ export default {
   ],
   keyboard: [["Enter, Space", "Open or close the text."]],
   accessibility: [
-    "The trigger is a button that says whether the text is open.",
+    "The trigger is a button that says whether the text is open. If the text closes by itself while something in it has focus, focus moves to the trigger.",
     "Inside an element with `role=\"log\"`, set `aria-busy` while the model thinks, so the thoughts aren't read out word by word.",
     "The height isn't animated with reduced motion.",
   ],

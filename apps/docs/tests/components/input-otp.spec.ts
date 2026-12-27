@@ -31,8 +31,9 @@ test("typing moves on, and every key works", async ({ page }) => {
 
 test("the slots are named by the label and by their position", async ({ page }) => {
   await page.goto("/preview/input-otp/basic");
-  await expect(page.getByRole("group", { name: "Code" })).toHaveAccessibleDescription("We sent it to your phone.");
+  await expect(page.getByRole("group", { name: "Code" })).toBeVisible();
   await expect(slots(page).first()).toHaveAccessibleName("Code");
+  await expect(slots(page).first()).toHaveAccessibleDescription("We sent it to your phone.");
   await expect(slots(page).nth(1)).toHaveAccessibleName("Character 2 of 6");
   await page.goto("/preview/input-otp/separator");
   await expect(slots(page).first()).toHaveAccessibleName("Code from your app");
