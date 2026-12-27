@@ -1,5 +1,12 @@
 # @throwbackui/react
 
+## 0.7.2
+
+### Patch Changes
+
+- 4cdee76: The page scrolls on when the pointer is over a Prompt Input, Scroll Area, Message Scroller, Command or Sidebar that can't scroll any further. These boxes stopped it before, in Chrome even when they had nothing to scroll. For a chat that fills the screen, `overscroll-contain` on MessageScrollerViewport brings the old behavior back.
+- ce0d482: To keep a Sidebar inside a part of the page, use `transform-gpu` on the provider instead of `contain-layout`. In Safari, its rows didn't react to the pointer after the page had scrolled. A Sidebar that is as tall as the window isn't affected.
+
 ## 0.7.1
 
 ### Patch Changes
