@@ -1,5 +1,60 @@
 # @throwbackui/react
 
+## 0.8.0
+
+### Minor Changes
+
+- b1343ba: The names and props that 1.0 will keep.
+  
+  Changes that can need an update in your code:
+  
+  - Input OTP: `ref` is now the first slot instead of the element around the slots, as in shadcn/ui. For the element around them, use `ref.current.closest("[data-slot=input-otp]")`.
+  - Input OTP: a code that is too short is no longer valid when you use `pattern`, so the form isn't sent. It already worked this way without a `pattern`.
+  - Prompt Input: a message with an attachment can be sent without text, so `onSubmit` can get an empty string. Check for that if your server needs text.
+  - Dialog: `modal={false}` no longer shows an overlay, because the page behind it can still be used. To keep it, add `<DialogPortal><DialogOverlay className="pointer-events-none" /></DialogPortal>` before DialogContent.
+  - Alert Dialog: the portal and the overlay have the slots `alert-dialog-portal` and `alert-dialog-overlay`. Change CSS or tests that look for `dialog-portal` or `dialog-overlay`.
+  - Alert: children other than an icon, AlertTitle, AlertDescription and AlertAction go below each other in the column of the text. Remove a `col-start-2` you added for that.
+  - Date Picker: `readDate` is no longer exported. It was never documented.
+  - The files that components share are in `internal`, which can't be imported.
+  
+  New props:
+  
+  - For text in other languages: `closeLabel` on DialogContent, DialogFooter, CommandDialog, Sidebar and Toaster, `label` on Sidebar and Toaster, `triggerLabel` and `clearLabel` on ComboboxInput, and `removeLabel` on ComboboxChip.
+  - Date Picker: `open`, `defaultOpen`, `onOpenChange` and `buttonVariant`. `value` and `defaultValue` can be `null`.
+  - Message Scroller and Tool export their types, such as `MessageScrollerScrollOptions` and `ToolState`.
+  
+  Fixes:
+  
+  - A `ref` on CommandItem, VoiceWave or Confirmation no longer breaks it.
+  - Slider and Separator take a size from `className`, such as `w-48` or `self-center`.
+  - `className` is kept together with `render` on AlertDialogCancel, ToolbarInput, NumberFieldGroup, NumberFieldIncrement and NumberFieldDecrement.
+  - Prompt Input: an `id` on the textarea keeps its FieldLabel connected.
+  - Toggle Group: `onValueChange` is typed with every value, and not only with those in `defaultValue`.
+  - Tool: a state it doesn't know, or a BigInt in the output, no longer throws. An empty output shows nothing.
+  - Field: `validate` and `validationMode` on a choice inside a named Field no longer end up in the HTML.
+  - New slots: `toast-icon`, `hover-card-portal`, `window-close`, `window-minimize` and `window-zoom`.
+- 46e4dc8: Fixes for people who use a keyboard or a screen reader:
+  
+  - A form reset no longer takes the focus out of Checkbox, Radio Group, Switch, Slider, Segmented Control, Select, Combobox, Number Field and Input OTP. React resets a form by itself after a form action. A control that names its form with `form` is reset too.
+  - Drawer: with `snapPoints`, everything can be scrolled into view without dragging. The arrow keys scroll a long text as soon as it opens.
+  - Sidebar: the trigger has `aria-expanded` and gets the focus when the shortcut closes the sidebar from the inside. The Close button on phones is visible while it has focus.
+  - Popover: there is a new part, `PopoverClose`. A `modal` popover needs it to keep the keyboard inside.
+  - Toast: closing the last toast gives the focus back, also to someone who reached it with Tab. A toast with only a description has a name.
+  - Command: `data-checked` sets `aria-checked`. Remove hidden text that says the same, or it is read twice.
+  - Input OTP: the help text and error of a Field describe the slots. `aria-labelledby`, and an `aria-label` on the first slot, name the first slot.
+  - Combobox: in a Field, the arrow button is called "Show options" again. A chip is a `group`.
+  - Calendar and Date Picker: the arrow keys follow `DirectionProvider`.
+  - Voice Wave can be named with `aria-labelledby`, and ConfirmationTitle can have an `id`.
+  - Tool: JSON keeps its direction in a right-to-left page.
+  - Message Scroller: the browser no longer logs "ResizeObserver loop completed with undelivered notifications" while text streams in. The text stays in place when something above a new question gets smaller, and Shift + Space stops following a response. The space below a new question is now a bottom margin on the content instead of a minimum height.
+  - Reasoning: when it closes by itself, focus moves from the text to the trigger.
+  - Confirmation: the description describes the group.
+  - Table: a table that scrolls sideways is a region with the name of the table.
+
+### Patch Changes
+
+- edf4565: The included docs have a new page about right-to-left layouts, and say what stays the same after 1.0. The props tables show the values a prop takes, such as the states of Tool, and descriptions that didn't match the code are corrected.
+
 ## 0.7.2
 
 ### Patch Changes
