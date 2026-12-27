@@ -29,6 +29,8 @@ Parts expose their state as data attributes, which you can use as Tailwind varia
 </SegmentedControlItem>
 ```
 
+`className` takes a string. Base UI also accepts a function there, but our parts don't, so use a data attribute instead.
+
 Common ones are `data-checked`, `data-disabled`, `data-highlighted`, `data-popup-open` and `data-invalid`. The [Base UI docs](https://base-ui.com/react/handbook/styling) list them for each part.
 
 ## Style nested parts
