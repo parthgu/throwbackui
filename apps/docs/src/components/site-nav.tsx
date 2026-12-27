@@ -29,7 +29,7 @@ export function SiteNav() {
             <Entry href="/docs/handbook/theming" title="Theming" text="Change colors and corners" />
             <Entry href="/docs/handbook/materials" title="Materials" text="The glass and gloss classes" />
             <Entry href="/docs/frameworks" title="Frameworks" text="Setup for Next.js, Vite and others" />
-            <Entry href="/docs/releases" title="Releases" text="Changelog and roadmap" />
+            <Entry href="/docs/releases" title="Releases" text="What changed in each version" />
           </div>
         </Item>
         <Item name="Components" here={places.Components.test(pathname)}>

@@ -19,7 +19,7 @@ export default function KbdInTooltip() {
         </InputGroupAddon>
       </InputGroup>
       <Tooltip>
-        <TooltipTrigger render={<Button variant="secondary" size="icon" aria-label="Print" />}>
+        <TooltipTrigger render={<Button variant="secondary" size="icon" aria-label="Print" aria-keyshortcuts="Control+P" />}>
           <PrinterIcon />
         </TooltipTrigger>
         <TooltipContent>
