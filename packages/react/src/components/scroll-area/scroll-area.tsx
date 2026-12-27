@@ -20,7 +20,7 @@ function ScrollArea({
     >
       <ScrollAreaPrimitive.Viewport
         data-slot="scroll-area-viewport"
-        className="min-h-0 w-full flex-1 overscroll-contain rounded-[inherit] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-tb-ring"
+        className="min-h-0 w-full flex-1 rounded-[inherit] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-tb-ring"
       >
         {/* Base UI makes this as wide as the longest line, and then nothing inside could be cut off. */}
         <ScrollAreaPrimitive.Content data-slot="scroll-area-content" style={{ minWidth: 0 }}>

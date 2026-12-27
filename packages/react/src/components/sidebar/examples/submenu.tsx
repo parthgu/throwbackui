@@ -36,7 +36,7 @@ export default function SidebarSubmenu() {
   const [open, setOpen] = useState(["Getting started"]);
 
   return (
-    <SidebarProvider className="h-112 min-h-0 overflow-hidden rounded-(--tb-radius-tile) border border-tb-line contain-layout">
+    <SidebarProvider className="h-112 min-h-0 overflow-hidden rounded-(--tb-radius-tile) border border-tb-line transform-gpu">
       <Sidebar>
         <SidebarContent>
           <nav aria-label="Workspace">

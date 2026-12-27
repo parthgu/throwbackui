@@ -60,7 +60,7 @@ export default {
     { text: "Read the state with `useSidebar`, in any component inside the provider.", code: `const { state, open, setOpen, isMobile, openMobile, setOpenMobile, toggleSidebar } = useSidebar();` },
     { text: "Keep the state after a reload. The sidebar saves it in the cookie `sidebar_state`, which a server component can read.", code: `const saved = (await cookies()).get("sidebar_state")?.value;\n\n<SidebarProvider defaultOpen={saved !== "false"}>…</SidebarProvider>` },
     { text: "Hide something while only the icons are shown.", code: `<p className="group-data-[collapsible=icon]:hidden">Version 2.4</p>` },
-    { text: "The sidebar is as tall as the window. To keep it inside a part of the page, give the provider a height and `contain-layout`.", code: `<SidebarProvider className="h-120 min-h-0 overflow-hidden contain-layout">…</SidebarProvider>` },
+    { text: "The sidebar is as tall as the window. To keep it inside a part of the page, give the provider a height and `transform-gpu`.", code: `<SidebarProvider className="h-120 min-h-0 overflow-hidden transform-gpu">…</SidebarProvider>` },
   ],
   keyboard: [
     ["Ctrl + B, Cmd + B", "Opens and closes it. In a rich text editor, the keys still make text bold."],

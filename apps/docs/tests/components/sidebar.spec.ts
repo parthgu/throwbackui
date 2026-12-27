@@ -135,3 +135,14 @@ test("the open page has the system colors in high contrast mode", async ({ page,
   const [other] = await styles(/Sent/);
   expect(other!.backgroundColor).not.toBe(system!.backgroundColor);
 });
+
+// With `contain: layout` on the frame, WebKit looked for the rows where they were before the page scrolled.
+test("in a part of the page, its rows react after the page has scrolled", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/docs/components/sidebar");
+  const row = page.locator("[data-slot=sidebar-menu-button]").filter({ visible: true }).nth(2);
+  await page.evaluate(() => window.scrollTo({ top: 250, behavior: "instant" }));
+  await expect(row).toBeInViewport();
+  await row.hover({ timeout: 5000 });
+  expect(await row.evaluate((element) => element.matches(":hover"))).toBe(true);
+});

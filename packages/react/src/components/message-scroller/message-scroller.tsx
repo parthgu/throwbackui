@@ -336,7 +336,7 @@ function MessageScrollerViewport({
       role="region"
       aria-label="Messages"
       className={cn(
-        "min-h-0 w-full flex-1 overscroll-contain rounded-[inherit] [overflow-anchor:none] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-tb-ring data-pending-scroll:invisible",
+        "min-h-0 w-full flex-1 rounded-[inherit] [overflow-anchor:none] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-tb-ring data-pending-scroll:invisible",
         className,
       )}
       {...props}

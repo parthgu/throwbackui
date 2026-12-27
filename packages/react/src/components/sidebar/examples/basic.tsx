@@ -28,7 +28,7 @@ const folders = [
 export default function SidebarBasic() {
   return (
     // These classes keep it inside the example. Leave them out when it fills the window.
-    <SidebarProvider className="h-112 min-h-0 overflow-hidden rounded-(--tb-radius-tile) border border-tb-line contain-layout">
+    <SidebarProvider className="h-112 min-h-0 overflow-hidden rounded-(--tb-radius-tile) border border-tb-line transform-gpu">
       <Sidebar>
         <SidebarHeader>
           <p className="px-3 pt-2 text-lg font-medium">Harbor Mail</p>
