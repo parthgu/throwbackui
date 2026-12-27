@@ -22,7 +22,7 @@ export default function SidebarVariants() {
   const [variant, setVariant] = useState<"sidebar" | "floating" | "inset">("floating");
 
   return (
-    <SidebarProvider className="h-112 min-h-0 overflow-hidden rounded-(--tb-radius-tile) border border-tb-line contain-layout">
+    <SidebarProvider className="h-112 min-h-0 overflow-hidden rounded-(--tb-radius-tile) border border-tb-line transform-gpu">
       <Sidebar variant={variant}>
         <SidebarHeader>
           <SidebarInput type="search" aria-label="Search notes" placeholder="Search notes" />

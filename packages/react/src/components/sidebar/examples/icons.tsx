@@ -28,7 +28,7 @@ export default function SidebarIcons() {
   return (
     <SidebarProvider
       defaultOpen={false}
-      className="h-112 min-h-0 overflow-hidden rounded-(--tb-radius-tile) border border-tb-line contain-layout"
+      className="h-112 min-h-0 overflow-hidden rounded-(--tb-radius-tile) border border-tb-line transform-gpu"
     >
       <Sidebar collapsible="icon">
         <SidebarContent>
