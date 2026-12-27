@@ -146,3 +146,28 @@ test("in a part of the page, its rows react after the page has scrolled", async 
   await row.hover({ timeout: 5000 });
   expect(await row.evaluate((element) => element.matches(":hover"))).toBe(true);
 });
+
+test("the button says whether it is open, and gets the focus that the shortcut would hide", async ({ page }) => {
+  await page.setViewportSize({ width: 1200, height: 800 });
+  await page.goto("/preview/sidebar/basic");
+  const trigger = page.locator("[data-slot=sidebar-trigger]");
+  await expect(trigger).toHaveAttribute("aria-expanded", "true");
+  await page.locator("[data-slot=sidebar-menu-button]").nth(1).focus();
+  await page.keyboard.press("Control+b");
+  await expect(trigger).toHaveAttribute("aria-expanded", "false");
+  await expect(trigger).toBeFocused();
+});
+
+test("the Close button of the drawer shows when the keyboard reaches it", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await page.goto("/preview/sidebar/basic");
+  await page.locator("[data-slot=sidebar-trigger]").focus();
+  await page.keyboard.press("Enter");
+  const close = page.getByRole("button", { name: "Close", exact: true });
+  await expect(close).toHaveCount(1);
+  expect((await close.boundingBox())!.width).toBeLessThanOrEqual(1);
+  await page.keyboard.press("Shift+Tab");
+  await expect(close).toBeFocused();
+  expect((await close.boundingBox())!.height).toBeGreaterThanOrEqual(24);
+  await expect(close).toBeInViewport({ ratio: 1 });
+});

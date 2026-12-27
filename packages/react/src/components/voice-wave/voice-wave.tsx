@@ -67,9 +67,7 @@ function VoiceWave({
       data-active={active ? "" : undefined}
       data-variant={variant}
       data-moving={active && !stream && level === undefined ? "" : undefined}
-      role={label ? "img" : undefined}
-      aria-label={label}
-      aria-hidden={label ? undefined : true}
+      {...(label || props["aria-labelledby"] ? { role: "img", "aria-label": label } : { "aria-hidden": true })}
       className={cn("group/voice-wave flex h-10 w-fit items-center gap-[3px]", className)}
       style={{ "--level": Math.min(1, Math.max(0, level ?? 0)), ...style } as React.CSSProperties}
       {...props}

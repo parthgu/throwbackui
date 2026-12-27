@@ -347,6 +347,7 @@ function CommandItem({
     <Autocomplete.Item
       ref={element}
       data-slot="command-item"
+      aria-checked={props["data-checked"]}
       value={own}
       onClick={(event) => {
         onClick?.(event);

@@ -86,3 +86,19 @@ test("shows the focus ring, and its edges are at least 3:1", async ({ page }) =>
   await page.goto("/preview/input-otp/disabled");
   expect(await edgeContrast(slots(page).first())).toBeGreaterThanOrEqual(3);
 });
+
+test("a code that is too short or wrong says so in the slot that has focus", async ({ page }) => {
+  await page.goto("/preview/input-otp/form");
+  const slots = page.locator("[data-slot=input-otp-slot]");
+  await expect(slots.first()).toHaveAccessibleDescription("In this example it is 2468.");
+  await slots.first().focus();
+  await page.keyboard.type("12");
+  await page.keyboard.press("Enter");
+  await expect(page.getByText("Enter all 4 digits.")).toBeVisible();
+  await expect(slots.first()).toBeFocused();
+  await expect(slots.first()).toHaveAccessibleDescription(/Enter all 4 digits\./);
+  await page.keyboard.type("1111");
+  await page.keyboard.press("Enter");
+  await expect(page.locator("[data-slot=field-error][role=alert]")).toHaveText("That PIN is wrong. Try again.");
+  await expect(page.locator("[data-slot=input-otp-slot]:focus")).toHaveAccessibleDescription(/That PIN is wrong/);
+});

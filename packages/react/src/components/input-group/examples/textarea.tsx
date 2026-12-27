@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import {
   InputGroup,
   InputGroupAddon,
@@ -14,10 +14,18 @@ const limit = 280;
 
 export default function InputGroupWithTextarea() {
   const [text, setText] = useState("");
+  const textarea = useRef<HTMLTextAreaElement>(null);
+
+  function send() {
+    setText("");
+    // The button is disabled now, so it can't keep the focus.
+    textarea.current?.focus();
+  }
 
   return (
     <InputGroup className="max-w-sm">
       <InputGroupTextarea
+        ref={textarea}
         aria-label="Comment"
         placeholder="Write a comment"
         maxLength={limit}
@@ -31,7 +39,7 @@ export default function InputGroupWithTextarea() {
         <InputGroupText className="ms-auto text-sm tabular-nums">
           {limit - text.length} left
         </InputGroupText>
-        <InputGroupButton size="sm" variant="default" disabled={!text.trim()} onClick={() => setText("")}>
+        <InputGroupButton size="sm" variant="default" disabled={!text.trim()} onClick={send}>
           Comment
         </InputGroupButton>
       </InputGroupAddon>

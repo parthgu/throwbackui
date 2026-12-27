@@ -6,18 +6,28 @@ import { DownloadIcon } from "lucide-react";
 
 export default function ButtonLoading() {
   const [loading, setLoading] = useState(false);
+  const [status, setStatus] = useState("");
 
   return (
-    <Button
-      variant="secondary"
-      loading={loading}
-      onClick={() => {
-        setLoading(true);
-        setTimeout(() => setLoading(false), 2000);
-      }}
-    >
-      <DownloadIcon />
-      Download
-    </Button>
+    <>
+      <Button
+        variant="secondary"
+        loading={loading}
+        onClick={() => {
+          setLoading(true);
+          setStatus("Downloading");
+          setTimeout(() => {
+            setLoading(false);
+            setStatus("Downloaded");
+          }, 2000);
+        }}
+      >
+        <DownloadIcon />
+        Download
+      </Button>
+      <span role="status" className="sr-only">
+        {status}
+      </span>
+    </>
   );
 }

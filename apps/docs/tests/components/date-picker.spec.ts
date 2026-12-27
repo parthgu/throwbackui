@@ -388,3 +388,12 @@ for (const timezoneId of ["Pacific/Kiritimati", "Pacific/Pago_Pago", "America/Sa
     await context.close();
   });
 }
+
+for (const example of ["basic", "range", "birthday"]) {
+  test(`${example} announces what is wrong after the focus has moved on`, async ({ page }) => {
+    await page.goto(`/preview/date-picker/${example}`);
+    await page.locator("[data-slot=date-picker-input]").first().fill("hello");
+    await page.keyboard.press("Tab");
+    await expect(page.locator("[data-slot=field-error][role=alert]")).toContainText(/\w/);
+  });
+}

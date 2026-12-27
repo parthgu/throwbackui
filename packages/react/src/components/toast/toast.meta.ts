@@ -57,6 +57,7 @@ export default {
     "Screen readers finish what they are saying before they read a toast. For something urgent, such as a failed payment, add `priority: \"high\"` to interrupt.",
     "The timer stops while the pointer or keyboard focus is on a toast, and while the window is in the background.",
     "The icon is hidden from screen readers, so the title has to make sense alone: \"Couldn't save your changes\", not \"Error\".",
+    "Focus goes back to where it was when the last toast is closed with the keyboard.",
     "A toast can be swiped away in any direction. The close button does the same.",
     "On a phone they appear along the top, so they don't cover buttons at the bottom of the screen or end up behind the keyboard.",
   ],

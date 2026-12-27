@@ -126,3 +126,24 @@ test("reduced motion turns the fade off", async ({ page }) => {
   await page.getByRole("button").click();
   await expect(page.getByRole("dialog")).toHaveCSS("transition-property", "none");
 });
+
+test("a modal one keeps the keyboard inside", async ({ page, browserName }) => {
+  test.skip(browserName === "webkit", "Safari only tabs to buttons when a system setting is on.");
+  await page.goto("/preview/popover/modal");
+  const trigger = page.getByRole("button", { name: "Share" });
+  await trigger.focus();
+  await page.keyboard.press("Enter");
+  const panel = page.getByRole("dialog", { name: "Share this album" });
+  const cancel = panel.getByRole("button", { name: "Cancel" });
+  const create = panel.getByRole("button", { name: "Create link" });
+  await expect(cancel).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(create).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(cancel).toBeFocused();
+  await page.keyboard.press("Shift+Tab");
+  await expect(create).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(panel).toBeHidden();
+  await expect(trigger).toBeFocused();
+});

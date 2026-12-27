@@ -18,6 +18,7 @@ const glass =
 const ConfirmationContext = React.createContext<{
   answer: Answer;
   titleId: string;
+  setTitleId: (id?: string) => void;
   root: React.RefObject<HTMLDivElement | null>;
 } | null>(null);
 
@@ -46,14 +47,15 @@ function Confirmation({
     | "output-error"
     | "output-denied";
 }) {
-  const titleId = React.useId();
+  const ownId = React.useId();
+  const [titleId = ownId, setTitleId] = React.useState<string>();
   const root = React.useRef<HTMLDivElement>(null);
   if (!approval || state?.startsWith("input")) return null;
 
   const denied = approval.approved === false || state === "output-denied";
   const answer = denied ? "rejected" : approval.approved ? "accepted" : "requested";
   return (
-    <ConfirmationContext value={{ answer, titleId, root }}>
+    <ConfirmationContext value={{ answer, titleId, setTitleId, root }}>
       <div
         ref={root}
         data-slot="confirmation"
@@ -73,8 +75,9 @@ function Confirmation({
 }
 
 /** The question, and later the answer. It names the group for screen readers. */
-function ConfirmationTitle({ className, children, ...props }: React.ComponentProps<"div">) {
-  const { titleId, answer } = useConfirmation();
+function ConfirmationTitle({ className, children, id, ...props }: React.ComponentProps<"div">) {
+  const { titleId, setTitleId, answer } = useConfirmation();
+  React.useLayoutEffect(() => setTitleId(id), [id, setTitleId]);
   return (
     <div
       id={titleId}

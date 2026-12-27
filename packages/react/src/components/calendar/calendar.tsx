@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { useDirection } from "@base-ui/react/direction-provider";
 import { cn } from "cn";
 import {
   DayPicker,
@@ -35,8 +36,10 @@ function Calendar({
   labels,
   components,
   today,
+  dir,
   ...props
 }: CalendarProps) {
+  const direction = useDirection();
   const inBrowser = React.useSyncExternalStore(noChanges, () => true, () => false);
   const defaults = getDefaultClassNames();
   const navButton = cn(
@@ -53,6 +56,8 @@ function Calendar({
         className,
       )}
       captionLayout={captionLayout}
+      // Otherwise the arrow keys would only follow the prop, and not the page.
+      dir={dir ?? (direction === "rtl" ? direction : undefined)}
       locale={locale}
       // A page built last week has last week's today in it, so the dot waits for the browser.
       today={today ?? (inBrowser || !(props.month ?? props.defaultMonth) ? undefined : new Date(0))}

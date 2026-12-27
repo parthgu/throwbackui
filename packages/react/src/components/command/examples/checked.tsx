@@ -29,7 +29,6 @@ export default function CommandChecked() {
               }
             >
               {label}
-              {isChosen ? <span className="sr-only">, added</span> : null}
             </CommandItem>
           );
         })}

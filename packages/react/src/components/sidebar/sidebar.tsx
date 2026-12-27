@@ -152,6 +152,15 @@ function Sidebar({
   collapsible?: "offcanvas" | "icon" | "none";
 }) {
   const { isMobile, state, openMobile, setOpenMobile } = useSidebar();
+  const panel = React.useRef<HTMLDivElement>(null);
+
+  // The shortcut can close it from the inside. What had focus is hidden then.
+  React.useEffect(() => {
+    const focused = document.activeElement;
+    if (state === "expanded" || !focused || !panel.current?.contains(focused)) return;
+    if (collapsible === "icon" && focused.checkVisibility()) return;
+    document.querySelector<HTMLElement>("[data-slot=sidebar-trigger]")?.focus();
+  }, [state, collapsible]);
 
   if (collapsible === "none") {
     return (
@@ -194,7 +203,12 @@ function Sidebar({
           >
             {children}
           </div>
-          <DrawerClose className="sr-only">Close</DrawerClose>
+          <DrawerClose
+            render={<Button variant="secondary" size="sm" />}
+            className="absolute end-2 bottom-2 z-20 not-focus-visible:sr-only"
+          >
+            Close
+          </DrawerClose>
         </DrawerContent>
       </Drawer>
     );
@@ -202,6 +216,7 @@ function Sidebar({
 
   return (
     <div
+      ref={panel}
       className="group peer hidden md:block"
       data-state={state}
       data-collapsible={state === "collapsed" ? collapsible : ""}
@@ -242,9 +257,10 @@ function Sidebar({
 
 /** Opens and closes the sidebar. */
 function SidebarTrigger({ onClick, children, ...props }: React.ComponentProps<typeof Button>) {
-  const { toggleSidebar } = useSidebar();
+  const { toggleSidebar, isMobile, open, openMobile } = useSidebar();
   return (
     <Button
+      aria-expanded={isMobile ? openMobile : open}
       data-sidebar="trigger"
       data-slot="sidebar-trigger"
       variant="ghost"
@@ -393,7 +409,7 @@ function SidebarGroupLabel({ className, render, ...props }: useRender.ComponentP
     props: mergeProps<"div">(
       {
         className: cn(
-          "flex h-8 shrink-0 items-center truncate px-3 text-sm text-tb-ink-muted transition-[margin,opacity] duration-200 ease-out group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:opacity-0 motion-reduce:transition-none",
+          "flex h-8 shrink-0 items-center truncate px-3 text-sm text-tb-ink-muted transition-[margin,opacity,visibility] duration-200 ease-out group-data-[collapsible=icon]:invisible group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:opacity-0 motion-reduce:transition-none",
           className,
         ),
       },

@@ -40,6 +40,7 @@ export default {
     "Changing the month is announced.",
     "Pass an `aria-label` that says what the date is for when a page has more than one calendar.",
     "Without a locale, the screen reader text is in English. A locale from `react-day-picker/locale` brings its own.",
+    "On a right to left page, wrap your app in Base UI's `DirectionProvider` or set `dir`, so the left and right arrow keys follow the page.",
     "The arrow keys skip disabled days. Explain nearby why they are disabled.",
   ],
   props: {

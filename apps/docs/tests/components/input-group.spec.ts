@@ -72,3 +72,12 @@ test("a row of buttons wraps when the text is large", async ({ page }) => {
   ];
   expect(button.x + button.width).toBeLessThan(box.x + box.width);
 });
+
+test("sending a comment moves the focus back to the text", async ({ page }) => {
+  await page.goto("/preview/input-group/textarea");
+  await page.getByRole("textbox", { name: "Comment" }).fill("Looks good");
+  await page.getByRole("button", { name: "Comment" }).focus();
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("textbox", { name: "Comment" })).toBeFocused();
+  await expect(page.getByRole("textbox", { name: "Comment" })).toHaveValue("");
+});

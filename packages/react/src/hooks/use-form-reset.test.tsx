@@ -183,3 +183,59 @@ test("a reset puts a Combobox back", async () => {
   await reset();
   expect([input(), sent()]).toEqual(["Lima", "city=Lima"]);
 });
+
+test.each([
+  ["checkbox", "[role=checkbox]", 0, <Checkbox name="a" aria-label="A" />],
+  ["switch", "[role=switch]", 0, <Switch name="a" aria-label="A" />],
+  ["radio", "[role=radio]", 1, <RadioGroup name="a" defaultValue="x"><RadioGroupItem value="x" aria-label="X" /><RadioGroupItem value="y" aria-label="A" /></RadioGroup>],
+  ["segmented control", "[role=radio]", 1, <SegmentedControl name="a" defaultValue="x"><SegmentedControlItem value="x">X</SegmentedControlItem><SegmentedControlItem value="y">A</SegmentedControlItem></SegmentedControl>],
+  ["slider", "[type=range]", 0, <Slider name="a" defaultValue={40} aria-label="A" />],
+  ["select", "[role=combobox]", 0, <Select name="a"><SelectTrigger aria-label="A"><SelectValue /></SelectTrigger></Select>],
+  ["number field", "[data-slot=number-field-input]", 0, <NumberField name="a"><NumberFieldInput aria-label="A" /></NumberField>],
+  ["input otp", "[data-slot=input-otp-slot]", 0, <InputOTP name="a" maxLength={2} aria-label="B"><InputOTPSlot /><InputOTPSlot aria-label="A" /></InputOTP>],
+  ["combobox", "[role=combobox]", 0, <Combobox name="a" items={["x"]}><ComboboxInput aria-label="A" /></Combobox>],
+])("a reset keeps the focus on a %s", async (_, at, index, control) => {
+  const { reset } = setup(<><input aria-label="Other" />{control}</>);
+  const find = () => document.querySelectorAll<HTMLElement>(at)[index]!;
+  const before = find();
+  act(() => before.focus());
+  expect(document.activeElement).toBe(before);
+  await reset();
+  expect(before.isConnected).toBe(false);
+  expect(document.activeElement).toBe(find());
+});
+
+test("a reset leaves the focus where it is when that is somewhere else", async () => {
+  const { reset } = setup(<><input aria-label="Other" /><Checkbox name="a" aria-label="A" /></>);
+  act(() => screen.getByLabelText("Other").focus());
+  await reset();
+  expect(document.activeElement).toBe(screen.getByLabelText("Other"));
+});
+
+test("a control outside the form is reset with it", async () => {
+  render(
+    <>
+      <form id="far" />
+      <Checkbox form="far" name="a" aria-label="A" />
+      <Switch form="far" name="b" aria-label="B" />
+      <RadioGroup form="far" name="c" defaultValue="x">
+        <RadioGroupItem value="x" aria-label="X" />
+        <RadioGroupItem value="y" aria-label="Y" />
+      </RadioGroup>
+      <Slider form="far" name="d" defaultValue={40} aria-label="D" />
+    </>,
+  );
+  const form = document.querySelector("form")!;
+  const sent = () => [...new FormData(form)].map((entry) => entry.join("=")).join("&");
+  const before = sent();
+  const user = userEvent.setup();
+  for (const [role, name] of [["checkbox", "A"], ["switch", "B"], ["radio", "Y"]] as const) {
+    await user.click(screen.getByRole(role, { name }));
+  }
+  expect(sent()).not.toBe(before);
+  await act(async () => {
+    form.reset();
+    await new Promise((done) => setTimeout(done, 5));
+  });
+  expect(sent()).toBe(before);
+});

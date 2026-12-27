@@ -1,11 +1,12 @@
 import { DatePicker } from "@throwbackui/react/date-picker";
-import { Field, FieldLabel } from "@throwbackui/react/field";
+import { Field, FieldError, FieldLabel } from "@throwbackui/react/field";
 
 export default function DatePickerBasic() {
   return (
-    <Field className="max-w-xs">
+    <Field validationMode="onBlur" className="max-w-xs">
       <FieldLabel>Due date</FieldLabel>
       <DatePicker name="due" />
+      <FieldError role="alert" />
     </Field>
   );
 }
