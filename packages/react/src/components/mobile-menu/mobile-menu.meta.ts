@@ -49,6 +49,7 @@ export default {
     "It is a modal dialog, so the page behind it can't be reached or scrolled while it is open.",
     "`MobileMenuTitle` is the accessible name of the menu. Every menu needs one. Add `className=\"sr-only\"` if you don't want to show it.",
     "Put a `MobileMenuClose` in the header. Phones have no Escape key, so screen reader users need it to leave the menu.",
+    "A MobileMenuTile closes the menu when it is pressed. Its slot is `tile`, as in Tile.",
     "The trigger and the close button need an `aria-label` if they only show an icon.",
   ],
   props: {
@@ -59,11 +60,11 @@ export default {
     ],
     MobileMenuTrigger: [["render", "The button to use, such as `<Button size=\"icon\" />`."]],
     MobileMenuContent: [
-      ["initialFocus", "The element that gets focus when the menu opens. By default it is the first one."],
+      ["initialFocus", "The element that gets focus when the menu opens. By default it is the first button, and the menu itself on touch screens."],
       ["finalFocus", "The element that gets focus when it closes. By default it is the trigger."],
     ],
     MobileMenuClose: [["render", "The button to use, such as `<Button size=\"icon\" />`."]],
-    MobileMenuTile: [["render", "The link to use, such as `<a href=\"/hours\" />`. Without it, the tile is a button."]],
+    MobileMenuTile: [["render", "The link to use, such as `<a href=\"/hours\" />`. Without it, the tile is a button. A component that renders a button needs its own `type=\"button\"` and `disabled`."]],
   },
   baseUi: "dialog",
   related: ["tile", "button", "dropdown-menu", "dialog", "drawer", "sidebar", "tabs"],

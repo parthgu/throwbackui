@@ -49,7 +49,7 @@ export default {
   ],
   accessibility: [
     "It has the role `alertdialog`, so screen readers read the title and the description when it opens. Always include both.",
-    "Focus starts on the first button. Put AlertDialogCancel first, so pressing Enter by accident changes nothing.",
+    "Focus starts on the first button. Put AlertDialogCancel first, so pressing Enter by accident changes nothing. On touch screens, and when only buttons follow a long text, it starts on the panel.",
     "Clicking outside doesn't close it. Always include an AlertDialogCancel, because phones have no Escape key.",
     "The page behind it can't be scrolled, clicked or read until it closes.",
   ],

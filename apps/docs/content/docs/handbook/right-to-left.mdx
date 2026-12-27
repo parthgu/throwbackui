@@ -1,0 +1,45 @@
+---
+title: Right to Left
+description: Use the components in Arabic, Hebrew, Persian and other languages that run from right to left.
+---
+
+Set `dir="rtl"` on the `<html>` element, and wrap your app in Base UI's `DirectionProvider`:
+
+```tsx
+import { DirectionProvider } from "@base-ui/react/direction-provider";
+
+<html lang="ar" dir="rtl">
+  <body>
+    <DirectionProvider direction="rtl">{children}</DirectionProvider>
+  </body>
+</html>
+```
+
+You need both. `dir` mirrors the layout. `DirectionProvider` turns the arrow keys around, places popups on the other side, and changes the direction of a Slider. A right-to-left layout with only `dir` looks right, but the left arrow key moves to the right.
+
+## Part of a page
+
+Put `dir` and `DirectionProvider` around that part. Popups are added at the end of the page, outside the part, so also set `dir` on the content:
+
+```tsx
+<div dir="rtl">
+  <DirectionProvider direction="rtl">
+    <DropdownMenu>
+      <DropdownMenuTrigger render={<Button variant="secondary" />}>ملف</DropdownMenuTrigger>
+      <DropdownMenuContent dir="rtl">…</DropdownMenuContent>
+    </DropdownMenu>
+  </DirectionProvider>
+</div>
+```
+
+## Sidebar
+
+A [Sidebar](/docs/components/sidebar) stays on the side you give it. Use `side="right"` in a right-to-left layout.
+
+## Texts
+
+Some components have English texts of their own, such as the name of a close button. Each one can be replaced with a prop, such as `closeLabel` on [Dialog](/docs/components/dialog) or `messages` on [Date Picker](/docs/components/date-picker). Calendar and Date Picker take a `locale` from `react-day-picker/locale`.
+
+## Your own classes
+
+Use `ms-*`, `pe-*`, `start-*` and `text-start` instead of `ml-*`, `pr-*`, `left-*` and `text-left`, so your styles are mirrored too.

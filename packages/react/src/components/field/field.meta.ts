@@ -67,7 +67,7 @@ export default {
     differences: [
       "Labels, help text and errors are linked to the control automatically. Setting `htmlFor`, `id` and `aria-invalid` yourself still works.",
       "Field takes `name`, `validate` and the other props of Base UI's Field. An empty FieldError then shows the message automatically.",
-      "`data-invalid` and `data-disabled` on Field also reach the control, so you only have to set them once.",
+      "`data-invalid` and `data-disabled` on Field also reach the control, so you only have to set them once. In the HTML they have no value, so write `data-invalid:` instead of `data-[invalid=true]:`.",
       "Field has no `role=\"group\"`, and a FieldError inside a Field has no `role=\"alert\"`, because screen readers would announce the message twice.",
     ],
   },

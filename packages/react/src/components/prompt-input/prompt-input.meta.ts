@@ -23,7 +23,7 @@ export default {
   ],
   anatomy: `<PromptInput>
   <PromptInputAttachments>
-    <PromptInputAttachment />
+    <PromptInputAttachment name="plan.pdf" />
   </PromptInputAttachments>
   <PromptInputTextarea />
   <PromptInputFooter>

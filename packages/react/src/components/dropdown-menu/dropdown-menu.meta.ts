@@ -88,7 +88,7 @@ export default {
     page: "dropdown-menu",
     differences: [
       "The menu is as wide as its longest item, and at least as wide as its button. In shadcn/ui it is exactly as wide as the button.",
-      "Submenus open to `inline-end` instead of `right`, so they also work right to left.",
+      "Submenus open to `inline-end` instead of `right`, so they also work right to left. They have an `alignOffset` of -6 and a `sideOffset` of 2.",
     ],
   },
   baseUi: "menu",

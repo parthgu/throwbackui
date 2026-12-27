@@ -55,6 +55,14 @@ export default {
       ["href", "The address of the page. Without it, the link is disabled."],
       ["render", "Uses another element or component, such as the link of a router."],
     ],
+    PaginationPrevious: [
+      ["href", "The address of the page before. Without it, the link is disabled."],
+      ["render", "Uses another element or component, such as the link of a router."],
+    ],
+    PaginationNext: [
+      ["href", "The address of the page after. Without it, the link is disabled."],
+      ["render", "Uses another element or component, such as the link of a router."],
+    ],
   },
   shadcn: {
     page: "pagination",
@@ -63,6 +71,7 @@ export default {
       "A link without an `href` is disabled.",
       "The open page is blue.",
       "PaginationLink has a `render` prop.",
+      "`data-active` has no value, so write `data-active:` instead of `data-[active=true]:`.",
     ],
   },
   related: ["table", "button", "breadcrumb"],

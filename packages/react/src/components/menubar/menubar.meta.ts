@@ -86,6 +86,7 @@ export default {
     page: "menubar",
     differences: [
       "It has a `variant`. The flat one has no background.",
+      "MenubarContent has an `alignOffset` of 0 and a `sideOffset` of 10.",
       "The bar wraps when the screen is too narrow for it.",
     ],
   },

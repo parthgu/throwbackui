@@ -73,13 +73,13 @@ export default {
     "`isActive` also marks the row with `aria-current=\"page\"`.",
     "A closed sidebar can't be reached with the keyboard. Always include a SidebarTrigger, because SidebarRail only works with the mouse. It says whether the sidebar is open, and gets focus when the shortcut closes the sidebar from the inside.",
     "On phones it is a dialog, and closes when a link in it is pressed. A Close button at the end shows up when the keyboard reaches it. `label` names the dialog, and `closeLabel` is the text of the button.",
-    "SidebarMenuAction and SidebarGroupAction only have an icon, so they need an `aria-label`.",
+    "SidebarMenuAction and SidebarGroupAction only have an icon, so they need an `aria-label`. So does a SidebarTrigger with an icon of your own.",
   ],
   props: {
     Sidebar: [["dir", "Set it to `rtl` in a right-to-left layout, together with `side=\"right\"`."]],
     SidebarInset: [["render", "Uses another element, for a page that already has a `<main>`."]],
     SidebarMenuButton: [["render", "Makes it another element, for example a link: `render={<a href=\"/inbox\" />}`."]],
-    SidebarMenuSubButton: ["href", ["render", "Uses another element or component, such as the link of a router."]],
+    SidebarMenuSubButton: [["href", "The address of the page."], ["render", "Uses another element or component, such as the link of a router."]],
   },
   shadcn: {
     page: "sidebar",

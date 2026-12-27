@@ -59,6 +59,7 @@ export default {
       "The page scrolls smoothly to a new `scrollAnchor` row, unless the user prefers reduced motion.",
       "At either end of the list, scrolling continues on the page. Add `overscroll-contain` to the viewport to turn that off.",
       "There is no `spacerClassName` and no `data-autoscrolling`. The space below a new question is a bottom margin on the content.",
+      "`data-pending-scroll` is only on the viewport. In a function for `render`, the state of MessageScrollerButton is that of Button.",
       "Rows outside the viewport are rendered normally, because `content-visibility` would cut off the shadows of bubbles.",
     ],
   },

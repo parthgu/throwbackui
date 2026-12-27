@@ -42,7 +42,7 @@ export default {
     "The fallback waits 0.3 seconds while an image loads, so it doesn't flash.",
   ],
   props: {
-    AvatarImage: ["src", "alt", ["keepMounted", "Keeps the picture in the page while it loads. Turn it off to add it only once it has loaded."], "onLoadingStatusChange"],
+    AvatarImage: [["src", "The address of the picture."], ["alt", "Describes the picture. Leave it empty if the name is next to it."], ["keepMounted", "Keeps the picture in the page while it loads. Turn it off to add it only once it has loaded."], "onLoadingStatusChange"],
     AvatarFallback: ["delay"],
   },
   shadcn: {

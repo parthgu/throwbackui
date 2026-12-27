@@ -10,7 +10,14 @@ A pull request that changes the package adds a changeset, which says what change
 pnpm changeset
 ```
 
-While the version is below 1.0, a `minor` can break things and a `patch` can't.
+While the version is below 1.0, a `minor` can break things and a `patch` can't. From 1.0, only a `major` can.
+
+A change breaks things when it removes, renames or changes the meaning of something people can rely on. The [Releases page](https://throwbackui.com/docs/releases) lists what that is, and it is the only definition:
+
+- **Covered:** import paths and registry items, exported names and types, props with their values and defaults, `data-slot` names, the data attributes and CSS variables that a docs page mentions, `--tb-*` tokens, and the `tb-*` classes on the Materials page.
+- **Not covered:** the elements inside a component and their classes, the look and the values of the tokens, the English texts, `internal`, and anything no docs page mentions.
+
+Something new is a `minor`, and so is a visible change of the look. A fix is a `patch`, also when a wrong behavior was in the way of someone's code. A changeset for a breaking change says how to update.
 
 ## A release
 

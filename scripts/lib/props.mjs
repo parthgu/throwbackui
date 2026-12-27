@@ -8,7 +8,8 @@ import { SyntaxKind } from "typescript/ast";
 import { root } from "./components.mjs";
 
 const ours = "/packages/react/src/components/";
-const noTruncation = 1; // TypeFormatFlags.NoTruncation
+// TypeFormatFlags.NoTruncation, and InTypeAlias, which writes out what a named type stands for.
+const [noTruncation, spelledOut] = [1, 1 | (1 << 23)];
 
 export function readProps(components) {
   const api = new API({ cwd: root });
@@ -32,6 +33,11 @@ function partsOf(component, { program, checker }) {
     .split(",")
     .map((name) => name.trim())
     .filter((name) => /^[A-Z]/.test(name));
+
+  // A default that is a function of the file itself says nothing to a reader.
+  const privates = new Set(
+    [...text.matchAll(/^function (\w+)/gm)].map(([, name]) => name).filter((name) => !exported.includes(name)),
+  );
 
   for (const part of Object.keys(component.props ?? {})) {
     if (!names.includes(part)) throw new Error(`${component.name} has no part called ${part}.`);
@@ -75,19 +81,25 @@ function partsOf(component, { program, checker }) {
       if (!listed && ["className", "children", "ref"].includes(symbol.name)) return [];
       if (!own && !listed && !(symbol.name in defaults)) return [];
       const optional = partialTypes.has(symbol.name) || Boolean(symbol.flags & 16777216); // SymbolFlags.Optional
-      const types = (partialTypes.get(symbol.name) ?? [symbol]).map((one) =>
-        tidy(checker.typeToString(checker.getTypeOfSymbol(one), node, noTruncation), optional),
-      );
+      const types = (partialTypes.get(symbol.name) ?? [symbol]).map((one) => {
+        const full = checker.getTypeOfSymbol(one);
+        const type = optional ? checker.getNonNullableType(full) : full;
+        // Nobody can look up a name like ToolState, so show the words it allows.
+        const words = type.isUnionType() && type.getTypes().every((member) => member.isStringLiteralType());
+        return tidy(checker.typeToString(words ? type : full, node, words ? spelledOut : noTruncation), optional);
+      });
       return [
         {
           name: symbol.name,
           type: [...new Set(types)].filter((text) => text !== "undefined").join(" | "),
-          default: defaults[symbol.name],
+          default: privates.has(defaults[symbol.name]) ? undefined : defaults[symbol.name],
           required: !optional,
           description: notes.get(symbol.name) ?? firstParagraph(symbol.getDocumentationComment(checker)),
         },
       ];
     });
+    const silent = props.filter(({ description }) => !description).map((prop) => prop.name);
+    if (silent.length) throw new Error(`${name} has no description for ${silent}.`);
     const missing = wanted.filter((prop) => !props.some((found) => found.name === prop));
     if (missing.length) throw new Error(`${name} has no prop called ${missing}.`);
 
@@ -124,13 +136,32 @@ const firstParagraph = (text) =>
     .replace(/ Also accepts a function that .*$/, " Also takes a function.")
     .trim();
 
+/** The members of a union. What is inside brackets, or returned by a function, belongs to one member. */
+function members(type) {
+  const parts = [""];
+  let depth = 0;
+  for (const piece of type.split(/(=>| \| |[()[\]{}<>])/)) {
+    if (piece === "=>" && !depth) return [type];
+    if ("([{<".includes(piece) && piece) depth++;
+    if (")]}>".includes(piece) && piece) depth--;
+    if (piece === " | " && !depth) parts.push("");
+    else parts[parts.length - 1] += piece;
+  }
+  return parts;
+}
+
 /** Shortens the parts of a printed type that nobody writes by hand. */
 function tidy(type, optional) {
   let text = type
     .replace(/import\("[^"]*"\)\./g, "")
     .replace(/^ComponentRenderFn<.*$/, "ReactElement | function")
-    .replace(/ReactElement<[^|]*>/g, "ReactElement");
-  if (optional) text = text.replace(/ \| (?:null|undefined)\b/g, "").replace(/^(?:null|undefined) \| /, "");
+    .replace(/ReactElement<[^|]*>/g, "ReactElement")
+    .replace(/\bNoInfer<(\w+)>/g, "$1");
+  if (optional) {
+    text = members(text)
+      .filter((part) => part !== "undefined")
+      .join(" | ");
+  }
   // A lone function type is printed with brackets around it.
   const lone = !text.includes(") | (") && text.match(/^\((\(.*\) => [^|]*)\)$/);
   return lone ? lone[1] : text;

@@ -25,7 +25,7 @@ export default {
   ],
   anatomy: `
 <SegmentedControl>
-  <SegmentedControlItem />
+  <SegmentedControlItem value="day" />
 </SegmentedControl>`,
   customize: [
     { text: "All options have the same width. Use `flex-auto` to fit each one to its label.", code: `<SegmentedControlItem value="all" className="flex-auto">All</SegmentedControlItem>` },

@@ -47,7 +47,7 @@ export default {
   props: {
     Tile: [
       ["disabled", "Disables the tile."],
-      ["render", "The element to use instead of a button, such as `<a href=\"/docs\" />` or `<div />`."],
+      ["render", "The element to use instead of a button, such as `<a href=\"/docs\" />` or `<div />`. A component that renders a button needs its own `type=\"button\"` and `disabled`."],
     ],
   },
   related: ["mobile-menu", "card", "button", "segmented-control"],
