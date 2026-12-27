@@ -36,7 +36,7 @@ export default {
     { text: "Give the textarea a `name` to submit it with a form `action`, such as a server action. The text clears when the action is done.", code: `<PromptInput action={ask}>\n  <PromptInputTextarea name="question" aria-label="Question" />` },
   ],
   keyboard: [
-    ["Enter", "Sends the text. It does nothing while the text is empty or a response is streaming."],
+    ["Enter", "Sends the text. It does nothing while a response is streaming, or without text and attachments."],
     ["Shift + Enter", "Makes a new line."],
     ["Enter, while choosing a word in Japanese, Chinese or Korean", "Accepts the word without sending the message."],
   ],

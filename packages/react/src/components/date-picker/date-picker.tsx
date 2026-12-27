@@ -63,14 +63,25 @@ type DatePickerProps = Omit<PropsBase, "mode" | "required" | "role" | keyof Inpu
     formatValue?: (date: Date) => string;
     /** The labels and error messages: `choose`, `start`, `end`, `invalid`, `unavailable`, `order` and `incomplete`. */
     messages?: Partial<Messages>;
+    /** The style of the calendar's month buttons. */
+    buttonVariant?: CalendarProps["buttonVariant"];
+    /** Whether the calendar is open, when controlled. */
+    open?: boolean;
+    /** Whether the calendar is open at first. */
+    defaultOpen?: boolean;
+    /** Called when the calendar opens or closes. */
+    onOpenChange?: (open: boolean) => void;
   } & (
     | {
         /** One date, or a range with a start and an end. */
         mode?: "single";
-        /** The controlled value. */
-        value?: Date;
+        /**
+         * The controlled value. `null` and `undefined` mean no date, so leave the prop out for an
+         * uncontrolled picker.
+         */
+        value?: Date | null;
         /** The initial date, which is also restored when the form is reset. */
-        defaultValue?: Date;
+        defaultValue?: Date | null;
         /**
          * Called with the new date as soon as it is picked or completely typed. Called with
          * `undefined` when the input loses focus and its text is empty or invalid.
@@ -79,8 +90,8 @@ type DatePickerProps = Omit<PropsBase, "mode" | "required" | "role" | keyof Inpu
       }
     | ({
         mode: "range";
-        value?: DateRange;
-        defaultValue?: DateRange;
+        value?: DateRange | null;
+        defaultValue?: DateRange | null;
         onValueChange?: (range: DateRange | undefined) => void;
       } & Pick<PropsRange, "min" | "max" | "excludeDisabled">)
   );
@@ -116,6 +127,9 @@ function DatePicker(props: DatePickerProps) {
     value,
     defaultValue,
     onValueChange,
+    open: openProp,
+    defaultOpen = false,
+    onOpenChange,
     ...others
   } = props;
   const [boxProps, calendarProps] = splitProps(others);
@@ -139,10 +153,11 @@ function DatePicker(props: DatePickerProps) {
   const uid = React.useId();
   const field = React.useRef<HTMLDivElement>(null);
   const control = React.useRef<HTMLInputElement>(null);
-  const [open, setOpen] = React.useState(false);
+  const [ownOpen, setOwnOpen] = React.useState(defaultOpen);
+  const open = openProp ?? ownOpen;
   // The first end of a new range. It is dropped if the calendar closes before the second.
   const [draft, setDraft] = React.useState<DateRange>();
-  const [ownValue, setOwnValue] = React.useState<Date | DateRange | undefined>(defaultValue);
+  const [ownValue, setOwnValue] = React.useState<Date | DateRange | null | undefined>(defaultValue);
 
   // Days are compared and submitted as text, so no time zone can move them.
   const toDay = (date?: Date) =>
@@ -168,7 +183,7 @@ function DatePicker(props: DatePickerProps) {
     }).format;
 
   // With `value={undefined}` the picker is controlled and still empty.
-  const selected = "value" in props ? value : ownValue;
+  const selected = ("value" in props ? value : ownValue) ?? undefined;
   const { from, to } = selected instanceof Date ? { from: selected } : (selected ?? {});
   const dates = isRange ? [from, to] : [from];
   const days = dates.map(toDay);
@@ -245,8 +260,9 @@ function DatePicker(props: DatePickerProps) {
   };
 
   const changeOpen = (next: boolean) => {
-    setOpen(next);
+    setOwnOpen(next);
     setDraft(undefined);
+    onOpenChange?.(next);
   };
 
   React.useEffect(() => {
@@ -595,4 +611,4 @@ function CalendarIcon() {
   );
 }
 
-export { DatePicker, readDate, type DatePickerProps };
+export { DatePicker, type DatePickerProps };

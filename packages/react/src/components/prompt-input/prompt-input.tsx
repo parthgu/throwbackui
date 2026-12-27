@@ -10,6 +10,8 @@ type PromptInputContextValue = {
   setText: (text: string) => void;
   busy: boolean;
   disabled: boolean;
+  canSend: boolean;
+  setFiles: React.Dispatch<React.SetStateAction<number>>;
   onStop?: () => void;
   textareaRef: React.RefObject<HTMLTextAreaElement | null>;
 };
@@ -45,7 +47,10 @@ function PromptInput({
   defaultValue?: string;
   /** Called when the text changes, and with an empty string after sending. */
   onValueChange?: (value: string) => void;
-  /** Called when the user sends a message, never with empty text. The text then clears and keeps focus. */
+  /**
+   * Called when the user sends a message. The text is only empty if there is an attachment. The
+   * text then clears and keeps focus.
+   */
   onSubmit?: (text: string, event: React.SubmitEvent<HTMLFormElement>) => void;
   /** The status of the response. Sending is disabled while it is `submitted` or `streaming`. */
   status?: "ready" | "submitted" | "streaming" | "error";
@@ -55,9 +60,11 @@ function PromptInput({
   disabled?: boolean;
 }) {
   const [ownText, setOwnText] = React.useState(defaultValue);
+  const [files, setFiles] = React.useState(0);
   const textareaRef = React.useRef<HTMLTextAreaElement>(null);
   const text = value ?? ownText;
   const busy = status === "submitted" || status === "streaming";
+  const canSend = files > 0 || text.trim() !== "";
 
   function setText(next: string) {
     setOwnText(next);
@@ -65,7 +72,7 @@ function PromptInput({
   }
 
   return (
-    <PromptInputContext value={{ text, setText, busy, disabled, onStop, textareaRef }}>
+    <PromptInputContext value={{ text, setText, busy, disabled, canSend, setFiles, onStop, textareaRef }}>
       <form
         data-slot="prompt-input"
         data-status={status}
@@ -76,7 +83,7 @@ function PromptInput({
           className,
         )}
         onSubmit={(event) => {
-          if (!text.trim() || busy || disabled) {
+          if (!canSend || busy || disabled) {
             event.preventDefault();
             return;
           }
@@ -110,6 +117,7 @@ function PromptInputTextarea({
   onChange,
   onKeyDown,
   disabled,
+  id,
   ...props
 }: Omit<React.ComponentProps<"textarea">, "value" | "defaultValue">) {
   const { text, setText, disabled: allDisabled, textareaRef } = usePromptInput();
@@ -123,6 +131,7 @@ function PromptInputTextarea({
   return (
     // Through Base UI, so that a Field around it gives it a name and an error.
     <InputPrimitive
+      id={id}
       value={text}
       disabled={disabled || allDisabled}
       render={
@@ -183,7 +192,7 @@ function PromptInputSubmit({
   /** Its name while a response is streaming. */
   stopLabel?: string;
 }) {
-  const { text, busy, disabled: allDisabled, onStop } = usePromptInput();
+  const { canSend, busy, disabled: allDisabled, onStop } = usePromptInput();
   const canStop = busy && onStop !== undefined;
 
   return (
@@ -193,7 +202,7 @@ function PromptInputSubmit({
       data-slot="prompt-input-submit"
       aria-label={canStop ? stopLabel : sendLabel}
       loading={busy && !canStop}
-      disabled={disabled || allDisabled || (!busy && !text.trim())}
+      disabled={disabled || allDisabled || (!busy && !canSend)}
       // It turns off the moment an answer ends, and focus has to survive that.
       focusableWhenDisabled
       onClick={(event) => {
@@ -239,7 +248,11 @@ function PromptInputAttachment({
   /** The name of the remove button for screen readers. */
   removeLabel?: string;
 }) {
-  const { disabled, textareaRef } = usePromptInput();
+  const { disabled, setFiles, textareaRef } = usePromptInput();
+  React.useLayoutEffect(() => {
+    setFiles((count) => count + 1);
+    return () => setFiles((count) => count - 1);
+  }, [setFiles]);
 
   return (
     <li

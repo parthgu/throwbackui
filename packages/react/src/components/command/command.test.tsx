@@ -167,3 +167,19 @@ test("refs and names reach the input", () => {
   );
   expect(ref.current).toBe(screen.getByRole("combobox", { name: "Commands" }));
 });
+
+test("an item with a ref still knows its text", async () => {
+  const ref = createRef<HTMLDivElement>();
+  render(
+    <Command label="Commands">
+      <CommandInput />
+      <CommandList>
+        <CommandItem ref={ref}>Calendar</CommandItem>
+        <CommandItem>Mail</CommandItem>
+      </CommandList>
+    </Command>,
+  );
+  expect(ref.current!.textContent).toBe("Calendar");
+  await userEvent.type(field(), "mail");
+  expect(shown()).toEqual(["Mail"]);
+});

@@ -9,11 +9,13 @@ import { ScrollBar } from "@/registry/throwbackui/ui/scroll-area";
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
 // https://github.com/shadcn-ui/ui/blob/main/LICENSE.md
 
+type MessageScrollerDefaultScrollPosition = "start" | "end" | "last-anchor";
+
 type Options = {
   /** Keeps the newest text in view while a response streams in, as long as the user is at the end. */
   autoScroll?: boolean;
   /** Where a conversation opens. `last-anchor` is the last row with `scrollAnchor`. */
-  defaultScrollPosition?: "start" | "end" | "last-anchor";
+  defaultScrollPosition?: MessageScrollerDefaultScrollPosition;
   /** How close to the start or the end still counts as being there, in pixels. */
   scrollEdgeThreshold?: number;
   /** How much of the row before a new `scrollAnchor` row stays visible, in pixels. */
@@ -22,11 +24,15 @@ type Options = {
   scrollMargin?: number;
 };
 
-type ScrollOptions = { behavior?: ScrollBehavior };
-type ScrollToMessageOptions = ScrollOptions & {
-  align?: "start" | "center" | "end" | "nearest";
+type MessageScrollerScrollAlign = "start" | "center" | "end" | "nearest";
+/** `align` and `scrollMargin` are for `scrollToMessage`. The other two commands ignore them. */
+type MessageScrollerScrollOptions = {
+  align?: MessageScrollerScrollAlign;
+  behavior?: ScrollBehavior;
   scrollMargin?: number;
 };
+type MessageScrollerScrollable = { start: boolean; end: boolean };
+type MessageScrollerVisibilityState = { currentAnchorId: string | null; visibleMessageIds: string[] };
 
 /** A value that components can subscribe to. It only changes when its content does. */
 function createValue<T>(value: T) {
@@ -60,14 +66,11 @@ function createScroller(options: React.RefObject<Required<Options>>) {
   let heldAt = 0;
   // The row that has to fit at the top, even if there is little below it.
   let room: { row: HTMLElement; margin: number } | undefined;
-  let queued: [string, ScrollToMessageOptions?] | undefined;
+  let queued: [string, MessageScrollerScrollOptions?] | undefined;
 
   const preserve = { current: true };
-  const scrollable = createValue({ start: false, end: false });
-  const visibility = createValue({
-    currentAnchorId: null as string | null,
-    visibleMessageIds: [] as string[],
-  });
+  const scrollable = createValue<MessageScrollerScrollable>({ start: false, end: false });
+  const visibility = createValue<MessageScrollerVisibilityState>({ currentAnchorId: null, visibleMessageIds: [] });
 
   const rows = () => (content ? ([...content.children] as HTMLElement[]) : []);
   const isAnchor = (row: HTMLElement) => row.dataset.scrollAnchor === "true";
@@ -89,7 +92,7 @@ function createScroller(options: React.RefObject<Required<Options>>) {
     content!.style.marginBottom = `${Math.max(0, needed - box(content!).height)}px`;
   }
 
-  function place(row: HTMLElement, align: ScrollToMessageOptions["align"], margin: number, behavior?: ScrollBehavior) {
+  function place(row: HTMLElement, align: MessageScrollerScrollAlign | undefined, margin: number, behavior?: ScrollBehavior) {
     if (align === "start") {
       room = { row, margin };
       makeRoom();
@@ -207,7 +210,7 @@ function createScroller(options: React.RefObject<Required<Options>>) {
 
   function scrollToMessage(
     id: string,
-    { align = "start", behavior, scrollMargin = options.current.scrollMargin }: ScrollToMessageOptions = {},
+    { align = "start", behavior, scrollMargin = options.current.scrollMargin }: MessageScrollerScrollOptions = {},
   ) {
     const row = rows().find((other) => other.dataset.messageId === id);
     if (row && opened) place(row, align, scrollMargin, behavior);
@@ -249,14 +252,14 @@ function createScroller(options: React.RefObject<Required<Options>>) {
       /** Scrolls to a row by its `messageId`. Returns false if there is no such row. */
       scrollToMessage,
       /** Scrolls to the newest message, and follows it again with `autoScroll`. */
-      scrollToEnd({ behavior }: ScrollOptions = {}) {
+      scrollToEnd({ behavior }: MessageScrollerScrollOptions = {}) {
         if (!viewport) return false;
         following = true;
         go(maximum(), behavior);
         return true;
       },
       /** Scrolls to the first message. */
-      scrollToStart({ behavior }: ScrollOptions = {}) {
+      scrollToStart({ behavior }: MessageScrollerScrollOptions = {}) {
         if (!viewport) return false;
         go(0, behavior);
         return true;
@@ -295,7 +298,7 @@ function MessageScrollerProvider({
   );
 }
 
-const PositionContext = React.createContext<Options["defaultScrollPosition"]>("end");
+const PositionContext = React.createContext<MessageScrollerDefaultScrollPosition>("end");
 
 /** The frame. It fills its parent, so give the parent a height. It includes the scroll bar. */
 function MessageScroller({
@@ -491,4 +494,9 @@ export {
   useMessageScroller,
   useMessageScrollerScrollable,
   useMessageScrollerVisibility,
+  type MessageScrollerDefaultScrollPosition,
+  type MessageScrollerScrollable,
+  type MessageScrollerScrollAlign,
+  type MessageScrollerScrollOptions,
+  type MessageScrollerVisibilityState,
 };

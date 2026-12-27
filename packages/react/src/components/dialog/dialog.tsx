@@ -1,6 +1,6 @@
 "use client";
 
-import type * as React from "react";
+import * as React from "react";
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog";
 import { cn } from "cn";
 import { Button } from "@/registry/throwbackui/ui/button";
@@ -9,8 +9,18 @@ import { useDialogViewport } from "@/registry/throwbackui/hooks/use-dialog-viewp
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
 // https://github.com/shadcn-ui/ui/blob/main/LICENSE.md
 
-function Dialog(props: DialogPrimitive.Root.Props) {
-  return <DialogPrimitive.Root {...props} />;
+type Modal = DialogPrimitive.Root.Props["modal"];
+/** The `modal` of the Dialog, and of the one around it. */
+const ModalContext = React.createContext<{ modal: Modal; outer: Modal }>({ modal: true, outer: true });
+
+function Dialog({ modal = true, ...props }: DialogPrimitive.Root.Props) {
+  const { modal: outer } = React.use(ModalContext);
+  const context = React.useMemo(() => ({ modal, outer }), [modal, outer]);
+  return (
+    <ModalContext value={context}>
+      <DialogPrimitive.Root modal={modal} {...props} />
+    </ModalContext>
+  );
 }
 
 function DialogTrigger(props: DialogPrimitive.Trigger.Props) {
@@ -42,22 +52,33 @@ function DialogOverlay({
   );
 }
 
-/** The panel. It includes the portal and the overlay. */
+/** The panel. It includes the portal, and the overlay unless `modal` is off. */
 function DialogContent({
   className,
   children,
   showCloseButton = true,
+  closeLabel = "Close",
   ...props
 }: Omit<DialogPrimitive.Popup.Props, "className"> & {
   className?: string;
   /** Shows a close button in the top corner. */
   showCloseButton?: boolean;
+  /** The name of that button for screen readers. */
+  closeLabel?: string;
 }) {
   const viewport = useDialogViewport();
+  const context = React.use(ModalContext);
+  // Alert Dialog is always modal, and has no context of its own.
+  const isAlert = (props as { "data-slot"?: string })["data-slot"] === "alert-dialog-content";
+  const name = isAlert ? "alert-dialog" : "dialog";
+  const { modal, outer } = isAlert ? { modal: true, outer: context.modal } : context;
 
   return (
-    <DialogPortal>
-      <DialogOverlay />
+    <DialogPortal data-slot={`${name}-portal`}>
+      {modal === true ? (
+        // Inside another dialog, Base UI leaves the overlay to that one. It may not have any.
+        <DialogOverlay data-slot={`${name}-overlay`} forceRender={outer !== true} />
+      ) : null}
       <DialogPrimitive.Viewport
         ref={viewport.ref}
         data-slot="dialog-viewport"
@@ -81,7 +102,7 @@ function DialogContent({
             <div className="sticky top-0 z-20 order-first -mb-4 h-0 [@container(height<27rem)]:relative">
               <DialogPrimitive.Close
                 data-slot="dialog-close"
-                aria-label="Close"
+                aria-label={closeLabel}
                 render={<Button variant="ghost" size="icon" />}
                 className="absolute -end-[6px] -top-[6px] scroll-my-0!"
               >
@@ -113,11 +134,14 @@ function DialogHeader({ className, ...props }: React.ComponentProps<"div">) {
 function DialogFooter({
   className,
   showCloseButton = false,
+  closeLabel = "Close",
   children,
   ...props
 }: React.ComponentProps<"div"> & {
   /** Adds a Close button after the others. */
   showCloseButton?: boolean;
+  /** The text of that button. */
+  closeLabel?: string;
 }) {
   return (
     <div
@@ -130,7 +154,7 @@ function DialogFooter({
     >
       {children}
       {showCloseButton ? (
-        <DialogPrimitive.Close render={<Button variant="secondary" />}>Close</DialogPrimitive.Close>
+        <DialogPrimitive.Close render={<Button variant="secondary" />}>{closeLabel}</DialogPrimitive.Close>
       ) : null}
     </div>
   );

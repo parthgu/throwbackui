@@ -220,3 +220,14 @@ test("a legend names the set once, and a disabled set turns off what is inside",
   expect(screen.getByRole("radiogroup").hasAttribute("aria-labelledby")).toBe(false);
   expect(screen.getByRole("radio", { name: "Small" }).getAttribute("aria-disabled")).toBe("true");
 });
+
+test("a choice in a named Field keeps what is meant for the Field off the page", () => {
+  const { container } = render(
+    <Field name="toppings">
+      <Field validationMode="onBlur" validate={() => null} data-testid="choice">
+        <Checkbox />
+      </Field>
+    </Field>,
+  );
+  expect(container.innerHTML).not.toMatch(/validat/i);
+});

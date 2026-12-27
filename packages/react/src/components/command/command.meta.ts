@@ -63,6 +63,8 @@ export default {
       "Items keep their order. In shadcn/ui the best match moves to the top.",
       "An item matches when it contains every word of the search. In shadcn/ui the letters can also be apart.",
       "`filter` hides an item when it returns 0. Other numbers don't change the order.",
+      "`data-highlighted` marks the highlighted item, where `cmdk` has `data-selected`. The slot of the field is `input-group-control`.",
+      "`vimBindings` and `disablePointerSelection` on Command, `label` on CommandList, `value` and `forceMount` on CommandGroup, and `asChild` don't exist. CommandList takes an `aria-label`.",
       "`value` and `defaultValue` on Command aren't supported. `onValueChange` is called with the highlighted item.",
     ],
   },

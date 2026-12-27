@@ -38,3 +38,11 @@ test("shows an error instead of the output, and nothing without either", () => {
   expect(content(<ToolOutput output={{ rows: 1 }} errorText="No connection" />)).toBe("ErrorNo connection");
   expect(content(<><ToolInput /><ToolOutput /></>)).toBe("");
 });
+
+test("survives a state and a value it doesn't know", () => {
+  render(<Tool><ToolHeader title="Search" state={"output-streaming" as "output-available"} /></Tool>);
+  expect(screen.getByRole("button").textContent).toBe("Searchoutput-streaming");
+  cleanup();
+  expect(content(<ToolOutput output={{ id: 10n }} />)).toBe('Output{\n  "id": "10"\n}');
+  expect(content(<ToolOutput output="" />)).toBe("");
+});

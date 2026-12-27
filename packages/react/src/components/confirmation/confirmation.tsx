@@ -34,6 +34,7 @@ function Confirmation({
   className,
   approval,
   state,
+  ref,
   ...props
 }: React.ComponentProps<"div"> & {
   /** The question. Leave out `approved` while it is open, and set it to the answer after that. */
@@ -52,6 +53,7 @@ function Confirmation({
   const [titleId = ownId, setTitleId] = React.useState<string>();
   const [descriptionId, setDescriptionId] = React.useState<string>();
   const root = React.useRef<HTMLDivElement>(null);
+  React.useImperativeHandle(ref, () => root.current!);
   if (!approval || state?.startsWith("input")) return null;
 
   const denied = approval.approved === false || state === "output-denied";

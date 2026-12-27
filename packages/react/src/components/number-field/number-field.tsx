@@ -33,7 +33,9 @@ function NumberFieldGroup({
 }: Omit<NumberFieldPrimitive.Group.Props, "className"> & { className?: string }) {
   return (
     <NumberFieldPrimitive.Group
-      render={<ButtonGroup data-slot="number-field-group" className={cn("w-full", className)} />}
+      data-slot="number-field-group"
+      render={<ButtonGroup className="w-full" />}
+      className={className}
       {...props}
     />
   );
@@ -76,7 +78,8 @@ function NumberFieldDecrement({ className, variant = "secondary", children, ...p
   return (
     <NumberFieldPrimitive.Decrement
       data-slot="number-field-decrement"
-      render={<Button variant={variant} size="icon" className={cn(step, className)} />}
+      render={<Button variant={variant} size="icon" className={step} />}
+      className={className}
       {...props}
     >
       {children ?? <Icon d="M3.5 8h9" />}
@@ -89,7 +92,8 @@ function NumberFieldIncrement({ className, variant = "secondary", children, ...p
   return (
     <NumberFieldPrimitive.Increment
       data-slot="number-field-increment"
-      render={<Button variant={variant} size="icon" className={cn(step, className)} />}
+      render={<Button variant={variant} size="icon" className={step} />}
+      className={className}
       {...props}
     >
       {children ?? <Icon d="M3.5 8h9M8 3.5v9" />}

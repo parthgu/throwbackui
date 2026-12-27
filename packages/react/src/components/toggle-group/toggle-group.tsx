@@ -15,7 +15,7 @@ type ToggleGroupStyle = VariantProps<typeof toggleVariants> & { spacing?: number
 const ToggleGroupContext = React.createContext<ToggleGroupStyle>({ spacing: 2 });
 
 /** Give it an `aria-label` that says what the items change. */
-function ToggleGroup<Value extends string>({
+function ToggleGroup<Value extends string = string>({
   className,
   variant,
   size,
@@ -24,9 +24,11 @@ function ToggleGroup<Value extends string>({
   style,
   children,
   ...props
-}: Omit<ToggleGroupPrimitive.Props<Value>, "className"> &
+}: Omit<ToggleGroupPrimitive.Props<Value>, "className" | "defaultValue"> &
   VariantProps<typeof toggleVariants> & {
     className?: string;
+    /** The items that are on at first, when uncontrolled. */
+    defaultValue?: readonly NoInfer<Value>[];
     /** The gap between items, in steps of 4 px. 0 joins them together. */
     spacing?: number;
   }) {

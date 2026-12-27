@@ -1,6 +1,7 @@
+import { cleanup, fireEvent, render } from "@testing-library/react";
 import * as locales from "react-day-picker/locale";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
-import { readDate } from "./date-picker";
+import { DatePicker } from "./date-picker";
 
 beforeEach(() => {
   vi.useFakeTimers({ now: new Date(2026, 11, 16, 12) });
@@ -8,6 +9,17 @@ beforeEach(() => {
 afterEach(() => {
   vi.useRealTimers();
 });
+
+/** Types a date, leaves the field, and gives the day that a form would send. */
+function readDate(text: string, code: string) {
+  const { container } = render(<DatePicker name="day" locale={{ ...locales.enUS, code }} />);
+  const input = container.querySelector("input")!;
+  fireEvent.change(input, { target: { value: text } });
+  fireEvent.blur(input);
+  const { value } = container.querySelector<HTMLInputElement>("input[name=day]")!;
+  cleanup();
+  return value || undefined;
+}
 
 const day = "2026-12-25";
 const reads = (language: string, cases: Record<string, string | undefined>) => {

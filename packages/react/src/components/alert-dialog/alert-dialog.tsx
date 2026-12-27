@@ -39,7 +39,7 @@ function AlertDialogContent({
   className,
   size = "default",
   ...props
-}: Omit<React.ComponentProps<typeof DialogContent>, "showCloseButton"> & {
+}: Omit<React.ComponentProps<typeof DialogContent>, "showCloseButton" | "closeLabel"> & {
   /** `sm` is narrow, with centered text and buttons of the same width. */
   size?: "default" | "sm";
 }) {
@@ -118,7 +118,8 @@ function AlertDialogCancel({
   return (
     <AlertDialogPrimitive.Close
       data-slot="alert-dialog-cancel"
-      render={<Button variant={variant} size={size} className={className} />}
+      render={<Button variant={variant} size={size} />}
+      className={className}
       {...props}
     />
   );

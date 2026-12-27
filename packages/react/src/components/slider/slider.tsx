@@ -23,6 +23,7 @@ function Slider<Value extends number | readonly number[]>({
   value,
   min = 0,
   max = 100,
+  orientation = "horizontal",
   thumbLabels,
   "aria-label": ariaLabel,
   ref,
@@ -60,13 +61,11 @@ function Slider<Value extends number | readonly number[]>({
       value={value}
       min={min}
       max={max}
+      orientation={orientation}
       thumbAlignment="edge"
       // One handle takes the name itself. Several share it as the name of their group.
       aria-label={count > 1 ? ariaLabel : undefined}
-      className={cn(
-        "group/slider data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full",
-        className,
-      )}
+      className={cn("group/slider", orientation === "vertical" ? "h-full" : "w-full", className)}
       {...props}
     >
       <SliderPrimitive.Control

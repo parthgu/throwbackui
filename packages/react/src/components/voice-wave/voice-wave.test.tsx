@@ -1,5 +1,6 @@
+import { createRef } from "react";
 import { cleanup, render, screen } from "@testing-library/react";
-import { afterEach, expect, test } from "vitest";
+import { afterEach, expect, test, vi } from "vitest";
 import { VoiceWave } from "./voice-wave";
 
 afterEach(cleanup);
@@ -20,4 +21,20 @@ test("moves by itself only without a level, and keeps the level between 0 and 1"
   expect(wave.style.getPropertyValue("--level")).toBe("1");
   rerender(<VoiceWave />);
   expect(wave.hasAttribute("data-moving")).toBe(false);
+});
+
+test("measures a stream, also with a ref", () => {
+  vi.stubGlobal("AudioContext", class {
+    createAnalyser = () => ({ frequencyBinCount: 256, getByteFrequencyData: (all: Uint8Array) => all.fill(255) });
+    createMediaStreamSource = () => ({ connect() {} });
+    close = async () => {};
+  });
+  const frames: FrameRequestCallback[] = [];
+  vi.stubGlobal("requestAnimationFrame", (frame: FrameRequestCallback) => frames.push(frame));
+  const ref = createRef<HTMLDivElement>();
+  render(<VoiceWave ref={ref} active stream={{ getAudioTracks: () => [{}] } as unknown as MediaStream} />);
+  frames[0]!(0);
+  expect((ref.current!.children[0] as HTMLElement).style.getPropertyValue("--level")).toBe("1");
+  cleanup();
+  vi.unstubAllGlobals();
 });

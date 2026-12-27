@@ -101,15 +101,11 @@ function ToolbarInput({
 }: Omit<ToolbarPrimitive.Input.Props, "className"> & { className?: string }) {
   return (
     <ToolbarPrimitive.Input
+      data-slot="toolbar-input"
       render={
-        <Input
-          data-slot="toolbar-input"
-          className={cn(
-            "h-8 w-44 min-w-0 grow rounded-[16px] px-3 data-disabled:cursor-not-allowed data-disabled:bg-tb-disabled data-disabled:text-tb-ink-muted",
-            className,
-          )}
-        />
+        <Input className="h-8 w-44 min-w-0 grow rounded-[16px] px-3 data-disabled:cursor-not-allowed data-disabled:bg-tb-disabled data-disabled:text-tb-ink-muted" />
       }
+      className={className}
       {...props}
     />
   );

@@ -20,6 +20,7 @@ function VoiceWave({
   variant = "default",
   style,
   "aria-label": label,
+  ref,
   ...props
 }: Omit<React.ComponentProps<"div">, "children"> & {
   /** Whether someone is speaking or the app is listening. The bars are gray dots otherwise. */
@@ -33,11 +34,12 @@ function VoiceWave({
   /** Default has glossy bars. Flat is for small sizes and dense screens. */
   variant?: "default" | "flat";
 }) {
-  const ref = React.useRef<HTMLDivElement>(null);
+  const root = React.useRef<HTMLDivElement>(null);
+  React.useImperativeHandle(ref, () => root.current!);
 
   React.useEffect(() => {
     if (!active || !stream?.getAudioTracks().length) return;
-    const wave = ref.current!;
+    const wave = root.current!;
     const context = new AudioContext();
     const analyser = context.createAnalyser();
     analyser.fftSize = 512;
@@ -62,7 +64,7 @@ function VoiceWave({
 
   return (
     <div
-      ref={ref}
+      ref={root}
       data-slot="voice-wave"
       data-active={active ? "" : undefined}
       data-variant={variant}

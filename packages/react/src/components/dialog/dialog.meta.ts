@@ -51,7 +51,7 @@ export default {
   accessibility: [
     "Every dialog needs a `DialogTitle`, which becomes its name. To hide it, add the class `sr-only`.",
     "Focus starts on the first field or button. On touch screens it starts on the panel, so the keyboard doesn't open. It also starts on the panel when only buttons follow a long text, so reading starts at the top. Change it with `initialFocus`.",
-    "The page behind it can't be scrolled, clicked or read until it closes.",
+    "The page behind it can't be scrolled, clicked or read until it closes. With `modal={false}` on Dialog there is no overlay, and the page stays usable.",
     "On a phone it stays above the on-screen keyboard.",
     "Clicking outside closes it. Set `disablePointerDismissal` on Dialog if that could lose the user's input.",
   ],

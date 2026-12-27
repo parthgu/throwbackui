@@ -67,6 +67,8 @@ function ComboboxInput({
   disabled,
   showTrigger = true,
   showClear = false,
+  triggerLabel = "Show options",
+  clearLabel = "Clear",
   ref,
   ...props
 }: Omit<ComboboxPrimitive.Input.Props, "className"> & {
@@ -75,6 +77,10 @@ function ComboboxInput({
   showTrigger?: boolean;
   /** Shows a button that clears the value, once there is one. */
   showClear?: boolean;
+  /** The name of the button that opens the list, for screen readers. */
+  triggerLabel?: string;
+  /** The name of the button that clears the value, for screen readers. */
+  clearLabel?: string;
 }) {
   const early = useEarlyText();
   React.useImperativeHandle(ref, () => early.current!);
@@ -92,7 +98,7 @@ function ComboboxInput({
           {showClear ? (
             <ComboboxPrimitive.Clear
               data-slot="combobox-clear"
-              aria-label="Clear"
+              aria-label={clearLabel}
               disabled={disabled}
               render={<InputGroupButton size="icon-xs" />}
             >
@@ -102,7 +108,7 @@ function ComboboxInput({
           {showTrigger ? (
             <ComboboxPrimitive.Trigger
               data-slot="combobox-trigger"
-              aria-label="Show options"
+              aria-label={triggerLabel}
               // In a Field it would have the name of the input.
               aria-labelledby={undefined}
               disabled={disabled}
@@ -279,11 +285,14 @@ function ComboboxChip({
   className,
   children,
   showRemove = true,
+  removeLabel = "Remove",
   ...props
 }: Omit<ComboboxPrimitive.Chip.Props, "className"> & {
   className?: string;
   /** Shows the button that removes it. */
   showRemove?: boolean;
+  /** The name of that button for screen readers, such as "Remove Baking". */
+  removeLabel?: string;
 }) {
   return (
     <ComboboxPrimitive.Chip
@@ -299,7 +308,7 @@ function ComboboxChip({
       {showRemove ? (
         <ComboboxPrimitive.ChipRemove
           data-slot="combobox-chip-remove"
-          aria-label="Remove"
+          aria-label={removeLabel}
           className="flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-[inherit] text-tb-ink-muted hover:text-tb-ink data-disabled:cursor-not-allowed data-disabled:opacity-50"
         >
           <Icon d="m4.5 4.5 7 7M11.5 4.5l-7 7" className="size-3.5" />

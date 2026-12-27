@@ -39,7 +39,7 @@ export default {
   ],
   shadcn: {
     page: "alert",
-    differences: ["AlertAction has a column of its own, and moves under the text in a narrow container."],
+    differences: ["AlertAction has a column of its own, and moves under the text in a narrow container. Any other child goes under the title."],
   },
   related: ["toast", "alert-dialog", "field", "badge"],
 } satisfies ComponentMeta;

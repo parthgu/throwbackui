@@ -1,3 +1,4 @@
+import { createRef } from "react";
 import { cleanup, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, expect, test, vi } from "vitest";
@@ -45,4 +46,31 @@ test("aria-label, aria-invalid and autoFocus on the whole input reach the slots"
   ]);
   expect(slots.every((slot) => slot.getAttribute("aria-invalid") === "true")).toBe(true);
   expect(document.activeElement).toBe(slots[1]);
+});
+
+test("a ref is the first slot, as in shadcn/ui", () => {
+  const ref = createRef<HTMLInputElement>();
+  const slots = setup({ ref });
+  ref.current!.focus();
+  expect(document.activeElement).toBe(slots[0]);
+});
+
+test("an incomplete code isn't valid, also with a pattern", async () => {
+  for (const pattern of [undefined, "^[0-9a-z]+$"]) {
+    const { container } = render(
+      <form>
+        <InputOTP maxLength={2} aria-label="Code" pattern={pattern} required>
+          <InputOTPSlot />
+          <InputOTPSlot />
+        </InputOTP>
+      </form>,
+    );
+    const form = container.querySelector("form")!;
+    expect(form.checkValidity()).toBe(false);
+    await userEvent.type(screen.getAllByRole("textbox")[0]!, "1");
+    expect(form.checkValidity()).toBe(false);
+    await userEvent.type(screen.getAllByRole("textbox")[1]!, "2");
+    expect(form.checkValidity()).toBe(true);
+    cleanup();
+  }
 });

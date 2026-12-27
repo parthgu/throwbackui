@@ -206,7 +206,7 @@ function ToastIcon({ type = "" }: { type?: string }) {
   );
 }
 
-function ToastList() {
+function ToastList({ closeLabel }: { closeLabel?: string }) {
   return useToastManager().toasts.map((item) => (
     <Toast
       key={item.id}
@@ -223,7 +223,7 @@ function ToastList() {
         </div>
         <div className="ms-auto flex shrink-0 items-center gap-1">
           <ToastAction />
-          <ToastClose />
+          <ToastClose aria-label={closeLabel} />
         </div>
       </ToastContent>
     </Toast>
@@ -235,7 +235,18 @@ function ToastList() {
  *
  * With `children` it is also a provider, so you can use `useToastManager` inside it.
  */
-function Toaster({ children, toastManager = toast, ...props }: ToastPrimitive.Provider.Props) {
+function Toaster({
+  children,
+  toastManager = toast,
+  label = "Notifications",
+  closeLabel = "Close toast",
+  ...props
+}: ToastPrimitive.Provider.Props & {
+  /** The name of the region with the toasts, for screen readers. */
+  label?: string;
+  /** The name of the close buttons for screen readers. */
+  closeLabel?: string;
+}) {
   const first = useFirstToaster(toastManager, Boolean(children));
   // A second one without children would only show every toast twice.
   if (!first && !children) return null;
@@ -244,8 +255,8 @@ function Toaster({ children, toastManager = toast, ...props }: ToastPrimitive.Pr
       {children}
       {first ? (
         <ToastPortal>
-          <ToastViewport>
-            <ToastList />
+          <ToastViewport aria-label={label}>
+            <ToastList closeLabel={closeLabel} />
           </ToastViewport>
         </ToastPortal>
       ) : null}
@@ -291,6 +302,7 @@ function Icon({
       strokeWidth="1.5"
       strokeLinecap="round"
       strokeLinejoin="round"
+      data-slot={children ? "toast-icon" : undefined}
       className={cn(children ? "size-4.5 shrink-0" : "size-4", className)}
     >
       {children}
