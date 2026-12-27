@@ -22,36 +22,62 @@ function ToastPortal(props: ToastPrimitive.Portal.Props) {
   return <ToastPrimitive.Portal data-slot="toast-portal" {...props} />;
 }
 
+/** What had focus before the toasts. */
+const CameFromContext = React.createContext<React.RefObject<EventTarget | null> | null>(null);
+
 /** Where the toasts appear: along the top on a phone, in the bottom corner on wider screens. */
 function ToastViewport({
   className,
   onKeyDown,
+  onFocus,
   ...props
 }: Omit<ToastPrimitive.Viewport.Props, "className"> & { className?: string }) {
+  const cameFrom = React.useRef<EventTarget>(null);
   return (
-    <ToastPrimitive.Viewport
-      data-slot="toast-viewport"
-      className={cn(
-        "group/toasts pointer-events-none fixed inset-x-4 top-[max(1rem,env(safe-area-inset-top))] z-60 outline-none [--side:1] sm:start-auto sm:end-6 sm:top-auto sm:bottom-6 sm:w-92 sm:[--side:-1]",
-        className,
-      )}
-      onKeyDown={(event) => {
-        onKeyDown?.(event);
-        // Escape is for the toast. A dialog under it would hear it too, and close.
-        if (event.key === "Escape") event.stopPropagation();
-      }}
-      {...props}
-    />
+    <CameFromContext value={cameFrom}>
+      <ToastPrimitive.Viewport
+        data-slot="toast-viewport"
+        className={cn(
+          "group/toasts pointer-events-none fixed inset-x-4 top-[max(1rem,env(safe-area-inset-top))] z-60 outline-none [--side:1] sm:start-auto sm:end-6 sm:top-auto sm:bottom-6 sm:w-92 sm:[--side:-1]",
+          className,
+        )}
+        onKeyDown={(event) => {
+          onKeyDown?.(event);
+          // Escape is for the toast. A dialog under it would hear it too, and close.
+          if (event.key === "Escape") event.stopPropagation();
+        }}
+        onFocus={(event) => {
+          onFocus?.(event);
+          const { currentTarget, relatedTarget } = event;
+          if (!currentTarget.contains(relatedTarget)) cameFrom.current = relatedTarget;
+        }}
+        {...props}
+      />
+    </CameFromContext>
   );
 }
 
 function Toast({
   className,
   swipeDirection = ["up", "down", "left", "right"],
+  ref,
   ...props
 }: Omit<ToastPrimitive.Root.Props, "className"> & { className?: string }) {
+  const root = React.useRef<HTMLDivElement>(null);
+  const cameFrom = React.use(CameFromContext);
+  React.useImperativeHandle(ref, () => root.current!);
+
+  // Focus moves to the next toast, or back with F6. Someone who came with Tab would lose it.
+  React.useLayoutEffect(
+    () => () => {
+      if (root.current?.contains(document.activeElement)) (cameFrom?.current as HTMLElement | null)?.focus();
+    },
+    [cameFrom],
+  );
+
   return (
     <ToastPrimitive.Root
+      ref={root}
       data-slot="toast"
       swipeDirection={swipeDirection}
       className={cn(
@@ -182,7 +208,12 @@ function ToastIcon({ type = "" }: { type?: string }) {
 
 function ToastList() {
   return useToastManager().toasts.map((item) => (
-    <Toast key={item.id} toast={item}>
+    <Toast
+      key={item.id}
+      toast={item}
+      // The title names it. `toast.promise` only sets a description.
+      aria-label={!item.title && typeof item.description === "string" ? item.description : undefined}
+    >
       <ToastContent>
         <ToastIcon type={item.type} />
         {/* As narrow as its longest word. With larger text, the buttons go below it. */}

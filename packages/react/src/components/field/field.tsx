@@ -167,7 +167,7 @@ function FieldLabel({ className, id, htmlFor, ...props }: React.ComponentProps<"
     className: cn(
       "group/field-label peer/field-label flex w-fit gap-2 text-base leading-snug font-medium tracking-(--tb-tracking) text-tb-ink data-disabled:text-tb-ink-muted",
       // The choice card
-      "has-[>[data-slot=field]]:w-full has-[>[data-slot=field]]:cursor-pointer has-[>[data-slot=field]]:rounded-(--tb-radius-field) has-[>[data-slot=field]]:border has-[>[data-slot=field]]:border-tb-edge has-[>[data-slot=field]]:bg-tb-surface has-[>[data-slot=field]]:transition-[background-color,border-color] has-[>[data-slot=field]]:duration-120 has-[>[data-slot=field]]:select-none motion-reduce:transition-none *:data-[slot=field]:p-3.5",
+      "has-[>[data-slot=field]]:w-full has-[>[data-slot=field]]:cursor-pointer has-[>[data-slot=field]]:rounded-(--tb-radius-field) has-[>[data-slot=field]]:border has-[>[data-slot=field]]:border-tb-edge has-[>[data-slot=field]]:bg-tb-surface has-[>[data-slot=field]]:transition-[background-color,border-color] has-[>[data-slot=field]]:duration-120 has-[>[data-slot=field]]:select-none motion-reduce:has-[>[data-slot=field]]:transition-none *:data-[slot=field]:p-3.5",
       "has-[>[data-slot=field]]:not-has-data-disabled:hover:border-tb-edge-strong has-[>[data-slot=field]]:has-data-checked:border-tb-ring has-[>[data-slot=field]]:has-data-checked:bg-tb-soft has-[>[data-slot=field]]:not-has-data-disabled:has-data-checked:hover:border-tb-ring",
       "has-[>[data-slot=field]]:has-data-disabled:cursor-not-allowed has-[>[data-slot=field]]:has-data-disabled:bg-tb-disabled has-[>[data-slot=field]]:has-data-disabled:text-tb-ink-muted",
       // The ring goes around the card, and not around the small control as well.

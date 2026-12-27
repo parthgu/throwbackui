@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import {
   Confirmation,
   ConfirmationAction,
@@ -12,13 +12,20 @@ import { Tool, ToolContent, ToolHeader, ToolInput } from "@throwbackui/react/too
 
 export default function ConfirmationWithTool() {
   const [approved, setApproved] = useState<boolean>();
+  const header = useRef<HTMLButtonElement>(null);
   const state =
     approved === undefined ? "approval-requested" : approved ? "output-available" : "output-denied";
+
+  function answer(next: boolean) {
+    setApproved(next);
+    // The buttons disappear, and the header shows the answer.
+    header.current!.focus();
+  }
 
   return (
     <div className="flex w-full max-w-md flex-col gap-2">
       <Tool>
-        <ToolHeader title="Book a table" state={state} />
+        <ToolHeader ref={header} title="Book a table" state={state} />
         <ToolContent>
           <ToolInput input={{ restaurant: "Taberna do Mar", people: 4, time: "19:30" }} />
         </ToolContent>
@@ -30,10 +37,10 @@ export default function ConfirmationWithTool() {
             Taberna do Mar charges €20 per person if nobody comes.
           </ConfirmationDescription>
           <ConfirmationActions>
-            <ConfirmationAction variant="secondary" onClick={() => setApproved(false)}>
+            <ConfirmationAction variant="secondary" onClick={() => answer(false)}>
               Cancel
             </ConfirmationAction>
-            <ConfirmationAction onClick={() => setApproved(true)}>Book table</ConfirmationAction>
+            <ConfirmationAction onClick={() => answer(true)}>Book table</ConfirmationAction>
           </ConfirmationActions>
         </Confirmation>
       ) : null}

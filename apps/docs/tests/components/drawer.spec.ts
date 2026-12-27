@@ -158,3 +158,29 @@ for (const example of ["basic", "form", "scrolling", "snap-points", "nested"]) {
     if (!["scrolling", "snap-points"].includes(example)) expect(await lowTextContrast(page)).toEqual([]);
   });
 }
+
+test("everything can be scrolled into view at a snap point, without dragging", async ({ page }) => {
+  await page.setViewportSize({ width: 1000, height: 750 });
+  await page.goto("/preview/drawer/snap-points");
+  await button(page, "Places nearby").focus();
+  await page.keyboard.press("Enter");
+  await settled(page);
+  const close = page.locator("[data-slot=drawer-close]");
+  await expect(close).not.toBeInViewport();
+  await page.locator("[data-slot=drawer-content]").evaluate((el) => el.scrollTo(0, el.scrollHeight));
+  await expect(page.getByText("Library Café")).toBeInViewport({ ratio: 1 });
+  await expect(close).toBeInViewport({ ratio: 1 });
+});
+
+test("the keyboard scrolls a long text from where focus starts", async ({ page }) => {
+  await page.setViewportSize({ width: 1000, height: 500 });
+  await page.goto("/preview/drawer/scrolling");
+  await page.locator("[data-slot=drawer-trigger]").focus();
+  await page.keyboard.press("Enter");
+  const content = page.locator("[data-slot=drawer-content]");
+  await expect(content).toBeFocused();
+  await settled(page);
+  expect(await content.evaluate((el) => el.scrollTop)).toBe(0);
+  await page.keyboard.press("PageDown");
+  await expect.poll(() => content.evaluate((el) => el.scrollTop)).toBeGreaterThan(100);
+});

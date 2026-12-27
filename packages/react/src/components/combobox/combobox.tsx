@@ -103,6 +103,8 @@ function ComboboxInput({
             <ComboboxPrimitive.Trigger
               data-slot="combobox-trigger"
               aria-label="Show options"
+              // In a Field it would have the name of the input.
+              aria-labelledby={undefined}
               disabled={disabled}
               render={<InputGroupButton size="icon-xs" className={arrow} />}
             >
@@ -286,6 +288,7 @@ function ComboboxChip({
   return (
     <ComboboxPrimitive.Chip
       data-slot="combobox-chip"
+      role="group"
       className={cn(
         "tb-satin flex min-h-7 max-w-full min-w-0 cursor-default items-center rounded-[calc(var(--tb-radius-field)-5px)] border bg-tb-sunken ps-[7px] text-[0.9375rem] wrap-anywhere text-tb-ink not-has-[button]:pe-[7px] focus-visible:outline-2 focus-visible:outline-tb-ring data-disabled:bg-tb-surface data-disabled:bg-none data-disabled:text-tb-ink-muted",
         className,

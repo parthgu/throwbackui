@@ -17,7 +17,7 @@ export default function DatePickerLanguage() {
           unavailable: "Dieser Tag ist nicht verfügbar.",
         }}
       />
-      <FieldError />
+      <FieldError role="alert" />
     </Field>
   );
 }

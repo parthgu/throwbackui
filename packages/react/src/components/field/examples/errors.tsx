@@ -16,7 +16,9 @@ export default function FieldErrors() {
       <Field name="site" validationMode="onBlur">
         <FieldLabel>Website</FieldLabel>
         <Input type="url" defaultValue="https://example.com" />
-        <FieldError match="typeMismatch">Start the address with https://</FieldError>
+        <FieldError match="typeMismatch" role="alert">
+          Start the address with https://
+        </FieldError>
       </Field>
       <Field data-invalid={errors.length > 0}>
         <FieldLabel htmlFor="new-password">New password</FieldLabel>

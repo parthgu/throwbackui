@@ -37,7 +37,9 @@ function createValue<T>(value: T) {
     set(next: T) {
       if (JSON.stringify(next) === JSON.stringify(value)) return;
       value = next;
-      for (const listener of listeners) listener();
+      // React would also render the new text of the app right now. During the ResizeObserver, that
+      // changes the size it has just reported, and the browser logs an error.
+      requestAnimationFrame(() => listeners.forEach((listener) => listener()));
     },
   };
 }
@@ -80,9 +82,11 @@ function createScroller(options: React.RefObject<Required<Options>>) {
 
   function makeRoom() {
     if (!room?.row.isConnected) room = undefined;
-    content!.style.minHeight = room
-      ? `${parseFloat(getComputedStyle(content!).paddingTop) + box(room.row).top - box(rows()[0]!).top - room.margin + viewport!.clientHeight}px`
-      : "";
+    const needed = room
+      ? parseFloat(getComputedStyle(content!).paddingTop) + box(room.row).top - box(rows()[0]!).top - room.margin + viewport!.clientHeight
+      : 0;
+    // A minimum height would hide from the ResizeObserver that something in the list has changed.
+    content!.style.marginBottom = `${Math.max(0, needed - box(content!).height)}px`;
   }
 
   function place(row: HTMLElement, align: ScrollToMessageOptions["align"], margin: number, behavior?: ScrollBehavior) {
@@ -185,8 +189,8 @@ function createScroller(options: React.RefObject<Required<Options>>) {
 
   /** New text would cancel the scrolling before it starts, so the wish to go up is enough. */
   function onUp(event: Event) {
-    const { deltaY, key } = event as WheelEvent & KeyboardEvent;
-    if (top > 0 && (deltaY < 0 || /Up$|Home/.test(key))) following = false;
+    const { deltaY, key, shiftKey } = event as WheelEvent & KeyboardEvent;
+    if (top > 0 && (deltaY < 0 || /Up$|Home/.test(key) || (shiftKey && key === " "))) following = false;
   }
 
   function onScroll() {

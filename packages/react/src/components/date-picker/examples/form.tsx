@@ -25,7 +25,7 @@ export default function DatePickerForm() {
         <FieldLabel>Day of your visit</FieldLabel>
         <DatePicker required />
         <FieldDescription>We are open every day.</FieldDescription>
-        <FieldError />
+        <FieldError role="alert" />
       </Field>
       <div className="flex flex-col items-start gap-3">
         <Button type="submit">Book the visit</Button>

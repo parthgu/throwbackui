@@ -137,6 +137,9 @@ function DrawerContent({
             "data-[swipe-direction=up]:top-0 data-[swipe-direction=up]:origin-bottom data-[swipe-direction=up]:rounded-b-(--tb-radius-tile-lg) data-[swipe-direction=up]:border-t-0 data-[swipe-direction=up]:[--closed:-100%] data-[swipe-direction=up]:[--y:calc(var(--drawer-snap-point-offset,0px)+var(--drawer-swipe-movement-y,0px)+var(--stack-peek))] data-[swipe-direction=up]:after:bottom-full",
             "data-[swipe-direction=left]:left-0 data-[swipe-direction=left]:origin-right data-[swipe-direction=left]:rounded-r-(--tb-radius-tile-lg) data-[swipe-direction=left]:border-l-0 data-[swipe-direction=left]:[--closed:-100%] data-[swipe-direction=left]:[--x:calc(var(--drawer-swipe-movement-x,0px)+var(--stack-peek))] data-[swipe-direction=left]:after:right-full",
             "data-[swipe-direction=right]:right-0 data-[swipe-direction=right]:origin-left data-[swipe-direction=right]:rounded-l-(--tb-radius-tile-lg) data-[swipe-direction=right]:border-r-0 data-[swipe-direction=right]:[--closed:100%] data-[swipe-direction=right]:[--x:calc(var(--drawer-swipe-movement-x,0px)-var(--stack-peek))] data-[swipe-direction=right]:after:left-full",
+            // At a stop, a part of the panel is below the screen. What is in it ends above that, so
+            // it can be scrolled into view.
+            "data-[swipe-direction=down]:data-snap-points:pb-[max(0px,var(--y))]",
             "data-[swipe-axis=x]:data-ending-style:[--x:var(--closed)] data-[swipe-axis=x]:data-starting-style:[--x:var(--closed)] data-[swipe-axis=y]:data-ending-style:[--y:var(--closed)] data-[swipe-axis=y]:data-starting-style:[--y:var(--closed)]",
             // The shadow would show along the edge of the screen while it is closed.
             "data-ending-style:shadow-none data-starting-style:shadow-none",
@@ -147,7 +150,8 @@ function DrawerContent({
           {showSwipeHandle ? <DrawerSwipeHandle /> : null}
           <DrawerPrimitive.Content
             data-slot="drawer-content"
-            className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto overscroll-contain rounded-[inherit] p-(--inset) pb-[max(var(--inset),env(safe-area-inset-bottom))] transition-opacity duration-150 group-data-nested-drawer-open/drawer-popup:opacity-0 group-data-nested-drawer-swiping/drawer-popup:opacity-100 motion-reduce:transition-none [&_:is(a,button,input,select,textarea)]:scroll-my-24"
+            tabIndex={-1}
+            className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto overscroll-contain rounded-[inherit] outline-none p-(--inset) pb-[max(var(--inset),env(safe-area-inset-bottom))] transition-opacity duration-150 group-data-nested-drawer-open/drawer-popup:opacity-0 group-data-nested-drawer-swiping/drawer-popup:opacity-100 motion-reduce:transition-none [&_:is(a,button,input,select,textarea)]:scroll-my-24"
           >
             {children}
           </DrawerPrimitive.Content>

@@ -14,7 +14,7 @@ export default function DatePickerLimits() {
         messages={{ unavailable: "Pick a weekday from January 4, 2027." }}
       />
       <FieldDescription>Any weekday from January 4, 2027.</FieldDescription>
-      <FieldError />
+      <FieldError role="alert" />
     </Field>
   );
 }

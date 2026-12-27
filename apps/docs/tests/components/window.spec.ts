@@ -69,3 +69,12 @@ test("borders carry the shapes in high contrast mode", async ({ page, browserNam
   await expect(page.locator("[data-slot=window]")).toHaveCSS("border-top-width", "1px");
   await expect(page.locator("[data-slot=window-title-bar]")).toHaveCSS("border-bottom-width", "1px");
 });
+
+test("focus follows a window that is closed and opened again", async ({ page }) => {
+  await page.goto("/preview/window/closable");
+  await page.getByRole("button", { name: "Close" }).focus();
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("button", { name: "Open the tips" })).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("region", { name: "Tips" })).toBeFocused();
+});

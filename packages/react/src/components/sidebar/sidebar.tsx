@@ -10,7 +10,6 @@ import {
   Drawer,
   DrawerClose,
   DrawerContent,
-  DrawerDescription,
   DrawerTitle,
 } from "@/registry/throwbackui/ui/drawer";
 import { Input } from "@/registry/throwbackui/ui/input";
@@ -152,6 +151,15 @@ function Sidebar({
   collapsible?: "offcanvas" | "icon" | "none";
 }) {
   const { isMobile, state, openMobile, setOpenMobile } = useSidebar();
+  const panel = React.useRef<HTMLDivElement>(null);
+
+  // The shortcut can close it from the inside. What had focus is hidden then.
+  React.useEffect(() => {
+    const focused = document.activeElement;
+    const visible = state === "expanded" || (collapsible === "icon" && focused?.checkVisibility());
+    if (visible || !panel.current?.contains(focused)) return;
+    document.querySelector<HTMLElement>("[data-slot=sidebar-trigger]")?.focus();
+  }, [state, collapsible]);
 
   if (collapsible === "none") {
     return (
@@ -181,7 +189,6 @@ function Sidebar({
           className={cn("data-[swipe-axis=x]:w-[min(18rem,85%)] [--inset:0px] [--tb-radius-tile-lg:var(--tb-radius-tile)]", nested)}
         >
           <DrawerTitle className="sr-only">Sidebar</DrawerTitle>
-          <DrawerDescription className="sr-only">Displays the mobile sidebar.</DrawerDescription>
           <div
             data-slot="sidebar"
             className={cn("flex min-h-0 flex-1 flex-col", className)}
@@ -194,7 +201,12 @@ function Sidebar({
           >
             {children}
           </div>
-          <DrawerClose className="sr-only">Close</DrawerClose>
+          <DrawerClose
+            render={<Button variant="secondary" size="sm" />}
+            className="absolute end-2 bottom-2 z-20 not-focus-visible:sr-only"
+          >
+            Close
+          </DrawerClose>
         </DrawerContent>
       </Drawer>
     );
@@ -202,6 +214,7 @@ function Sidebar({
 
   return (
     <div
+      ref={panel}
       className="group peer hidden md:block"
       data-state={state}
       data-collapsible={state === "collapsed" ? collapsible : ""}
@@ -241,14 +254,26 @@ function Sidebar({
 }
 
 /** Opens and closes the sidebar. */
-function SidebarTrigger({ onClick, children, ...props }: React.ComponentProps<typeof Button>) {
-  const { toggleSidebar } = useSidebar();
+function SidebarTrigger({
+  className,
+  variant = "ghost",
+  onClick,
+  children,
+  ...props
+}: React.ComponentProps<typeof Button>) {
+  const { toggleSidebar, isMobile, open, openMobile } = useSidebar();
   return (
     <Button
+      aria-expanded={isMobile ? openMobile : open}
       data-sidebar="trigger"
       data-slot="sidebar-trigger"
-      variant="ghost"
+      variant={variant}
       size="icon"
+      // A ghost button looks pressed while its menu is open. A sidebar is open most of the time.
+      className={cn(
+        variant === "ghost" && "aria-expanded:not-hover:border-transparent aria-expanded:not-hover:bg-transparent",
+        className,
+      )}
       onClick={(event) => {
         onClick?.(event);
         toggleSidebar();
@@ -393,7 +418,7 @@ function SidebarGroupLabel({ className, render, ...props }: useRender.ComponentP
     props: mergeProps<"div">(
       {
         className: cn(
-          "flex h-8 shrink-0 items-center truncate px-3 text-sm text-tb-ink-muted transition-[margin,opacity] duration-200 ease-out group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:opacity-0 motion-reduce:transition-none",
+          "flex h-8 shrink-0 items-center truncate px-3 text-sm text-tb-ink-muted transition-[margin,opacity,visibility] duration-200 ease-out group-data-[collapsible=icon]:invisible group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:opacity-0 motion-reduce:transition-none",
           className,
         ),
       },
@@ -472,10 +497,6 @@ const sidebarMenuButtonVariants = cva(
         sm: "text-sm",
         lg: "ps-[3px] group-data-[collapsible=icon]:p-[3px]!",
       },
-    },
-    defaultVariants: {
-      variant: "default",
-      size: "default",
     },
   },
 );
@@ -568,7 +589,7 @@ function SidebarMenuBadge({ className, ...props }: React.ComponentProps<"div">) 
   );
 }
 
-/** A row that is still loading. */
+/** A row that is loading. */
 function SidebarMenuSkeleton({
   className,
   showIcon = false,

@@ -1,11 +1,11 @@
 "use client";
 
 import { DatePicker } from "@throwbackui/react/date-picker";
-import { Field, FieldLabel } from "@throwbackui/react/field";
+import { Field, FieldError, FieldLabel } from "@throwbackui/react/field";
 
 export default function DatePickerBirthday() {
   return (
-    <Field className="max-w-xs">
+    <Field validationMode="onBlur" className="max-w-xs">
       <FieldLabel>Date of birth</FieldLabel>
       <DatePicker
         name="birthday"
@@ -14,6 +14,7 @@ export default function DatePickerBirthday() {
         endMonth={new Date(2026, 11)}
         defaultMonth={new Date(1990, 0)}
       />
+      <FieldError role="alert" />
     </Field>
   );
 }

@@ -16,21 +16,29 @@ function Table({
   variant?: "default" | "plain";
 }) {
   const [scrolls, setScrolls] = React.useState(false);
+  const [caption, setCaption] = React.useState<string>();
   const container = React.useCallback((element: HTMLDivElement | null) => {
     if (!element) return;
-    const observer = new ResizeObserver(() => setScrolls(element.scrollWidth > element.clientWidth));
+    const observer = new ResizeObserver(() => {
+      setScrolls(element.scrollWidth > element.clientWidth);
+      setCaption(element.querySelector("caption")?.textContent);
+    });
     observer.observe(element);
     observer.observe(element.firstElementChild!);
     return () => observer.disconnect();
   }, []);
 
+  const { "aria-label": label = caption, "aria-labelledby": labelledBy } = props;
   return (
     <div
       ref={container}
       data-slot="table-container"
       data-variant={variant}
       // Not every browser lets the keyboard scroll something that can't have focus.
-      tabIndex={scrolls ? 0 : undefined}
+      {...(scrolls && {
+        tabIndex: 0,
+        ...((label || labelledBy) && { role: "region", "aria-label": label, "aria-labelledby": labelledBy }),
+      })}
       className="relative w-full overflow-x-auto overscroll-x-contain [--table-inset:--spacing(5)] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-tb-ring data-[variant=default]:rounded-(--tb-radius-tile) data-[variant=default]:border data-[variant=default]:border-tb-line data-[variant=default]:bg-tb-surface data-[variant=plain]:[--table-inset:var(--card-spacing,var(--window-spacing,--spacing(5)))]"
     >
       <table

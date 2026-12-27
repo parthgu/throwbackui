@@ -94,3 +94,16 @@ for (const example of ["basic", "list", "choices", "submenu"]) {
     expect(box.x + box.width).toBeLessThanOrEqual(313);
   });
 }
+
+test("focus moves to the next row when one is deleted", async ({ page }) => {
+  await page.goto("/preview/context-menu/list");
+  for (const [file, next] of [["Budget 2027", "Floor plan"], ["Meeting notes", "Floor plan"]] as const) {
+    await page.getByRole("button", { name: `Actions for ${file}` }).focus();
+    await page.keyboard.press("Enter");
+    await expect(page.getByRole("menuitem", { name: "Pin" })).toBeFocused();
+    await page.keyboard.press("ArrowDown");
+    await page.keyboard.press("Enter");
+    await expect(page.getByRole("menu")).toBeHidden();
+    await expect(page.getByRole("button", { name: `Actions for ${next}` })).toBeFocused();
+  }
+});

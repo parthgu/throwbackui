@@ -51,7 +51,8 @@ export default {
   accessibility: [
     "Every drawer needs a `DrawerTitle`, which becomes its name. To hide it, add the class `sr-only`.",
     "Always include a DrawerClose or another button that closes it. Swiping doesn't work with a keyboard or a screen reader.",
-    "Focus starts on the first field or button. On touch screens it starts on the panel, so the keyboard doesn't open. Change it with `initialFocus`.",
+    "Focus starts on the first field or button. On touch screens it starts on the panel, so the keyboard doesn't open. In a long text it starts on the part that scrolls, so the arrow keys work. Change it with `initialFocus`.",
+    "With `snapPoints`, everything can be scrolled into view at each stop. Dragging only makes the drawer larger.",
     "The page behind it can't be scrolled, clicked or read until it closes. Set `modal={false}` on Drawer to keep the page usable.",
     "It stays above the on-screen keyboard of a phone. With reduced motion it appears without sliding.",
   ],

@@ -37,7 +37,10 @@ export default function MessageScrollerSaved() {
                     align={from === "user" ? "end" : "start"}
                     variant={from === "user" ? "default" : "secondary"}
                   >
-                    <BubbleContent className="whitespace-pre-wrap">{text}</BubbleContent>
+                    <BubbleContent className="whitespace-pre-wrap">
+                      <span className="sr-only">{from === "user" ? "You: " : "Support: "}</span>
+                      {text}
+                    </BubbleContent>
                   </Bubble>
                 </MessageScrollerItem>
               ))}

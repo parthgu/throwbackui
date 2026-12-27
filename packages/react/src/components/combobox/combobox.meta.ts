@@ -54,6 +54,7 @@ export default {
     "ComboboxEmpty is announced when nothing matches. Put it next to the ComboboxList, not inside it.",
     "Give each ComboboxChip an `aria-label` with its text, so it is read without the remove button.",
     "The buttons in the input are named Clear and Show options. In another language, build the input from ComboboxPrimitive parts with your own labels.",
+    "Each chip is a `group`, which the arrow keys can reach.",
     "With `aria-invalid`, or an error in the Field, the border turns red and thicker. Always show an error message too.",
   ],
   props: {

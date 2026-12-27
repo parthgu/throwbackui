@@ -23,15 +23,17 @@ export function useDialogViewport() {
 
 /**
  * The first field or button, as usual. The panel itself on a touch screen, where a field would open
- * the keyboard, and when only buttons follow a long text, which has to be read from the top.
+ * the keyboard. When a long text has only buttons after it, or nothing, it is the part that scrolls,
+ * so the text is read from the top and the arrow keys move it.
  */
 function firstFocus(viewport: HTMLElement | null, openedBy: string) {
   const panel = viewport?.querySelector<HTMLElement>("[role=dialog], [role=alertdialog]");
   if (!panel || openedBy === "touch") return panel;
   const first = panel.querySelector(controls);
-  const scroller = panel.querySelector("[data-slot=drawer-content]") ?? panel;
+  const scroller = panel.querySelector<HTMLElement>("[data-slot=drawer-content]") ?? panel;
   const isLong = scroller.scrollHeight > scroller.clientHeight;
-  return isLong && first?.closest("[data-slot$=-footer], [data-slot$=-close]") ? panel : true;
+  const isText = !first || first.closest("[data-slot$=-footer], [data-slot$=-close]");
+  return isLong && isText ? scroller : true;
 }
 
 /**

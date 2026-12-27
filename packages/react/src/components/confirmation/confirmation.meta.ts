@@ -41,7 +41,7 @@ export default {
     ["Enter, Space", "Press the button with focus. Focus then moves to the answer."],
   ],
   accessibility: [
-    "It is a group named by its title, so screen readers say what the buttons are about.",
+    "It is a group named by its title and described by its description, so screen readers say what the buttons are about.",
     "The buttons disappear after the answer. If one of them had focus, it moves to the group, and the new title is read out.",
     "If you remove the whole Confirmation after the answer, move focus to something useful, such as the text box.",
     "It doesn't take focus when it appears. Put it inside an element with `role=\"log\"`, so the question is read out.",

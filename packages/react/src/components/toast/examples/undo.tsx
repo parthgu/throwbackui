@@ -9,23 +9,26 @@ export default function ToastUndo() {
 
   function archive() {
     setArchived(true);
-    const id = toast.add({
+    toast.add({
+      id: "archived",
       title: "Message archived",
       timeout: 10_000,
       actionProps: {
         children: "Undo",
-        onClick() {
-          setArchived(false);
-          toast.close(id);
-        },
+        onClick: restore,
       },
     });
   }
 
+  function restore() {
+    setArchived(false);
+    toast.close("archived");
+  }
+
   return (
     <>
-      <Button variant="secondary" disabled={archived} focusableWhenDisabled onClick={archive}>
-        {archived ? "Archived" : "Archive message"}
+      <Button variant="secondary" onClick={archived ? restore : archive}>
+        {archived ? "Move to inbox" : "Archive message"}
       </Button>
       <Toaster />
     </>

@@ -54,3 +54,16 @@ test("a duration that is passed wins, and none is made up", () => {
   rerender(example({ duration: 1 }));
   expect(button().textContent).toBe("Thought for 1 second");
 });
+
+test("moves focus to the trigger when it closes by itself", () => {
+  const example = (isStreaming: boolean) => (
+    <Reasoning isStreaming={isStreaming}>
+      <ReasoningTrigger />
+      <ReasoningContent><a href="/source">Source</a></ReasoningContent>
+    </Reasoning>
+  );
+  const { rerender } = render(example(true));
+  screen.getByRole("link").focus();
+  rerender(example(false));
+  expect(document.activeElement).toBe(screen.getByRole("button"));
+});

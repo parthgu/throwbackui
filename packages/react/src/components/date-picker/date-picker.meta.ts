@@ -42,7 +42,7 @@ export default {
     "Name it with a Field label, with a `<label>` for its `id`, or with `aria-label`. Clicking the label moves focus to the input.",
     "The button says what it opens and which date is picked. After picking a date, focus returns to the button instead of the input, so the keyboard doesn't open on phones.",
     "The open calendar is a dialog named by `messages.choose`. Opening it puts focus on the picked day, or on today.",
-    "Invalid text stays in the input. The input is marked invalid, with the reason in its `validationMessage`. A Field shows that message for you. Without a Field, show it yourself.",
+    "Invalid text stays in the input. The input is marked invalid, with the reason in its `validationMessage`. Add `<FieldError role=\"alert\" />` to its Field to show that message. The role is needed because the text is checked when the user leaves the input. Without a Field, show the message yourself.",
     "In a range, the second input is named after the field and \"End date\". With a plain `<label>` it is only \"End date\".",
     "The labels and error messages are in English unless you pass `messages`.",
   ],

@@ -29,7 +29,7 @@ export default function DrawerSnapPoints() {
       <DrawerContent>
         <DrawerHeader>
           <DrawerTitle>Places nearby</DrawerTitle>
-          <DrawerDescription>Drag the handle up to see more.</DrawerDescription>
+          <DrawerDescription>Drag the handle up for a larger list.</DrawerDescription>
         </DrawerHeader>
         <ul className="divide-y divide-tb-line">
           {places.map(([name, hours]) => (

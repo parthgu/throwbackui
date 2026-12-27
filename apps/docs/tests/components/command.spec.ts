@@ -107,3 +107,9 @@ for (const example of ["basic", "dialog", "checked", "scrolling"]) {
     }
   });
 }
+
+test("a checked item says so to screen readers", async ({ page }) => {
+  await page.goto("/preview/command/scrolling");
+  await expect(page.getByRole("option", { name: "Lisbon" })).toHaveAttribute("aria-checked", "true");
+  await expect(page.getByRole("option", { name: "Athens" })).toHaveAttribute("aria-checked", "false");
+});

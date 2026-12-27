@@ -97,7 +97,7 @@ test("a loading toast turns into success or failure", async ({ page }) => {
 test("Undo takes the action back and closes the toast", async ({ page }) => {
   await page.goto("/preview/toast/undo");
   await button(page, "Archive message").click();
-  await expect(button(page, "Archived")).toBeDisabled();
+  await expect(button(page, "Move to inbox")).toBeVisible();
   await button(page, "Undo").click();
   await expect(toasts(page)).toHaveCount(0);
   await expect(button(page, "Archive message")).toBeEnabled();
@@ -177,4 +177,30 @@ test("shows over an open dialog, for eyes, screen readers, mouse and keyboard", 
   await page.keyboard.press("Escape");
   await expect(dialog).toBeHidden();
   await expect(toast).toBeVisible();
+});
+
+for (const key of ["Enter", "Escape"]) {
+  test(`${key} in the last toast gives the focus back to someone who came with Tab`, async ({ page, browserName }) => {
+    test.skip(browserName === "webkit", "Safari only tabs to buttons when a system setting is on.");
+    await page.goto("/preview/toast/undo");
+    const archive = page.locator("main [data-slot=button]");
+    await archive.focus();
+    await page.keyboard.press("Enter");
+    const toast = page.locator("[data-slot=toast]");
+    await expect(toast).toBeVisible();
+    const undo = button(page, "Undo");
+    for (let i = 0; i < 4 && !(await undo.evaluate((el) => el === document.activeElement)); i++) {
+      await page.keyboard.press("Tab");
+    }
+    await expect(undo).toBeFocused();
+    await page.keyboard.press(key);
+    await expect(toast).toHaveCount(0);
+    await expect(archive).toBeFocused();
+  });
+}
+
+test("a toast without a title is named by its description", async ({ page }) => {
+  await page.goto("/preview/toast/promise");
+  await page.locator("main [data-slot=button]").first().click();
+  await expect(page.getByRole("dialog", { name: "Uploading the photo…" })).toBeVisible();
 });

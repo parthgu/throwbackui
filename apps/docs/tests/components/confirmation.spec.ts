@@ -26,3 +26,11 @@ test("the buttons wrap on a narrow screen", async ({ page }) => {
     expect(x + width).toBeLessThan(320);
   }
 });
+
+test("focus moves to the tool when the question goes away", async ({ page }) => {
+  await page.goto("/preview/confirmation/with-tool");
+  await expect(page.getByRole("group")).toHaveAccessibleDescription(/€20 per person/);
+  await page.getByRole("button", { name: "Book table" }).focus();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("[data-slot=tool-header]")).toBeFocused();
+});

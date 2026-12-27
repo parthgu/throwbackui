@@ -30,6 +30,7 @@ function Reasoning({
   defaultOpen,
   onOpenChange,
   duration,
+  ref,
   ...props
 }: Omit<Collapsible.Root.Props, "className"> & {
   className?: string;
@@ -43,6 +44,14 @@ function Reasoning({
   const [choice, setChoice] = React.useState(defaultOpen);
   const [measured, setMeasured] = React.useState<number>();
   const isOpen = open ?? choice ?? isStreaming;
+  const root = React.useRef<HTMLDivElement>(null);
+  React.useImperativeHandle(ref, () => root.current!);
+
+  // It can close while a link in the text has focus, and focus would be lost.
+  React.useLayoutEffect(() => {
+    const find = (part: string) => root.current!.querySelector<HTMLElement>(`[data-slot=reasoning-${part}]`);
+    if (!isOpen && find("content")?.contains(document.activeElement)) find("trigger")?.focus({ preventScroll: true });
+  }, [isOpen]);
 
   React.useEffect(() => {
     if (!isStreaming) return;
@@ -54,6 +63,7 @@ function Reasoning({
   return (
     <ReasoningContext value={context}>
       <Collapsible.Root
+        ref={root}
         data-slot="reasoning"
         data-streaming={isStreaming ? "" : undefined}
         open={isOpen}

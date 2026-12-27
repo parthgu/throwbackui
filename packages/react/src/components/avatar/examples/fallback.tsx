@@ -7,8 +7,8 @@ const person: { name: string; picture?: string } = { name: "Tomas Nowak" };
 export default function AvatarFallbacks() {
   return (
     <div className="flex items-center gap-4">
-      <Avatar>
-        <AvatarImage src={person.picture} alt={person.name} />
+      <Avatar role="img" aria-label={person.name}>
+        <AvatarImage src={person.picture} alt="" />
         <AvatarFallback>TN</AvatarFallback>
       </Avatar>
       <Avatar>

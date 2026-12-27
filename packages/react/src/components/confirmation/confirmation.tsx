@@ -18,6 +18,8 @@ const glass =
 const ConfirmationContext = React.createContext<{
   answer: Answer;
   titleId: string;
+  setTitleId: (id?: string) => void;
+  setDescriptionId: (id?: string) => void;
   root: React.RefObject<HTMLDivElement | null>;
 } | null>(null);
 
@@ -46,20 +48,23 @@ function Confirmation({
     | "output-error"
     | "output-denied";
 }) {
-  const titleId = React.useId();
+  const ownId = React.useId();
+  const [titleId = ownId, setTitleId] = React.useState<string>();
+  const [descriptionId, setDescriptionId] = React.useState<string>();
   const root = React.useRef<HTMLDivElement>(null);
   if (!approval || state?.startsWith("input")) return null;
 
   const denied = approval.approved === false || state === "output-denied";
   const answer = denied ? "rejected" : approval.approved ? "accepted" : "requested";
   return (
-    <ConfirmationContext value={{ answer, titleId, root }}>
+    <ConfirmationContext value={{ answer, titleId, setTitleId, setDescriptionId, root }}>
       <div
         ref={root}
         data-slot="confirmation"
         data-answer={answer}
         role="group"
         aria-labelledby={titleId}
+        aria-describedby={descriptionId}
         tabIndex={-1}
         className={cn(
           "group/confirmation flex w-full min-w-0 flex-col gap-1 overflow-hidden rounded-(--tb-radius-tile) border border-tb-edge bg-tb-surface px-5 py-4 text-base tracking-(--tb-tracking) wrap-anywhere text-tb-ink shadow-(--tb-shadow-low) focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-tb-ring",
@@ -73,8 +78,9 @@ function Confirmation({
 }
 
 /** The question, and later the answer. It names the group for screen readers. */
-function ConfirmationTitle({ className, children, ...props }: React.ComponentProps<"div">) {
-  const { titleId, answer } = useConfirmation();
+function ConfirmationTitle({ className, children, id, ...props }: React.ComponentProps<"div">) {
+  const { titleId, setTitleId, answer } = useConfirmation();
+  React.useLayoutEffect(() => setTitleId(id), [id, setTitleId]);
   return (
     <div
       id={titleId}
@@ -104,9 +110,17 @@ function ConfirmationTitle({ className, children, ...props }: React.ComponentPro
 }
 
 /** What happens after a yes, and whether it can be undone. */
-function ConfirmationDescription({ className, ...props }: React.ComponentProps<"div">) {
+function ConfirmationDescription({ className, id, ...props }: React.ComponentProps<"div">) {
+  const { setDescriptionId } = useConfirmation();
+  const ownId = React.useId();
+  const descriptionId = id ?? ownId;
+  React.useLayoutEffect(() => {
+    setDescriptionId(descriptionId);
+    return () => setDescriptionId(undefined);
+  }, [descriptionId, setDescriptionId]);
   return (
     <div
+      id={descriptionId}
       data-slot="confirmation-description"
       className={cn("ps-7.5 text-sm text-tb-ink-muted", className)}
       {...props}

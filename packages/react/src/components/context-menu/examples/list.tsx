@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Button } from "@throwbackui/react/button";
 import {
   ContextMenu,
@@ -19,9 +19,24 @@ import { EllipsisIcon, FileTextIcon, PinIcon, Trash2Icon } from "lucide-react";
 export default function ContextMenuList() {
   const [files, setFiles] = useState(["Budget 2027", "Floor plan", "Meeting notes"]);
   const [pinned, setPinned] = useState("Floor plan");
+  const list = useRef<HTMLUListElement>(null);
+
+  function remove(file: string) {
+    const index = files.indexOf(file);
+    setFiles(files.filter((other) => other !== file));
+    // The button that opened the menu is gone, so focus moves to the one of the next file.
+    setTimeout(() => {
+      const buttons = [...list.current!.querySelectorAll("button")];
+      (buttons[index] ?? buttons.at(-1) ?? list.current!).focus();
+    });
+  }
 
   return (
-    <ul className="w-full max-w-sm divide-y divide-tb-line overflow-hidden rounded-(--tb-radius-tile) border border-tb-line bg-tb-surface">
+    <ul
+      ref={list}
+      tabIndex={-1}
+      className="w-full max-w-sm divide-y divide-tb-line overflow-hidden rounded-(--tb-radius-tile) border border-tb-line bg-tb-surface"
+    >
       {files.map((file) => {
         // Both menus have the same items.
         const actions = [
@@ -34,7 +49,7 @@ export default function ContextMenuList() {
             label: "Delete",
             icon: <Trash2Icon />,
             variant: "destructive" as const,
-            onClick: () => setFiles(files.filter((other) => other !== file)),
+            onClick: () => remove(file),
           },
         ];
         return (

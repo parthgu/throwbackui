@@ -58,7 +58,7 @@ export default {
       "It includes our scroll bar, and the content has 16 px of padding.",
       "The page scrolls smoothly to a new `scrollAnchor` row, unless the user prefers reduced motion.",
       "At either end of the list, scrolling continues on the page. Add `overscroll-contain` to the viewport to turn that off.",
-      "There is no `spacerClassName` and no `data-autoscrolling`. The space below a new question is a minimum height on the content.",
+      "There is no `spacerClassName` and no `data-autoscrolling`. The space below a new question is a bottom margin on the content.",
       "Rows outside the viewport are rendered normally, because `content-visibility` would cut off the shadows of bubbles.",
     ],
   },

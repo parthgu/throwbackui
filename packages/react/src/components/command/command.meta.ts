@@ -48,6 +48,7 @@ export default {
     "The field is a `combobox` that controls a `listbox`. Name it with `label` on Command. A placeholder doesn't count as a name.",
     "The first item is always highlighted, so Enter runs it after typing.",
     "Screen readers announce the text of CommandEmpty when nothing matches.",
+    "`data-checked` also tells screen readers whether an item is checked.",
     "`CommandShortcut` only displays the shortcut. Your app has to handle the key press.",
   ],
   props: {

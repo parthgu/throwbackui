@@ -4,7 +4,7 @@ const shortcuts = [
   { name: "New message", keys: ["C"] },
   { name: "Reply to everyone", keys: ["Shift", "R"] },
   { name: "Mark as read", keys: ["Ctrl", "Shift", "U"] },
-  { name: "Next message", keys: ["↓"] },
+  { name: "Next message", keys: ["Down"] },
 ];
 
 export default function KbdList() {

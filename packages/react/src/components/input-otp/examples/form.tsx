@@ -29,8 +29,8 @@ export default function InputOTPForm() {
         </InputOTP>
         <FieldDescription>In this example it is 2468.</FieldDescription>
         <FieldError match="valueMissing">Enter all 4 digits.</FieldError>
-        <FieldError match="tooShort">Enter all 4 digits.</FieldError>
-        {wrong && <FieldError>That PIN is wrong. Try again.</FieldError>}
+        <FieldError match="patternMismatch">Enter all 4 digits.</FieldError>
+        {wrong && <FieldError role="alert">That PIN is wrong. Try again.</FieldError>}
       </Field>
       <Button type="submit">Unlock</Button>
       <p role="status" className="min-h-5 text-sm text-tb-ink-muted">

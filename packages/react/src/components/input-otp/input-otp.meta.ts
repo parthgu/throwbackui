@@ -45,8 +45,9 @@ export default {
     ["Delete", "Clears the slot. The characters after it move up."],
   ],
   accessibility: [
-    "It needs a label. Use a `FieldLabel`, or an `aria-label` on `InputOTP`.",
+    "It needs a label. Use a `FieldLabel`, or `aria-label` or `aria-labelledby` on `InputOTP`.",
     "Every slot is an input. The first one has the label of the code, and the others are named by their position, such as Character 2 of 6. Set an `aria-label` on a slot to translate it.",
+    "Help text and errors of a Field describe the first slot, and every slot that is invalid. A code that is too short breaks its pattern, so use `<FieldError match=\"patternMismatch\">` for that message.",
     "Phones offer the code from a text message, because `autoComplete` is `one-time-code`.",
     "Let people ask for a new code, and give them enough time to enter it.",
   ],

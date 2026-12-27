@@ -145,3 +145,43 @@ test("jumps without an animation with reduced motion", async ({ page }) => {
   await page.getByRole("button", { name: "Oven" }).click();
   expect(Math.round(await offset(page, row(page, "oven")))).toBe(16);
 });
+
+test("text that streams in through React doesn't make the ResizeObserver complain", async ({ page }) => {
+  await page.goto("/preview/message-scroller/basic");
+  await ask(page, "Yes, plan each day");
+  await expect(row(page, "3-reply")).toBeVisible();
+  const errors = await row(page, "2").evaluate(async (el) => {
+    const found: string[] = [];
+    addEventListener("error", ({ message }) => found.push(message));
+    // The page writes a word every 30 ms, and this changes what is in view in between.
+    for (let i = 0; i < 90; i++) {
+      await new Promise(requestAnimationFrame);
+      el.style.paddingBottom = `${(i % 6) * 60}px`;
+    }
+    return found;
+  });
+  expect(errors).toEqual([]);
+});
+
+test("a short answer stays in place when something above it changes its height", async ({ page }) => {
+  await page.goto("/preview/message-scroller/basic");
+  await ask(page, "Yes, plan each day");
+  await expect(row(page, "3-reply")).toBeVisible();
+  await page.getByRole("button", { name: "Stop" }).click();
+  const question = async () => Math.round(await offset(page, row(page, "3")));
+  await expect.poll(question).toBe(64);
+  for (const height of ["180px", ""]) {
+    await row(page, "2").evaluate((el, padding) => (el.style.paddingTop = padding), height);
+    await expect.poll(question).toBe(64);
+  }
+});
+
+test("focus moves to the list when the last older messages are loaded", async ({ page }) => {
+  await page.goto("/preview/message-scroller/history");
+  const earlier = page.getByRole("button", { name: "Load earlier messages" });
+  await earlier.focus();
+  await page.keyboard.press("Enter");
+  await expect(earlier).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(viewport(page)).toBeFocused();
+});

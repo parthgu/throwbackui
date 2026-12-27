@@ -33,7 +33,7 @@ export default {
   keyboard: [["Enter, Space", "Presses the button."]],
   accessibility: [
     "It is a real `<button>` with `type=\"button\"`, so it never submits a form by accident. Pass `type=\"submit\"` when it should.",
-    "While `loading`, it is marked busy and disabled for screen readers but keeps keyboard focus.",
+    "While `loading`, it is marked busy and disabled for screen readers but keeps keyboard focus. The change isn't announced, so say it in an element with `role=\"status\"`, as in the loading example.",
     "A button with only an icon needs an `aria-label`.",
   ],
   props: {

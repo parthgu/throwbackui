@@ -158,3 +158,9 @@ for (const example of ["basic", "form", "multiple", "groups", "button"]) {
     if (example !== "basic") expect(await lowTextContrast(page)).toEqual([]);
   });
 }
+
+test("in a Field, the button that opens the list keeps its own name", async ({ page }) => {
+  await page.goto("/preview/combobox/form");
+  await expect(page.getByRole("combobox", { name: "Time zone" })).toBeVisible();
+  await expect(page.locator("[data-slot=combobox-trigger]")).toHaveAccessibleName("Show options");
+});

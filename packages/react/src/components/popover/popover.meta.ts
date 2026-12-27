@@ -21,6 +21,7 @@ export default {
     { name: "basic", title: "Basic", description: "Use `render` to make the trigger a Button." },
     { name: "form", title: "A small form", description: "Control `open` to close it after saving. Focus moves to the first field, and back to the button when it closes." },
     { name: "positions", title: "Positions", description: "Set the position with `side` and `align`. It flips or shifts to stay on screen." },
+    { name: "modal", title: "Modal", description: "With `modal`, the page behind it is blocked. Include a PopoverClose, which keeps the keyboard inside." },
   ],
   anatomy: `<Popover>
   <PopoverTrigger />
@@ -29,6 +30,7 @@ export default {
       <PopoverTitle />
       <PopoverDescription />
     </PopoverHeader>
+    <PopoverClose />
   </PopoverContent>
 </Popover>`,
   customize: [
@@ -46,7 +48,7 @@ export default {
     "The panel is a `dialog`, and the button says whether it is open.",
     "PopoverTitle is its accessible name, and PopoverDescription is its description. Without a title, pass an `aria-label` to PopoverContent.",
     "Focus moves to the first thing you can use inside, or to the panel itself. When it was opened by touch, it is always the panel, so the keyboard doesn't open. Change it with `initialFocus`.",
-    "Clicking outside closes it, and the page stays usable. Pass `modal` to Popover to block the page, and give people a button that closes it.",
+    "Clicking outside closes it, and the page stays usable. Pass `modal` to Popover to block the page. It then needs a PopoverClose, or Tab still leaves the panel.",
   ],
   props: {
     Popover: [
@@ -59,6 +61,7 @@ export default {
       ["render", "The element to use as the trigger, such as `<Button />`."],
       ["openOnHover", "Also opens it on hover."],
     ],
+    PopoverClose: [["render", "The element to use as the button, such as `<Button />`."]],
     PopoverContent: [
       ["side", "Which side of the button it opens on."],
       ["align", "How it aligns with the button."],
